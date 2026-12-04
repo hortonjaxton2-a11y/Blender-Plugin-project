@@ -52,4 +52,6 @@
 2. 再读 README.md 或阶段报告：确认本轮实际完成范围与未完成项。
 3. 最后看 results/.../summary.json 与 delivery-verification.json：确认数字与封存哈希。
 
+> 网页端模型阅读时不必打开每份 4 MB 左右的 delivery-verification.json——它们是纯 SHA-256 清单，只在审计时有用；先读 summary.json 与阶段报告即可。
+
 历史实验不可原位修改；新阶段应新建目录并保留旧失败记录。
