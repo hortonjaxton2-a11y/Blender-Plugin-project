@@ -1,0 +1,249 @@
+{
+  "utc": "2026-11-09T05:23:22.799829+00:00",
+  "blender": "5.2.3 LTS",
+  "python": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+  "scope": "source-function probes in one isolated Blender process; no network E2E",
+  "passed": 14,
+  "total": 14,
+  "sources": {
+    "references/plugins/meerkat/blender_plugin/utils.py::build_transform": {
+      "sha256": "9502cce87014b4747cdc63218ff38dcb9fa8c00498ba6abc69f2e23c07de310f",
+      "lines": [
+        64,
+        69
+      ]
+    },
+    "references/plugins/meerkat/blender_plugin/event_handlers.py::_apply_transform": {
+      "sha256": "66b8c62d22896b1f1cc35bfa35e5f4e33010b6a33d761f0e9c5a33b18b8b4bcc",
+      "lines": [
+        295,
+        302
+      ]
+    },
+    "references/plugins/meerkat/blender_plugin/event_handlers.py::handle_transform_updated": {
+      "sha256": "66b8c62d22896b1f1cc35bfa35e5f4e33010b6a33d761f0e9c5a33b18b8b4bcc",
+      "lines": [
+        728,
+        748
+      ]
+    },
+    "references/plugins/meerkat/blender_plugin/event_handlers.py::_transforms_changed": {
+      "sha256": "66b8c62d22896b1f1cc35bfa35e5f4e33010b6a33d761f0e9c5a33b18b8b4bcc",
+      "lines": [
+        19,
+        25
+      ]
+    },
+    "references/plugins/multi-user/multi_user/bl_types/bl_action.py::has_action": {
+      "sha256": "1044c9c60c446271438d3742a6a71439f23b4f6b0677c4378763bfb704a194f1",
+      "lines": [
+        44,
+        49
+      ]
+    },
+    "references/plugins/multi-user/multi_user/bl_types/bl_action.py::resolve_animation_dependencies": {
+      "sha256": "1044c9c60c446271438d3742a6a71439f23b4f6b0677c4378763bfb704a194f1",
+      "lines": [
+        258,
+        262
+      ]
+    },
+    "references/plugins/multi-user/multi_user/bl_types/bl_object.py::BlObject.resolve_deps": {
+      "sha256": "a30c45e92a248ba9c2f4ba50c10c26a6118542305912d7bfe2dc6ff8502dab40",
+      "lines": [
+        852,
+        879
+      ]
+    },
+    "references/plugins/multi-user/multi_user/bl_types/bl_object.py::BlObject.compute_delta": {
+      "sha256": "a30c45e92a248ba9c2f4ba50c10c26a6118542305912d7bfe2dc6ff8502dab40",
+      "lines": [
+        818,
+        849
+      ]
+    },
+    "references/dependencies/replication-0.10.3/replication/repository.py": {
+      "sha256": "160a0951b394b5cc88c21d767764e576d4f2af6e5c59fa90093217fce96bb159"
+    },
+    "references/dependencies/replication-0.10.3/replication/objects.py": {
+      "sha256": "aaa25181fda07d1cd0cede60536574493fa0bc7f52f7f3186bdaaa9ffab29d65"
+    },
+    "references/dependencies/replication-0.10.3/replication/net/__init__.py": {
+      "sha256": "8ec8de8cd78e3e9e992300c60b15c4c163cccda2e59d4a4d9ca3e2603023a430"
+    },
+    "references/plugins/mixer/mixer/broadcaster/apps/server.py": {
+      "sha256": "20b1b492180862d1bb6a49cf668872075154202999f54745bc95cf825a3db062"
+    }
+  },
+  "results": [
+    {
+      "name": "meerkat_concurrent_AB",
+      "passed": true,
+      "observation": {
+        "delivery_order": [
+          "A",
+          "B"
+        ],
+        "final_x": {
+          "A": 2.0,
+          "B": 1.0
+        },
+        "server_x_assuming_this_commit_order": 2,
+        "no_cache_difference_to_resend": true
+      }
+    },
+    {
+      "name": "meerkat_concurrent_BA",
+      "passed": true,
+      "observation": {
+        "delivery_order": [
+          "B",
+          "A"
+        ],
+        "final_x": {
+          "A": 2.0,
+          "B": 1.0
+        },
+        "server_x_assuming_this_commit_order": 1,
+        "no_cache_difference_to_resend": true
+      }
+    },
+    {
+      "name": "meerkat_serialized_control",
+      "passed": true,
+      "observation": {
+        "A": 2.0,
+        "B": 2.0
+      }
+    },
+    {
+      "name": "blender_duplicate_copies_meerkat_id",
+      "passed": true,
+      "observation": {
+        "original": "same-id",
+        "duplicate": "same-id",
+        "scope": "Blender copy behavior only; Meerkat create detector not executed"
+      }
+    },
+    {
+      "name": "multiuser_missing_constraint_target",
+      "passed": true,
+      "observation": {
+        "declared_dependencies": [],
+        "evaluated_x_before": 2.0,
+        "evaluated_x_after": 7.0,
+        "target_missing": true
+      }
+    },
+    {
+      "name": "multiuser_missing_driver_target",
+      "passed": true,
+      "observation": {
+        "declared_dependencies": [],
+        "evaluated_x_before": 3.0,
+        "evaluated_x_after": 11.0,
+        "target_missing": true
+      }
+    },
+    {
+      "name": "multiuser_parent_control",
+      "passed": true,
+      "observation": [
+        "mu_target"
+      ]
+    },
+    {
+      "name": "multiuser_shared_mesh_control",
+      "passed": true,
+      "observation": [
+        [
+          "shared_mesh"
+        ],
+        [
+          "shared_mesh"
+        ]
+      ]
+    },
+    {
+      "name": "replication_reversed_bfs_not_topological",
+      "passed": true,
+      "observation": {
+        "order": [
+          "C",
+          "B",
+          "root"
+        ],
+        "dependent_before_dependency": [
+          [
+            "C",
+            "B"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "replication_right_assigns_without_compare",
+      "passed": true,
+      "observation": {
+        "final_owner": "B",
+        "scope": "Right.execute only, not network arbitration"
+      }
+    },
+    {
+      "name": "replication_transport_package_selected",
+      "passed": true,
+      "observation": {
+        "module": "references\\dependencies\\replication-0.10.3\\replication\\net\\__init__.py",
+        "internal_version": "0.10.2",
+        "wheel_version": "0.10.3"
+      }
+    },
+    {
+      "name": "multiuser_independent_deltas_control",
+      "passed": true,
+      "observation": {
+        "xy": {
+          "x": 1,
+          "y": 2
+        },
+        "yx": {
+          "x": 1,
+          "y": 2
+        }
+      }
+    },
+    {
+      "name": "multiuser_same_property_deltas_order_sensitive",
+      "passed": true,
+      "observation": {
+        "one_then_two": {
+          "x": 2,
+          "y": 0
+        },
+        "two_then_one": {
+          "x": 1,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "mixer_relay_excludes_origin",
+      "passed": true,
+      "observation": {
+        "history": [
+          "A",
+          "B"
+        ],
+        "delivered": [
+          [
+            "B"
+          ],
+          [
+            "A"
+          ]
+        ],
+        "scope": "actual relay method; Blender proxy decoder not executed"
+      }
+    }
+  ]
+}

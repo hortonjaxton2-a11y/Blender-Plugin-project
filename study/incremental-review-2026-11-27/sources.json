@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-11-27T13:56:56+08:00",
+  "sources": [
+    {
+      "id": "PA14",
+      "title": "Adapton: Composable, Demand-Driven Incremental Computation",
+      "year": 2014,
+      "url": "https://matthewhammer.org/adapton/adapton-pldi2014.pdf",
+      "path": "papers/related-work-2026-11-24/adapton-2014.pdf",
+      "pages": [
+        7,
+        8
+      ],
+      "locator": "Sections 5.1-5.2, Algorithm 1",
+      "role": "existing local source rechecked",
+      "mechanism": "Demanded computation graph, dirtying, value checking, reevaluation and trace repair",
+      "implementation_scope": "Conceptual comparison only; no original OCaml execution",
+      "sha256": "c017fa34d654fc49968e25f9f57ba33402570c6c7a87d2a536faaedcc40d1826"
+    },
+    {
+      "id": "PB18",
+      "title": "Build Systems a la Carte",
+      "year": 2018,
+      "url": "https://simon.peytonjones.org/assets/pdfs/build-systems-original.pdf",
+      "path": "papers/related-work-2026-11-27/build-systems-2018.pdf",
+      "pages": [
+        14,
+        15
+      ],
+      "locator": "Sections 4.2.2-4.2.3, printed 79:14-79:15",
+      "role": "new author PDF",
+      "mechanism": "Verifying traces and constructive traces",
+      "implementation_scope": "Project-owned value-trace baseline inspired by the mechanism, not original implementation",
+      "sha256": "d6c175a48cc908ca3f185e1fb4620e3278c5655218ac687d83dfa7f405624ede"
+    },
+    {
+      "id": "PD23",
+      "title": "DBSP: Automatic Incremental View Maintenance for Rich Query Languages",
+      "year": 2023,
+      "url": "https://www.vldb.org/pvldb/vol16/p1601-budiu.pdf",
+      "path": "papers/related-work-2026-11-24/dbsp-2023.pdf",
+      "pages": [
+        5,
+        7
+      ],
+      "locator": "Algorithm 4.6, Section 4.4.1, printed 1605,1607",
+      "role": "existing local source rechecked",
+      "mechanism": "Incremental circuit translation and stateful plan cost",
+      "implementation_scope": "No HC1-to-DBSP encoding or runtime experiment",
+      "sha256": "48ea73d2d5d098b0ae97f59f818789f5408a503e17062a6041c5f2e4cf9c78be"
+    }
+  ],
+  "visual_pages": [
+    ".research/verification/2026-11-27-incremental-literature/adapton-p7.png",
+    ".research/verification/2026-11-27-incremental-literature/adapton-p8.png",
+    ".research/verification/2026-11-27-incremental-literature/build-systems-p14.png",
+    ".research/verification/2026-11-27-incremental-literature/build-systems-p15.png",
+    ".research/verification/2026-11-27-incremental-literature/dbsp-p5.png",
+    ".research/verification/2026-11-27-incremental-literature/dbsp-p7.png"
+  ],
+  "source_erratum": "Frozen PROTOCOL v1 Adapton Figure 9 should read Algorithm 1; no experimental changes",
+  "scope": "Three primary sources only; not an exhaustive novelty review; P12/P18 and external runtime baselines remain open"
+}

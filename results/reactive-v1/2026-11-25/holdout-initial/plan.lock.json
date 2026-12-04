@@ -1,0 +1,17 @@
+{
+  "seed": 2026112501,
+  "cases": 2000,
+  "coordination_prefix": 48,
+  "policy": "All generated cases retained; no decision-based filtering; source and input lock before comparison",
+  "sources": {
+    "admission.py": "5eec071ec1f13f7bd3642f14e7756bf07aefae9ca266fbfe7a8e71aef930f701",
+    "CONTRACT.md": "ba132a28fc478b9118f53cecd2c0aeb493258e1a9c91ec38f9f83d96eab2b618",
+    "holdout.py": "b065549077a8b53ea0c714e76a645eae095feccceb0cd5ecdaeeb6d4eac5a3d6",
+    "inputs.py": "67f7c3d60c19dea30f070bcd3953050a731d5c152c8ed213cb4bf37e9c8bc958",
+    "network_run.py": "b1a728ee429ec1ebe67db7ca9ae6518a99973fbaa73d8dfa92378de6cf2b48ea",
+    "oracle.py": "cae45e77ddc1f2c49717d5db0fd4cf23190bf41ca6efecead51985444890c88e",
+    "run.py": "3908f61938f5f367b8f8b0a9fd49e8f7925ed9ff6bb284cf410f612551ba7efb",
+    "test_capture.py": "b439ac5cd6ce5b7edee8190da64b88982e94506cfb7b895174805ddb63419076"
+  },
+  "inputs_sha256": "e3fca8deb54e632ce6455bfdea58f82e1a84507ad1cfa0b3a951e1667a8c2a07"
+}

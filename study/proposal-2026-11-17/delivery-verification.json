@@ -1,0 +1,71 @@
+{
+  "verified_at": "2026-11-17T02:40:18.164312+08:00",
+  "files": {
+    "杨念-专业学位硕士开题报告.docx": {
+      "sha256": "837854cbd121c3aa102545be79a088ed22e056a5469d5f690bff2987d31bdc0a",
+      "bytes": 193385
+    },
+    "杨念-开题答辩.pptx": {
+      "sha256": "a461f25c419e2843e8c1431ec02a0552b19b1b87852298567177ddac278e9f2b",
+      "bytes": 312393
+    },
+    "答辩逐页讲稿.md": {
+      "sha256": "9e984800b13561cf40c1736ef25e39bcd86c52da70550ec6e7dff83f9ad72e04",
+      "bytes": 6451
+    },
+    "README.md": {
+      "sha256": "62199ede4d654f845da5d6c87c3064ba563c7de5b2b3d00062abe6f46d9f6770",
+      "bytes": 4382
+    }
+  },
+  "docx": {
+    "pages": 20,
+    "body_chinese_characters": 8816,
+    "references": 16,
+    "changed_package_parts": [
+      "word/document.xml",
+      "word/settings.xml"
+    ],
+    "sections_unchanged": true,
+    "assessment_rows_unchanged": true,
+    "original_template_unchanged": true,
+    "native_word_export": true,
+    "all_pages_visually_reviewed": true,
+    "render_docx_fallback": "LibreOffice absent; Word COM PDF plus Poppler used"
+  },
+  "pptx": {
+    "slides": 13,
+    "main_slides": 10,
+    "hidden_slides": [
+      11,
+      12,
+      13
+    ],
+    "planned_speaking_seconds": 360,
+    "notes_with_sources": 13,
+    "native_tables": 9,
+    "embedded_images": 2,
+    "first_party_import": true,
+    "structural_layout_font_checks": true,
+    "native_powerpoint_open_and_export": {
+      "HiddenSlides": [
+        11,
+        12,
+        13
+      ],
+      "Slides": 13,
+      "Exported": true,
+      "Version": "12.0",
+      "Application": "Microsoft PowerPoint"
+    },
+    "all_slides_visually_reviewed": true,
+    "actual_live_defense_timing_tested": false
+  },
+  "research_boundary": "No new plugin tests in this delivery. 17 core / 12 two-host checks are 2026-11-12 historical results. Candidate novelty, general correctness and performance advantage remain unverified.",
+  "pending_fields": [
+    "phone number",
+    "confirm provisional project source/nature",
+    "confirm estimated 2000 CNY budget"
+  ],
+  "source_correction": "Reference [2] uses institutional full title Operational transformation for dependency conflict resolution in real-time collaborative 3D design systems; DOI 10.1145/2145204.2145412."
+}

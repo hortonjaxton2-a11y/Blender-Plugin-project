@@ -1,0 +1,12 @@
+test_python_adapters_compile (test_adapter_syntax.AdapterSyntaxTests.test_python_adapters_compile) ... ok
+test_coordinate_round_trips (test_protocol.ProtocolTests.test_coordinate_round_trips) ... ok
+test_invalid_protocol_is_rejected (test_protocol.ProtocolTests.test_invalid_protocol_is_rejected) ... ok
+test_packet_round_trip (test_protocol.ProtocolTests.test_packet_round_trip) ... ok
+test_room_revisions_are_monotonic (test_protocol.ProtocolTests.test_room_revisions_are_monotonic) ... ok
+test_room_relay_snapshot_and_lock (test_server.ServerTests.test_room_relay_snapshot_and_lock) ... ok
+test_obj_round_trip (test_zbrush_bridge.ZBrushBridgeTests.test_obj_round_trip) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.065s
+
+OK

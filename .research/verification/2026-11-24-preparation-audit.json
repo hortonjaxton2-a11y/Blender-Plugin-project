@@ -1,0 +1,142 @@
+{
+  "verified_at": "2026-11-24T16:16:08.123171+08:00",
+  "package": {
+    "archive_sha256": "46fefc5c7f871b02036dec9b532c5707a95d0c685830fb7448fc93c601baef78",
+    "matches_manifest": true,
+    "files": {
+      "__init__.py": {
+        "sha256": "811c33839b010c86b2ce4af95dcd6866555d67ca355adf414dd533f0b42f63d4",
+        "matches": true
+      },
+      "core.py": {
+        "sha256": "7f4fd181543c836d5305fce6ca6b59148b5669bc56e35bc009e3dce8623cf76d",
+        "matches": true
+      },
+      "session.py": {
+        "sha256": "3b1ebd75e780f9783e01687ddf545f9e3768e5950e21e1fc2aa5aec035cda605",
+        "matches": true
+      },
+      "transport.py": {
+        "sha256": "4c53ddc03399bcc009359f74acf2df8c359a265f96be5ecc53a9e69b9e5d2f22",
+        "matches": true
+      }
+    }
+  },
+  "repositories": {
+    "mixer": {
+      "head": "5f6edaf971f6f5dc9fa976b1f4181bdf982aa482",
+      "working_tree_status": ""
+    },
+    "meerkat": {
+      "head": "740d6087bacad3e2704bc4b61d53e7137a3ece67",
+      "working_tree_status": ""
+    },
+    "multi-user": {
+      "head": "74c20b5cbc7a89b80fc55fcc28dbc4b78745a169",
+      "working_tree_status": ""
+    }
+  },
+  "artifacts": [
+    {
+      "path": "study/学习报告与复现指南.md",
+      "exists": true,
+      "sha256": "44980a682f8fc46c62444206aa318fef69fb7069ad9d996f4c488e1d88ce77ae"
+    },
+    {
+      "path": "study/学习报告与复现指南.pdf",
+      "exists": true,
+      "sha256": "cfd05b44c75a6b1177079e58ac6fe1a47e62ffccaad1616951bf7f51f51608c2"
+    },
+    {
+      "path": "study/环境配置与推进步骤.md",
+      "exists": true,
+      "sha256": "3d7f8fec3af8b1a90b4893981eed8d2108743dc6197c8db644a7cbeb638fea1f"
+    },
+    {
+      "path": "study/Blender协同研究方向与技术路线.md",
+      "exists": true,
+      "sha256": "d3df46565ca368618a72d3e115442c1209054064b178122891b665f7ba03ab53"
+    },
+    {
+      "path": "study/source-review/README.md",
+      "exists": true,
+      "sha256": "69a2234dc605ba9bc5842903254e71a76226f39e02cafa620af1b856bec619cb"
+    },
+    {
+      "path": "study/rea-analysis/README.md",
+      "exists": true,
+      "sha256": "b14b1b16b0267806a5dd08d0c68610d01426df1c79c2437640d7bdda2d233072"
+    },
+    {
+      "path": "study/craft-analysis/README.md",
+      "exists": true,
+      "sha256": "5640e99daa0f000ab948705e4972dfc7fa2436dfdbcb811a23388befbfa0b94f"
+    },
+    {
+      "path": "references/sources.lock.json",
+      "exists": true,
+      "sha256": "99d876d39c7b518c973f33d8110f43bd1325d1220f9f9ab83bbd437737229fb0"
+    },
+    {
+      "path": "study/algorithm-research-2026-11-11/算法研究报告.md",
+      "exists": true,
+      "sha256": "58534c88e3d5005c22db7eb34a60eb8ffb899fca063392b5c4c7ebdd7988200e"
+    },
+    {
+      "path": "study/algorithm-research-2026-11-11/算法研究报告.pdf",
+      "exists": true,
+      "sha256": "7f6a998215580ef46714ba4f149a6e6d4417233b01bfbbc9000724857e143f64"
+    },
+    {
+      "path": "plugin/ALGORITHM.md",
+      "exists": true,
+      "sha256": "1b5bed33ca917939a4543aee6e1ac1b2d0a3c3b9d06c540ac529840c5c67b985"
+    },
+    {
+      "path": "plugin/README.md",
+      "exists": true,
+      "sha256": "138bd93504c191614e530a1fab06d811b2f7a5759b7bb7ad7ea31daf105bf51f"
+    },
+    {
+      "path": "results/m0/SUMMARY.md",
+      "exists": true,
+      "sha256": "be336d97f0b373a91ddbeac8127b2d2005fec941a514854021bfcd2a2f3c886a"
+    },
+    {
+      "path": "results/codesign-v0.1/DELIVERY.md",
+      "exists": true,
+      "sha256": "952b27cacb286973b5135fc777d0f35bf9c14bb6f62d82177194e374f0cf8a99"
+    },
+    {
+      "path": "results/codesign-v0.1/20261112-183023/summary.json",
+      "exists": true,
+      "sha256": "871aae11fca3c1786b8c55f5a02a91594ca4941647bbe1843e646ab6f802a512"
+    },
+    {
+      "path": "study/meeting-2026-11-13/README.md",
+      "exists": true,
+      "sha256": "e17bfdff92e4872560b787632e9920c55ff07a2da67d40a94984cfa1c90235c9"
+    },
+    {
+      "path": "study/proposal-2026-11-17/v3/README.md",
+      "exists": true,
+      "sha256": "5094aabe209b56e1bc2f32518961d929b69fbe7b247cebf8902e8e9d812ff30b"
+    },
+    {
+      "path": "study/proposal-2026-11-17/v3/delivery-verification.json",
+      "exists": true,
+      "sha256": "504224a4953cd2c38ceb83413fb8cb0df06e5f086d8f79b0593d7655494d0325"
+    },
+    {
+      "path": "study/proposal-2026-11-17/v4/README.md",
+      "exists": true,
+      "sha256": "edb52dd2736d4cfb659d057d14bf1419e834fde8baac70dd3666de29d10dca96"
+    },
+    {
+      "path": "study/proposal-2026-11-17/v4/delivery-verification.json",
+      "exists": true,
+      "sha256": "615b7dc94f719c0ccff012545592a073ce353a3d1ef4f18e4ae440e326d5aa85"
+    }
+  ],
+  "boundary": "Existing artifacts and fixed source verified. Host experiments and historical probe results not rerun."
+}

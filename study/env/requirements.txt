@@ -1,0 +1,5 @@
+# Phase A-D core tooling (tested on this machine, 2026-10-29)
+# Activate .venv, then: python -m pip install -r study/env/requirements.txt
+pytest==9.2.0
+networkx==3.6.1
+numpy==2.4.6

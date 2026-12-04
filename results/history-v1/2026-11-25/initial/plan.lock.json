@@ -1,0 +1,17 @@
+{
+  "seed": 2026112502,
+  "generated": 1200,
+  "manual": 36,
+  "event_limit": 5,
+  "inputs_sha256": "612327bbb8e9c185764138a09a81e0c8954cd5f99d7cede3397a5ccf037586e2",
+  "sources": {
+    "experiments/history-v1/admission.py": "e189ec393b65f369b450674f9fb1733129907fa431e89d5518a0f4599fe214a8",
+    "experiments/history-v1/corpus.py": "ca5ebb616ab3a97d0a734458c492b79e6a1cbfb7dbc5f1368b4732d3fd945831",
+    "experiments/history-v1/oracle.py": "c7bd0396adfd972acadb2604310cf6cbf96c4ba82002b3417bcf6243ace93b87",
+    "experiments/history-v1/run.py": "2d73befb4e13c63fee6e876030c01b4a18913ce9cdfa566ac8818e46fb98be75",
+    "experiments/history-v1/CONTRACT.md": "6f79eac7eaaa2a4cfb39a6fe0657147d9aa80f98edb8c427ebb496cb531b470e",
+    "experiments/semantic-v2/reference.py": "1fe54990eb932e7df62ddc0b1397115ffc421dfb2d1627786790d16766cee4d1",
+    "experiments/semantic-v2/detector.py": "2a5cc20a43f42e1103dadaa7c9963a5ade2e6bc4ef2163ccd4fd8d5b40190161",
+    "experiments/semantic-v2/codec.py": "b447ddf06ae90bf406c0d38479604d04470ac9cbb41485b7cbf30d7ecf473ac8"
+  }
+}

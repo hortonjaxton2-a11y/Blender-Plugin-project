@@ -1,0 +1,21 @@
+{
+  "cases": 7528,
+  "manual_passed": 28,
+  "status": {
+    "SAFE": 1957,
+    "CONFLICT": 1512,
+    "INVALID": 4056,
+    "UNKNOWN": 3
+  },
+  "solver_status": {
+    "unsat": 1957,
+    "sat": 1306,
+    "not_called": 4265
+  },
+  "mismatches": 0,
+  "solver_unknown": 0,
+  "records_sha256": "2db01491b7af7f27f3cd9bc1739a8a0b9af368b1860b0e504982c4a8cccd1361",
+  "inputs_sha256": "8eb4d9ff6c429460a92c70603211e5a9f64f2233b9795c46a85dd77b3c3972b5",
+  "z3": "Z3 4.15.4.0",
+  "scope": "Concrete SR2 instances; independent structural prechecks plus SMT numeric effects; not condition synthesis"
+}

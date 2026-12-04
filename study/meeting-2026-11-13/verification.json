@@ -1,0 +1,37 @@
+{
+  "verified_at_utc": "2026-11-13T06:09:15.071118+00:00",
+  "files": {
+    "README.md": {
+      "bytes": 2058,
+      "sha256": "e17bfdff92e4872560b787632e9920c55ff07a2da67d40a94984cfa1c90235c9"
+    },
+    "组会汇报-放映版.pdf": {
+      "bytes": 1583950,
+      "sha256": "e5a5c8aed3e05c9229f4ae5cb15acaf981ed9da4a8881e9bbe672945d16eb73a",
+      "pages": 14
+    },
+    "组会汇报.pptx": {
+      "bytes": 311720,
+      "sha256": "4ba73ef10f581949c14d04a354650c3ad7f7f4d3a8c115ca0c2561d699b12b09"
+    },
+    "组会汇报稿.md": {
+      "bytes": 17240,
+      "sha256": "5244b46b164100ab6081e7db4fe1446ab36ff2776b37f879c97eb6f9cdab3202"
+    },
+    "组会汇报稿.pdf": {
+      "bytes": 221493,
+      "sha256": "f901590ff53c64123631029253178f15755a607066a55b41c9804d93906c1827",
+      "pages": 6
+    },
+    "逐页讲述提示.md": {
+      "bytes": 10837,
+      "sha256": "60de6fd07ebcad846b3d989b24c6d5f606b25801b20bc504ff0d84275b523c88"
+    }
+  },
+  "slide_count": 14,
+  "notes_count": 14,
+  "native_tables": 6,
+  "embedded_screenshots": 2,
+  "visual_qa": "All 14 slide renders and all 6 handout pages inspected.",
+  "render_boundary": "Artifact Tool render/import and package checks; not native PowerPoint execution."
+}

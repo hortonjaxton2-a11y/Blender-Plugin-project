@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "checked_at": "2026-11-25T16:13:52+08:00",
+  "python": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "python_version": "3.12.14",
+  "state_revision": 25,
+  "cases": 1236,
+  "manual": 36,
+  "generated": 1200,
+  "valid_generated_compatibility_groups": 812,
+  "mismatches": 0,
+  "queue_scenarios": 4,
+  "queue_received_messages": 13,
+  "queue_test_methods": 8,
+  "compatible_arrival_orders": 6,
+  "local_links_checked": 24,
+  "previous_rr1_sr2_plugin_preserved": true,
+  "scope": "Bounded HC1 record/source/link integrity; in-memory queue tests; no HC1 Blender/network/general proof/novelty claim",
+  "sources": {
+    "experiments/history-v1/CONTRACT.md": "6f79eac7eaaa2a4cfb39a6fe0657147d9aa80f98edb8c427ebb496cb531b470e",
+    "experiments/history-v1/README.md": "48609c1639058f81ee601d9a38aa642af0b4c6e992c126999bdabbc629c5da5f",
+    "experiments/history-v1/PROOF_NOTES.md": "4b75df9304a4c69282a38ac6540099dcbbc455cc0b102eda47545c5c9f4f9704",
+    "study/research-progress-2026-11-25-history.md": "50330bc8c6d1573a98e621d6d56ffcd808d406e3f3ecb8d090c5d4ef1d3657e3",
+    "experiments/history-v1/admission.py": "e189ec393b65f369b450674f9fb1733129907fa431e89d5518a0f4599fe214a8",
+    "experiments/history-v1/audit_delivery.py": "cfeb1faafbed00077368da8db1ba0b2d105218f44897bcbc51c5aa41b3856c86",
+    "experiments/history-v1/coordinator.py": "778ad022a253cce3db7689f242e6cd4342f9463c419a601c05975a21b1e01720",
+    "experiments/history-v1/corpus.py": "ca5ebb616ab3a97d0a734458c492b79e6a1cbfb7dbc5f1368b4732d3fd945831",
+    "experiments/history-v1/oracle.py": "c7bd0396adfd972acadb2604310cf6cbf96c4ba82002b3417bcf6243ace93b87",
+    "experiments/history-v1/queue_run.py": "b005d715add386d5d8e8096630314c386a1a4e8f6e19b7a79dc855f9d5bb9611",
+    "experiments/history-v1/run.py": "2d73befb4e13c63fee6e876030c01b4a18913ce9cdfa566ac8818e46fb98be75",
+    "experiments/history-v1/test_coordinator.py": "96e11a6fd008c9af0a28d4acfc3f6cf035f60dd7eb732fcc938d243114bd6748"
+  },
+  "results": {
+    "results/history-v1/2026-11-25/initial/summary.json": "1542e6796df1754c1d3b24b9fd24324d7f7837d29b381e4736976488f1e95cb2",
+    "results/history-v1/2026-11-25/queue-initial/summary.json": "98e701c6a59d5901ec60eaad1f7d3ba78bba88c9046d5a04cf5b975e54f40ba4"
+  }
+}

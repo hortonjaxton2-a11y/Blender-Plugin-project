@@ -1,0 +1,1 @@
+{"cases":3,"extension_cache_hits":0,"old_new_reference_queries":6,"safe_new_values":{"t":5,"u":10},"safe_old_values":{"t":3,"u":6},"same_scene_different_decision":true,"same_scene_labels":["CONFLICT","SAFE"],"scope":"Three constructed witnesses under existing HC1-S1; no new reuse algorithm, host result or novelty proof","status":"pass"}

@@ -1,0 +1,191 @@
+{
+  "id" : "c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43",
+  "uuid" : "c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43",
+  "name" : "Operational transformation for dependency conflict resolution in real-time collaborative 3D design systems",
+  "handle" : "10356/99016",
+  "metadata" : {
+    "cris.lastimport.scopus" : [ {
+      "value" : "2026-11-30T21:22:47Z",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "cris.lastimport.wos" : [ {
+      "value" : "2026-10-18T23:33:11Z",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "datacite.rights" : [ {
+      "value" : "metadata.only",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.contributor.author" : [ {
+      "value" : "Agustina",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : 0,
+      "place" : 0
+    }, {
+      "value" : "Sun, Chengzheng",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : 0,
+      "place" : 1
+    }, {
+      "value" : "Xu, Dong",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : 0,
+      "place" : 2
+    } ],
+    "dc.contributor.conference" : [ {
+      "value" : "Conference on Computer Supported Cooperative Work Companion (2012 : Seattle, USA)",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.contributor.school" : [ {
+      "value" : "School of Computer Engineering",
+      "language" : "en",
+      "authority" : "0064fbb7-8b8b-47d3-a556-4cf196429817",
+      "confidence" : 600,
+      "place" : 0
+    } ],
+    "dc.date.accessioned" : [ {
+      "value" : "2013-07-31T06:11:52Z",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.available" : [ {
+      "value" : "2013-07-31T06:11:52Z",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.copyright" : [ {
+      "value" : "2012",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.issued" : [ {
+      "value" : "2012",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.description.abstract" : [ {
+      "value" : "Conflict resolution is one major challenge in real-time distributed collaborative 3D design systems, which allow concurrent collaborative work on shared 3D documents. Operational Transformation (OT) is a core conflict resolution technique in a range of real-world collaborative systems. No existing OT technique is, however, capable of resolving conflicts among objects with dependency relations, i.e. an update of one object may propagate to other connected/dependent objects, which is commonly used in 3D or complex graphic design systems. This paper contributes a novel OT solution with such a capability for collaborative 3D design systems. This work is the first to extend OT capability to dependency conflict resolution, and OT application scope from 1D/2D to 3D applications, thus advancing the state-of-the-art of OT in both theory and practical application. The proposed solution has been theoretically verified for its correctness in detecting dependency conflicts and achieving consistent results, and implemented in the CoMaya collaborative design system.",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.citation" : [ {
+      "value" : "Agustina, Sun, C., & Xu, D. (2012). Operational transformation for dependency conflict resolution in real-time collaborative 3D design systems. Proceedings of the ACM 2012 conference on Computer Supported Cooperative Work - CSCW '12, 1401-1410.",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.doi" : [ {
+      "value" : "10.1145/2145204.2145412",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.uri" : [ {
+      "value" : "https://hdl.handle.net/10356/99016",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.language.iso" : [ {
+      "value" : "en",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.title" : [ {
+      "value" : "Operational transformation for dependency conflict resolution in real-time collaborative 3D design systems",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.type" : [ {
+      "value" : "Conference Paper",
+      "language" : "en",
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dspace.entity.type" : [ {
+      "value" : "Publication",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ]
+  },
+  "inArchive" : true,
+  "discoverable" : true,
+  "withdrawn" : false,
+  "lastModified" : "2026-11-30T21:22:48.821+00:00",
+  "entityType" : "Publication",
+  "type" : "item",
+  "uniqueType" : "core.item",
+  "_links" : {
+    "accessStatus" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/accessStatus"
+    },
+    "bundles" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/bundles"
+    },
+    "identifiers" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/identifiers"
+    },
+    "mappedCollections" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/mappedCollections"
+    },
+    "owningCollection" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/owningCollection"
+    },
+    "relationships" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/relationships"
+    },
+    "version" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/version"
+    },
+    "templateItemOf" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/templateItemOf"
+    },
+    "thumbnail" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/thumbnail"
+    },
+    "metrics" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/metrics"
+    },
+    "submitter" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/submitter"
+    },
+    "self" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43"
+    }
+  }
+}

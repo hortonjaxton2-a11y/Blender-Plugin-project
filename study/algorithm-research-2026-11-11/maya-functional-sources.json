@@ -1,0 +1,203 @@
+{
+  "checked_at_utc": "2026-11-11T10:09:44.917262+00:00",
+  "scope_correction": "Include functionally similar Maya collaboration tools without requiring CoMaya lineage. Prefer source; separate source, generic samples, and product documentation.",
+  "original_manifest": "source-manifest.json",
+  "repositories": {
+    "omniverse-connect-samples": {
+      "path": "references/maya-related/omniverse-connect-samples",
+      "remote": "https://github.com/NVIDIA-Omniverse/connect-samples.git",
+      "commit": "be7c4bde023aca535788b7cf685e97c0c80e01ee",
+      "tag": "v205.0.0",
+      "worktree_clean": true,
+      "license_scope": "MIT; sample code only",
+      "built_or_executed": false,
+      "reviewed_files": [
+        {
+          "path": "references/maya-related/omniverse-connect-samples/README.md",
+          "sha256": "ae10840de3365e05841c1e4a8a3a55e7fdf7a2454f659589cfc555f59723f893",
+          "bytes": 18304
+        },
+        {
+          "path": "references/maya-related/omniverse-connect-samples/LICENSE.md",
+          "sha256": "a0e4ec8c818d685672501d5a9fecbb494449dba7f71b8b9bfef3777a18af4052",
+          "bytes": 1121
+        },
+        {
+          "path": "references/maya-related/omniverse-connect-samples/source/pyHelloWorld/liveSession.py",
+          "sha256": "1f0f58848b264d6acd8dd31dcd606e3d41db0c980aaae35d1e3baa0c5213e1f1",
+          "bytes": 18000
+        }
+      ],
+      "default_branch_observed_commit": "d79899c842bc504eb1c6fc4222c3dc8d4c1d0f23",
+      "selection_reason": "Historical v205.0.0 contains LiveSession source; observed default branch only has README. Generic sample is not Maya Connector source; SDK internals not reviewed."
+    },
+    "p4gt-maya": {
+      "path": "references/maya-related/p4gt-maya",
+      "remote": "https://github.com/perforce/p4gt-maya.git",
+      "commit": "1e3c55b5ff6c9b98331eb6ce5a6751f9e940004a",
+      "tag": null,
+      "worktree_clean": true,
+      "license_scope": "BSD-3-Clause style root text plus third-party notices",
+      "built_or_executed": false,
+      "reviewed_files": [
+        {
+          "path": "references/maya-related/p4gt-maya/README.md",
+          "sha256": "c7f1dd596445c59101553b1e7aa7010b6f2d946f9561f124f975d781df07e281",
+          "bytes": 4177
+        },
+        {
+          "path": "references/maya-related/p4gt-maya/LICENSE.txt",
+          "sha256": "bb46f4a68a0cc4964295712eeb952a0ec7c4e782a71f8552e060862f45a18668",
+          "bytes": 13937
+        },
+        {
+          "path": "references/maya-related/p4gt-maya/maya/CheckOutCommand.cpp",
+          "sha256": "3d52c544feb95c6f55f3e886ded1c05cdf07cd42bcbb3834fd0921f9e538dd8a",
+          "bytes": 347
+        },
+        {
+          "path": "references/maya-related/p4gt-maya/libp4gt/PluginOperations.cpp",
+          "sha256": "ef35b406b9320f51220ac8dfaf0c843ab98ada813cbb06b636630ca5a4e3fba4",
+          "bytes": 23202
+        }
+      ]
+    }
+  },
+  "web_sources": [
+    {
+      "id": "OV1",
+      "url": "https://docs.omniverse.nvidia.com/connect/latest/maya/native.html",
+      "level": "official product documentation",
+      "supports": [
+        "Maya Native 208.0 onward bidirectional Live workflow",
+        "Nucleus USD via Maya-USD proxy",
+        "experimental Live with future connector support warning"
+      ],
+      "unknown": [
+        "same-property arbitration",
+        "complete semantic conflict algorithm"
+      ],
+      "downloaded_product": false
+    },
+    {
+      "id": "BH1",
+      "url": "https://glassboxtech.com/products/beehive",
+      "level": "official product documentation",
+      "supports": [
+        "Maya/Unreal multi-user editing",
+        "History Stack and checkpoints"
+      ],
+      "unknown": [
+        "ordering",
+        "locking",
+        "conflict-resolution algorithm",
+        "current install compatibility"
+      ],
+      "downloaded_product": false
+    },
+    {
+      "id": "P44",
+      "url": "https://help.perforce.com/helix-core/server-apps/cmdref/current/Content/P4Guide/resolve.lock.exclusive.html",
+      "level": "official protocol/product documentation",
+      "supports": [
+        "p4 lock restricts submission; +l restricts concurrent opening"
+      ]
+    },
+    {
+      "id": "SS1",
+      "url": "https://support.syncsketch.com/hc/en-us/articles/32394096342676-Getting-started-with-the-Maya-Plugin",
+      "repository": "https://github.com/syncsketch/syncsketch-maya",
+      "classification": "review integration; not counted as jointly editing a shared 3D scene"
+    },
+    {
+      "id": "LL1",
+      "url": "https://github.com/Autodesk/LiveLink",
+      "classification": "Maya to Unreal streaming; not established as multiuser scene conflict arbitration"
+    }
+  ],
+  "adjacent_candidate_screening": [
+    {
+      "repository": "https://github.com/michelmasi/testCollabMaya",
+      "decision": "not a plugin implementation",
+      "observed": "two .mb scene files; no plugin algorithm source identified"
+    },
+    {
+      "repository": "https://github.com/AO-StreetArt/CLyman",
+      "decision": "generic backend adjacent reference",
+      "observed": "no Maya adapter verified; not counted as a Maya plugin"
+    }
+  ],
+  "searches": [
+    {
+      "file": "github-search-maya-functional.json",
+      "queries": [
+        {
+          "query": "maya collaboration",
+          "total": 16,
+          "returned": 16
+        },
+        {
+          "query": "maya collaborative",
+          "total": 12,
+          "returned": 12
+        },
+        {
+          "query": "maya multiuser",
+          "total": 0,
+          "returned": 0
+        },
+        {
+          "query": "maya multiplayer",
+          "total": 5,
+          "returned": 5
+        },
+        {
+          "query": "maya collab",
+          "total": 5,
+          "returned": 5
+        }
+      ]
+    },
+    {
+      "file": "github-search-maya-functional-extra.json",
+      "queries": [
+        {
+          "query": "maya \"synchronization\"",
+          "total": 8,
+          "returned": 8
+        },
+        {
+          "query": "maya \"collaborative\" in:readme language:C++",
+          "total": 41,
+          "returned": 41
+        },
+        {
+          "query": "maya \"multi-user\" in:readme language:Python",
+          "total": 134,
+          "returned": 100
+        },
+        {
+          "query": "beehive maya in:readme",
+          "total": 47,
+          "returned": 47
+        },
+        {
+          "query": "maya verse in:name,description",
+          "total": 18,
+          "returned": 18
+        },
+        {
+          "query": "maya live collaboration in:readme",
+          "total": 1216,
+          "returned": 100
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No exhaustive GitHub code search; at most first 100 results per repository query",
+    "No new runtime or network test",
+    "No Maya Connector or BeeHive product installed",
+    "No closed-source algorithm inferred from marketing features"
+  ]
+}

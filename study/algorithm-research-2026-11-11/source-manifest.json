@@ -1,0 +1,221 @@
+{
+  "checked_at_utc": "2026-11-11T05:33:52.799475+00:00",
+  "repositories": {
+    "mixer": {
+      "path": "references/plugins/mixer",
+      "remote": "https://github.com/ubisoft/mixer.git",
+      "commit": "5f6edaf971f6f5dc9fa976b1f4181bdf982aa482",
+      "worktree_clean": true,
+      "sparse_paths": null
+    },
+    "meerkat": {
+      "path": "references/plugins/meerkat",
+      "remote": "https://github.com/arryllopez/meerkat.git",
+      "commit": "740d6087bacad3e2704bc4b61d53e7137a3ece67",
+      "worktree_clean": true,
+      "sparse_paths": null
+    },
+    "multi-user": {
+      "path": "references/plugins/multi-user",
+      "remote": "https://gitlab.com/slumber/multi-user.git",
+      "commit": "74c20b5cbc7a89b80fc55fcc28dbc4b78745a169",
+      "worktree_clean": true,
+      "sparse_paths": null
+    },
+    "cross-dcc-live-coop": {
+      "path": "references/maya-related/cross-dcc-live-coop",
+      "remote": "https://github.com/jqt541888/Cross-DCC-Live-Coop.git",
+      "commit": "0e862da4d67937c708c348224a06b51f1a665764",
+      "worktree_clean": true,
+      "sparse_paths": null
+    },
+    "maya-usd": {
+      "path": "references/maya-related/maya-usd",
+      "remote": "https://github.com/Autodesk/maya-usd.git",
+      "commit": "0e06fbe5e094cc28162e1f9c2e7ef5f579fb2538",
+      "worktree_clean": true,
+      "sparse_paths": [
+        "doc",
+        "lib/mayaUsd/ufe",
+        "lib/mayaUsd/utils",
+        "lib/usdLayerEditor/lib",
+        "test/lib/mayaUsd/fileio"
+      ]
+    },
+    "TRACER-scene-distribution": {
+      "path": "references/maya-related/tracer-scene-distribution",
+      "remote": "https://github.com/FilmakademieRnd/TracerSceneDistribution.git",
+      "commit": "1db3b15d9ee26dd32455f4cba2454888d6b0a885",
+      "worktree_clean": true,
+      "sparse_paths": [
+        ".doc",
+        "Blender"
+      ]
+    },
+    "DataHub": {
+      "path": "references/maya-related/tracer-datahub",
+      "remote": "https://github.com/FilmakademieRnd/DataHub.git",
+      "commit": "f16e00d0627ee1f27d826d67d202ca3de6ea0b04",
+      "worktree_clean": true,
+      "sparse_paths": null
+    }
+  },
+  "files": {
+    "references/plugins/mixer/mixer/handlers_generic.py": {
+      "sha256": "8c65ef0e15bb477915171ef4fa2b9bc210792ddeb1ad6ad946cef8f6cc0672b3",
+      "bytes": 5579
+    },
+    "references/plugins/mixer/mixer/blender_data/struct_proxy.py": {
+      "sha256": "e67bc2828c9ca491735dd8e9a99df975ee6c36e6cc305cb50a418d4f18c01b59",
+      "bytes": 10506
+    },
+    "references/plugins/mixer/mixer/blender_data/bpy_data_proxy.py": {
+      "sha256": "c60f9eb2aeca3384a31f40ca2bbf47d0b7172bc8d0c1500258e1962015eea8b4",
+      "bytes": 28298
+    },
+    "references/plugins/mixer/mixer/blender_data/proxy.py": {
+      "sha256": "5f99f5ee7c1abff43e07f87287a0416ab3a28b8153e470286b2cb04c47bed0f9",
+      "bytes": 8648
+    },
+    "references/plugins/mixer/mixer/broadcaster/apps/server.py": {
+      "sha256": "20b1b492180862d1bb6a49cf668872075154202999f54745bc95cf825a3db062",
+      "bytes": 26383
+    },
+    "references/plugins/meerkat/blender_plugin/event_handlers.py": {
+      "sha256": "66b8c62d22896b1f1cc35bfa35e5f4e33010b6a33d761f0e9c5a33b18b8b4bcc",
+      "bytes": 34684
+    },
+    "references/plugins/meerkat/backend/meerkat-server/src/handlers/update_transform.rs": {
+      "sha256": "dfd589b539b5d4cc411ff2af9a7540a1d513911f28affb4c489908633262d1f5",
+      "bytes": 2274
+    },
+    "references/plugins/meerkat/backend/meerkat-server/src/handlers/helpers.rs": {
+      "sha256": "a81260fb44b6fe7f44746087e1edf288b27726c7ba9a2fc769fa3a9fca851c3d",
+      "bytes": 10047
+    },
+    "references/plugins/multi-user/multi_user/timers.py": {
+      "sha256": "652a798f7288ca5cd859174698487e73de4f1f47ceaf28fd8f2a7357a36c2522",
+      "bytes": 16436
+    },
+    "references/plugins/multi-user/multi_user/bl_types/bl_object.py": {
+      "sha256": "a30c45e92a248ba9c2f4ba50c10c26a6118542305912d7bfe2dc6ff8502dab40",
+      "bytes": 31116
+    },
+    "references/plugins/multi-user/multi_user/wheels/replication-0.10.3-py3-none-any.whl": {
+      "sha256": "4a4097920c199d7a81b97839e92bf77f1407f83cf45871bbb58ed66f5b01dd81",
+      "bytes": 55262
+    },
+    "references/dependencies/replication-0.10.3/replication/porcelain.py": {
+      "sha256": "64c8af0e0b8f48c15ab5f89680aab85d13eec39f06798f140f76d5f8d2d74775",
+      "bytes": 16162
+    },
+    "references/dependencies/replication-0.10.3/replication/objects.py": {
+      "sha256": "aaa25181fda07d1cd0cede60536574493fa0bc7f52f7f3186bdaaa9ffab29d65",
+      "bytes": 5850
+    },
+    "references/dependencies/replication-0.10.3/replication/server.py": {
+      "sha256": "689c0431d6a1a9a6f42e312694c42a303b912cb6a92b3bf3f5bc3bc8c0c4ef36",
+      "bytes": 30862
+    },
+    "references/dependencies/replication-0.10.3/replication/repository.py": {
+      "sha256": "160a0951b394b5cc88c21d767764e576d4f2af6e5c59fa90093217fce96bb159",
+      "bytes": 10520
+    },
+    "references/dependencies/replication-0.10.3/replication/protocol.py": {
+      "sha256": "ea590bca8129b3c6b7f25cb3f1c7f3c8d1c538bcd8a966742e596e4420f3e0a1",
+      "bytes": 8206
+    },
+    "references/maya-related/cross-dcc-live-coop/crosscoop/model.py": {
+      "sha256": "b9c4121877967abf25a69fbbd79374dcafc772a968b26b74447df787dabc2d56",
+      "bytes": 4154
+    },
+    "references/maya-related/cross-dcc-live-coop/crosscoop/server.py": {
+      "sha256": "578817494a7ead552cbbecd43860a5d529708ae4844ab8e09afbc87252169379",
+      "bytes": 8829
+    },
+    "references/maya-related/cross-dcc-live-coop/adapters/maya/crosscoop_maya.py": {
+      "sha256": "ce3ffda691c394c5fcebd9d150861c3d30275fe1425cc50c92c1c452d2504156",
+      "bytes": 10525
+    },
+    "references/maya-related/cross-dcc-live-coop/tests/test_server.py": {
+      "sha256": "66e4c10416a5a5a913f862f61261dbea1655354d5aa0858850f594cc4b5fc252",
+      "bytes": 3015
+    },
+    "references/maya-related/cross-dcc-live-coop/LICENSE": {
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+      "bytes": 35821
+    },
+    "references/maya-related/maya-usd/doc/EditRouting.md": {
+      "sha256": "2a43361821c04e75de10416562e474f358e58741ec0416a5008c040a325fe9b4",
+      "bytes": 16059
+    },
+    "references/maya-related/maya-usd/doc/LayerLocking.md": {
+      "sha256": "c8e90800bf6b9fe943e93e10d6b06b0ad2d7e3de1aab56ce83a0dca06bdc0751",
+      "bytes": 7722
+    },
+    "references/maya-related/maya-usd/doc/LICENSE.md": {
+      "sha256": "1ac50a5abd5cff5331d59928d83369b66b0099a88f0111dc2175526b3c666dec",
+      "bytes": 11051
+    },
+    "references/maya-related/maya-usd/lib/usdLayerEditor/lib/layerLocking.cpp": {
+      "sha256": "d06f6cb428b10937059f7eaa6569b4e0d9f74a561444e691f9ca290ce798110c",
+      "bytes": 6647
+    },
+    "references/maya-related/tracer-scene-distribution/Blender/serverAdapter.py": {
+      "sha256": "f96e00290926157c5975450ce49ad669401a72de52a6856b19c559f9a0627764",
+      "bytes": 18881
+    },
+    "references/maya-related/tracer-scene-distribution/Blender/singleSelect.py": {
+      "sha256": "0d2110016c31179e7d5535bd453a7c87fcfd99f393767e102dd8615cbf4a0f41",
+      "bytes": 4267
+    },
+    "references/maya-related/tracer-scene-distribution/Blender/SceneObjects/SceneObject.py": {
+      "sha256": "0dfee133d030d0d27349160437f33f207ba7196d01f49f352e9bc5356f6c6ebf",
+      "bytes": 10667
+    },
+    "references/maya-related/tracer-scene-distribution/Blender/LICENSE.TXT": {
+      "sha256": "09db20888792dd08fcffd68ae8ed15b756b3ddae317dbafd9536f87f06a9a2cc",
+      "bytes": 1106
+    },
+    "references/maya-related/tracer-scene-distribution/Blender/License_Info.txt": {
+      "sha256": "5e68eb5e536bec48a2a97af38d72fa698a0176595c1b06f51823d0bc8e9971ee",
+      "bytes": 1112
+    },
+    "references/maya-related/tracer-datahub/plugins/SyncServer/src/messageReceiver.cpp": {
+      "sha256": "45dee99b45526963a583baf279ed610746701708becabce9e9213f7753d53480",
+      "bytes": 8151
+    },
+    "references/maya-related/tracer-datahub/License.txt": {
+      "sha256": "c22eadc8a1b9f8faeb16f3a2443c1ada2ef3c2c583bc3373984e064382cec6c6",
+      "bytes": 1467
+    },
+    "papers/2008-CoMaya Incorporating Advanced Collaboration Capabilities into 3D Digital Media Design Tools.pdf": {
+      "sha256": "71b8cf9c28087ef0ee45d8629329d586ef102afb979b08af4acd02085af31aad",
+      "bytes": 1067672
+    },
+    "papers/2013 Dependency-conflict Detection in Real-time Collaborative 3D Design Systems.pdf": {
+      "sha256": "0580b9d1d4e67af900baed9dcb52adaf5f1c8e045d385b24f72a6bd313e2ee9b",
+      "bytes": 1681823
+    },
+    "papers/related-work-2026-11-11/coordination-avoidance.pdf": {
+      "sha256": "5ec38019fe24187b985d1db2f36ba7717d191c46c2abb2b792d49f8df6f85cad",
+      "bytes": 386726
+    },
+    "papers/related-work-2026-11-11/cot-2009.pdf": {
+      "sha256": "eb5c0c8eaa04104cb1653beae3780e287bda18834ffcfc1d5f38b5dc3fa70e0e",
+      "bytes": 1437188
+    },
+    "papers/related-work-2026-11-11/move-op-trees.pdf": {
+      "sha256": "36188a197c233ed0663461d67c50ddf4b725ae2e163f875f0184736a46bb79fe",
+      "bytes": 966102
+    },
+    "papers/related-work-2026-11-11/semantic-conflict-2026.pdf": {
+      "sha256": "b6d5c553d23d33c394c02efd8557615107476732ea1598f5386fe53e9ea8f552",
+      "bytes": 664800
+    }
+  },
+  "replication_wheel_comparison": {
+    "file_count": 19,
+    "mismatches": []
+  }
+}

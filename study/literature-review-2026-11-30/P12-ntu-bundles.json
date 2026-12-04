@@ -1,0 +1,45 @@
+{
+  "_links" : {
+    "self" : {
+      "href" : "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/bundles"
+    }
+  },
+  "_embedded" : {
+    "bundles" : [ {
+      "uuid" : "aab4d5ec-c9ef-4f7b-b617-26b972fdb883",
+      "name" : "LICENSE",
+      "handle" : null,
+      "metadata" : {
+        "dc.title" : [ {
+          "value" : "LICENSE",
+          "language" : null,
+          "authority" : null,
+          "confidence" : -1,
+          "place" : 0
+        } ]
+      },
+      "type" : "bundle",
+      "uniqueType" : "core.bundle",
+      "_links" : {
+        "item" : {
+          "href" : "https://dr.ntu.edu.sg/server/api/core/bundles/aab4d5ec-c9ef-4f7b-b617-26b972fdb883/item"
+        },
+        "bitstreams" : {
+          "href" : "https://dr.ntu.edu.sg/server/api/core/bundles/aab4d5ec-c9ef-4f7b-b617-26b972fdb883/bitstreams"
+        },
+        "primaryBitstream" : {
+          "href" : "https://dr.ntu.edu.sg/server/api/core/bundles/aab4d5ec-c9ef-4f7b-b617-26b972fdb883/primaryBitstream"
+        },
+        "self" : {
+          "href" : "https://dr.ntu.edu.sg/server/api/core/bundles/aab4d5ec-c9ef-4f7b-b617-26b972fdb883"
+        }
+      }
+    } ]
+  },
+  "page" : {
+    "number" : 0,
+    "size" : 20,
+    "totalPages" : 1,
+    "totalElements" : 1
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "status": "pass",
+  "binary": "D:\\Blender\\blender-4.5.15-windows-x64\\blender.exe",
+  "binary_sha256": "935e4bed28e51d08b8e1fbcc31dcccc000cc1c3dd065d82dcb1da813e75db795",
+  "versions": {
+    "alice": "4.5.15 LTS",
+    "bob": "4.5.15 LTS"
+  },
+  "cases": [
+    {
+      "case": "rr_sum_inputs",
+      "status": "SAFE",
+      "schedule": "fragment",
+      "method": null,
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 1,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 1.0,
+            "b": 1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "applied": [
+            1
+          ],
+          "case": "rr_sum_inputs",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 1.0,
+            "b": 1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "t": [
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 1,
+          "status": "SAFE",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 1.0,
+            "b": 1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "applied": [
+            1
+          ],
+          "case": "rr_sum_inputs",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 1.0,
+            "b": 1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "t": [
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 1,
+          "status": "SAFE",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "rr_control_reactive",
+      "status": "SAFE",
+      "schedule": "normal",
+      "method": null,
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 1,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 8.0,
+            "b": 3.0,
+            "c": 1.0,
+            "t": 3.0,
+            "z": 0.0
+          },
+          "applied": [
+            1
+          ],
+          "case": "rr_control_reactive",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 8.0,
+            "b": 3.0,
+            "c": 1.0,
+            "t": 3.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [
+              "c",
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 1,
+          "status": "SAFE",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 8.0,
+            "b": 3.0,
+            "c": 1.0,
+            "t": 3.0,
+            "z": 0.0
+          },
+          "applied": [
+            1
+          ],
+          "case": "rr_control_reactive",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 8.0,
+            "b": 3.0,
+            "c": 1.0,
+            "t": 3.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [
+              "c",
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 1,
+          "status": "SAFE",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "rr_captured_freeze",
+      "status": "SAFE",
+      "schedule": "reconnect",
+      "method": null,
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 2,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 2.0,
+            "t": 1.0,
+            "z": 9.0
+          },
+          "applied": [
+            "snapshot:2"
+          ],
+          "case": "rr_captured_freeze",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "t": 1.0,
+            "z": 9.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "t": [],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 2,
+          "status": "SAFE",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 2.0,
+            "t": 1.0,
+            "z": 9.0
+          },
+          "applied": [
+            "snapshot:2"
+          ],
+          "case": "rr_captured_freeze",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "t": 1.0,
+            "z": 9.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "t": [],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 2,
+          "status": "SAFE",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "rr_reordered_commits",
+      "status": "SAFE",
+      "schedule": "reorder",
+      "method": null,
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 2,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 2.0,
+            "b": 3.0,
+            "t": 5.0,
+            "z": 9.0
+          },
+          "applied": [
+            1,
+            2
+          ],
+          "case": "rr_reordered_commits",
+          "duplicate_commits": 1,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 3.0,
+            "t": 5.0,
+            "z": 9.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "t": [
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 2,
+          "status": "SAFE",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 2.0,
+            "b": 3.0,
+            "t": 5.0,
+            "z": 9.0
+          },
+          "applied": [
+            1,
+            2
+          ],
+          "case": "rr_reordered_commits",
+          "duplicate_commits": 1,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 3.0,
+            "t": 5.0,
+            "z": 9.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "t": [
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 2,
+          "status": "SAFE",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "rr_competing_values",
+      "status": "CONFLICT",
+      "schedule": "normal",
+      "method": null,
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 0,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "rr_competing_values",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "CONFLICT",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "rr_competing_values",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "CONFLICT",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "rr_requires_precedence",
+      "status": "CONFLICT",
+      "schedule": "normal",
+      "method": null,
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 0,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "rr_requires_precedence",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "CONFLICT",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "rr_requires_precedence",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "CONFLICT",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "rr_stale_context",
+      "status": "UNKNOWN",
+      "schedule": "normal",
+      "method": null,
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 0,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "rr_stale_context",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "UNKNOWN",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "rr_stale_context",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 0.0,
+            "b": 1.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "UNKNOWN",
+          "type": "checked"
+        }
+      }
+    }
+  ],
+  "exit_codes": {
+    "alice": 0,
+    "bob": 0
+  },
+  "transport": "localhost TCP; application-level injected schedules"
+}

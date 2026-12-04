@@ -1,0 +1,283 @@
+{
+  "checked_at": "2026-11-30T22:42:23.912750+08:00",
+  "archive": {
+    "sha256": "8678d67336aa1bdb6cea8a680ca1708f7b41824ab6c978b8a7ed219d7b378a50",
+    "extracted_files_verified": 201
+  },
+  "syntax": {
+    "python_files_parsed": 44,
+    "files": [
+      "02_code/20261121_c2-proof/scripts/c2_degenerate_check.py",
+      "02_code/20261121_c2-proof/scripts/c2_mincut_check.py",
+      "02_code/20261123_c1-prototype/c1_capture.py",
+      "02_code/20261123_c1-prototype/c1_client.py",
+      "02_code/20261123_c1-prototype/c1_net.py",
+      "02_code/20261123_c1-prototype/c1_recover.py",
+      "02_code/20261123_c1-prototype/c1_replica.py",
+      "02_code/20261123_c1-prototype/c1_round.py",
+      "02_code/20261123_c1-prototype/c1_server.py",
+      "02_code/20261123_c1-prototype/study/analyze_logs.py",
+      "02_code/20261123_c1-prototype/study/make_schedule.py",
+      "02_code/20261123_c1-prototype/study/run_condition.py",
+      "02_code/20261123_c1-prototype/tests/bench_bot.py",
+      "02_code/20261123_c1-prototype/tests/e2e_client.py",
+      "02_code/20261123_c1-prototype/tests/gui_fidelity.py",
+      "02_code/20261123_c1-prototype/tests/run_bench.py",
+      "02_code/20261123_c1-prototype/tests/run_e2e.py",
+      "02_code/20261123_c1-prototype/tests/run_strategies.py",
+      "02_code/20261123_c1-prototype/tests/test_inplace.py",
+      "02_code/20261123_c1-prototype/tests/test_raw_delta.py",
+      "02_code/20261123_c1-prototype/tests/test_recover.py",
+      "02_code/20261123_c1-prototype/tests/test_undo.py",
+      "02_code/20261123_c1-prototype/tests/trace_replay.py",
+      "02_code/20261123_c1-prototype/tools/make_addon.py",
+      "02_code/20261123_c1-prototype/trace_to_ops.py",
+      "02_code/20261123_trace-recorder/blender_trace_recorder.py",
+      "02_code/20261123_trace-recorder/tests/gui_test_recorder.py",
+      "02_code/20261123_trace-recorder/tools/make_recorder_addon.py",
+      "02_code/20261123_trace-recorder/tools/normalize_traces.py",
+      "02_code/20261123_trace-recorder/trace_analyze.py",
+      "02_code/20261123_value-sim/scripts/aggregate.py",
+      "02_code/20261123_value-sim/scripts/drd_check.py",
+      "02_code/20261123_value-sim/scripts/drd_own_check.py",
+      "02_code/20261123_value-sim/scripts/fig_tradeoff.py",
+      "02_code/20261123_value-sim/scripts/pair_compare.py",
+      "02_code/20261123_value-sim/scripts/pair_matrix.py",
+      "02_code/20261123_value-sim/scripts/plan_exact.py",
+      "02_code/20261123_value-sim/scripts/plan_gap_dump.py",
+      "02_code/20261123_value-sim/scripts/plan_gap_solve.py",
+      "02_code/20261123_value-sim/scripts/probe_reads.py",
+      "02_code/20261123_value-sim/scripts/robust_summary.py",
+      "02_code/20261123_value-sim/scripts/run_sweep.py",
+      "02_code/20261123_value-sim/scripts/significance.py",
+      "02_code/20261123_value-sim/scripts/sim_collab.py"
+    ]
+  },
+  "ours": {
+    "plugin_source_files_and_zip_match_historical_receipt": true,
+    "historical_core_checks": 17,
+    "historical_host_checks": 12,
+    "hs1_result": {
+      "formula_readbacks": 73,
+      "inherited": 1603,
+      "labels": {
+        "CONFLICT": 258,
+        "INVALID": 42,
+        "INVALID_HISTORY": 111,
+        "INVALID_SCHEDULE": 1,
+        "SAFE": 805,
+        "UNKNOWN": 58,
+        "UNSCHEDULABLE": 15,
+        "WAIT": 45
+      },
+      "new_generated": 120,
+      "new_manual": 29,
+      "not_called": 210,
+      "solver_case_count": 1125,
+      "solver_queries": {
+        "sat": 1445,
+        "unsat": 1868
+      },
+      "solver_stages": {
+        "full_counterexample": {
+          "sat": 258,
+          "unsat": 805
+        },
+        "history_counterexample": {
+          "sat": 62,
+          "unsat": 1063
+        },
+        "states_feasible": {
+          "sat": 1125
+        }
+      },
+      "source_entries": 1752,
+      "status": "pass",
+      "type_guards": 4,
+      "unique": 1335
+    },
+    "hs1_source_files_match_receipt": [
+      "experiments/hc2-smt-v1/PROOF_NOTES.md",
+      "experiments/hc2-smt-v1/PROTOCOL.md",
+      "experiments/hc2-smt-v1/README.md",
+      "experiments/hc2-smt-v1/analyze.py",
+      "experiments/hc2-smt-v1/audit_delivery.py",
+      "experiments/hc2-smt-v1/encoding.py",
+      "experiments/hc2-smt-v1/hs_cases.py",
+      "experiments/hc2-smt-v1/hs_support.py",
+      "experiments/hc2-smt-v1/ordering.py",
+      "experiments/hc2-smt-v1/run.py",
+      "experiments/hc2-smt-v1/solver_env.py"
+    ],
+    "os1_summary_read_at_closeout": {
+      "base_labels": {
+        "CONFLICT": 144,
+        "INVALID": 5,
+        "INVALID_HISTORY": 3,
+        "SAFE": 116,
+        "UNKNOWN": 4,
+        "UNSCHEDULABLE": 2,
+        "WAIT": 3
+      },
+      "candidate_attempt_replay_checks": 7389,
+      "certificate_count": 91,
+      "certificates_by_kind": {
+        "final_definition_contradiction": 67,
+        "final_value_contradiction": 24
+      },
+      "checks_by_mode": {
+        "dag_unique": 1531,
+        "effects_gate": 593,
+        "naive": 4332,
+        "total_gate": 933
+      },
+      "four_mode_comparisons": 1108,
+      "inherited_checks": 77,
+      "kinds": {
+        "generated_new": 180,
+        "inherited": 77,
+        "manual_new": 20
+      },
+      "reference_edge_checks": 4332,
+      "smt_unique": 708,
+      "smt_uses": 1279,
+      "source_entries": 277,
+      "status": "pass",
+      "statuses": {
+        "PLANNED": 144,
+        "REJECTED": 17,
+        "UNRESOLVED": 116
+      },
+      "unique": 277
+    },
+    "os1_delivery_status": "pass"
+  },
+  "peer_package": [
+    {
+      "member": "c1_collab/__init__.py",
+      "source": "02_code/20261123_c1-prototype/c1_client.py",
+      "identical_bytes": true,
+      "zip_sha256": "40c7fc1c19033a7c74f5edbb44cf6938c52fb00cd946a56ec79f56358e52c567",
+      "source_sha256": "40c7fc1c19033a7c74f5edbb44cf6938c52fb00cd946a56ec79f56358e52c567"
+    },
+    {
+      "member": "c1_collab/c1_capture.py",
+      "source": "02_code/20261123_c1-prototype/c1_capture.py",
+      "identical_bytes": false,
+      "zip_sha256": "7b1c713c8a79647423f450bf8f35c2c0f3e73ab934c945ee4ba996f7aedf4900",
+      "source_sha256": "536fe7b33022d05adb909da950cc00032721769efdaa20a807047cb66f753188"
+    },
+    {
+      "member": "c1_collab/c1_net.py",
+      "source": "02_code/20261123_c1-prototype/c1_net.py",
+      "identical_bytes": true,
+      "zip_sha256": "c08b12a107a28e827939801c256d1cdeacc69361c946031fc4f91ef3051efa69",
+      "source_sha256": "c08b12a107a28e827939801c256d1cdeacc69361c946031fc4f91ef3051efa69"
+    },
+    {
+      "member": "c1_collab/c1_server.py",
+      "source": "02_code/20261123_c1-prototype/c1_server.py",
+      "identical_bytes": true,
+      "zip_sha256": "a60f5b67bb8b7b6066e6126471801cf4c4d410bd764a90b1b9fcb97f74ced5c7",
+      "source_sha256": "a60f5b67bb8b7b6066e6126471801cf4c4d410bd764a90b1b9fcb97f74ced5c7"
+    },
+    {
+      "member": "c1_collab/c1_round.py",
+      "source": "02_code/20261123_c1-prototype/c1_round.py",
+      "identical_bytes": true,
+      "zip_sha256": "d0a2871a410bbbb3e2559fbcbaabbcbae4f001b5ad8889d8a83fe574099010ab",
+      "source_sha256": "d0a2871a410bbbb3e2559fbcbaabbcbae4f001b5ad8889d8a83fe574099010ab"
+    },
+    {
+      "member": "c1_collab/c1_replica.py",
+      "source": "02_code/20261123_c1-prototype/c1_replica.py",
+      "identical_bytes": true,
+      "zip_sha256": "3e1b1fca8094284c53827fd607d1d6fb81abc47b32eeb5126a2fd81487d44991",
+      "source_sha256": "3e1b1fca8094284c53827fd607d1d6fb81abc47b32eeb5126a2fd81487d44991"
+    },
+    {
+      "member": "c1_collab/c1_recover.py",
+      "source": "02_code/20261123_c1-prototype/c1_recover.py",
+      "identical_bytes": true,
+      "zip_sha256": "b30394620244b2ff4e8ca9da20da55110ccf1c65b4b2951c83ec73ad67f8af97",
+      "source_sha256": "b30394620244b2ff4e8ca9da20da55110ccf1c65b4b2951c83ec73ad67f8af97"
+    },
+    {
+      "member": "c1_collab/sim_collab.py",
+      "source": "02_code/20261123_value-sim/scripts/sim_collab.py",
+      "identical_bytes": true,
+      "zip_sha256": "0eeb7dc77cb6a975f4e98cb9ba5f79fae815ee55beaf477e68822deccfcb4b20",
+      "source_sha256": "0eeb7dc77cb6a975f4e98cb9ba5f79fae815ee55beaf477e68822deccfcb4b20"
+    },
+    {
+      "member": "c1_collab/plan_exact.py",
+      "source": "02_code/20261123_value-sim/scripts/plan_exact.py",
+      "identical_bytes": true,
+      "zip_sha256": "9d1f02b0b86714305124ddf525f43002a9f065adbc65c25f642b9924e0563a24",
+      "source_sha256": "9d1f02b0b86714305124ddf525f43002a9f065adbc65c25f642b9924e0563a24"
+    }
+  ],
+  "supplied_records": {
+    "main": {
+      "rows": 540,
+      "mean_loss_percent": 6.0870072948889975,
+      "mean_stale_exact_per_100_derivations": 0.05268662019761796,
+      "aggregation": "Arithmetic mean of per-run ratios; recalculated from supplied records, not rerun experiments."
+    },
+    "calibrated": {
+      "rows": 540,
+      "mean_loss_percent": 10.958083218613252,
+      "mean_stale_exact_per_100_derivations": 0.049996669625640214,
+      "aggregation": "Arithmetic mean of per-run ratios; recalculated from supplied records, not rerun experiments."
+    },
+    "fidelity": {
+      "blender": "4.5.0",
+      "cases": 13,
+      "passed": 13,
+      "max_deviation": 1.1920928955078125e-07
+    },
+    "inplace": {
+      "rounds": 36,
+      "matching_rounds": 35,
+      "recorded_failures": [
+        [
+          "box40",
+          "round",
+          6,
+          [
+            "author replay differs",
+            "counters: {'kept': (12, 10), 'merge_ops': (12, 10)}",
+            "state: vids differ: 14",
+            "round delta differs between paths"
+          ]
+        ]
+      ]
+    },
+    "c2_graph_record": {
+      "instances": 2000,
+      "seed": 20261121,
+      "brute_checked": 1000,
+      "brute_mismatches": 0,
+      "with_conflicts": 1679,
+      "opt_better_than_masterA": 881,
+      "opt_better_than_best_side": 347,
+      "dropped_weight_masterA": 42941,
+      "dropped_weight_opt": 31192,
+      "note": "synthetic random instances; validates the reduction, not real editing behaviour"
+    }
+  },
+  "new_probe": {
+    "seed": 20261130,
+    "instances": 100,
+    "nodes_per_instance": 9,
+    "users": 3,
+    "full_subset_optimum_matches": 100,
+    "zero_node_budget_returns_proven_false": true,
+    "scope": "Supplied abstract conflict/dependency graph only; does not validate graph extraction, mesh semantics, or all inputs."
+  },
+  "limitations": [
+    "No plugin installed or modified; no Blender or network test run.",
+    "Peer results are supplied evidence; only listed arithmetic and consistency checks were repeated."
+  ],
+  "status": "pass"
+}

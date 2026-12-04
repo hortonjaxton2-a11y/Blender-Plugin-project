@@ -1,0 +1,115 @@
+{
+  "status": "pass",
+  "stage": "validated",
+  "offline_setup_seconds": 1.6838373140000016,
+  "unique_inputs": 150,
+  "origins": {
+    "sv2_manual": 16,
+    "sv2_generated": 48,
+    "sv1_inherited": 86
+  },
+  "statuses": {
+    "CONFLICT": 118,
+    "SAFE": 32
+  },
+  "new_inputs": 64,
+  "prefixes": 1091,
+  "author_calls": 1221,
+  "author_nonvacuity_sat": 1221,
+  "prefix_smt_checks": 2182,
+  "guarded": 12,
+  "initial_only_false_safe": [
+    "three_binding_cycle",
+    "zero_weight_cycle",
+    "ordered_bad_entry_no_swappable_pair",
+    "partially_ordered_three_cycle",
+    "sv2-draw-00",
+    "sv2-draw-02",
+    "sv2-draw-03",
+    "sv2-draw-04",
+    "sv2-draw-10",
+    "sv2-draw-11",
+    "sv2-draw-13",
+    "sv2-draw-14",
+    "sv2-draw-15",
+    "sv2-draw-23",
+    "sv2-draw-25",
+    "sv2-draw-26",
+    "sv2-draw-28",
+    "sv2-draw-29",
+    "sv2-draw-32",
+    "sv2-draw-35",
+    "sv2-draw-39",
+    "sv2-draw-40",
+    "sv2-draw-43",
+    "sv2-draw-45"
+  ],
+  "pair_only_false_safe": [
+    "ordered_bad_entry_no_swappable_pair",
+    "sv2-draw-00",
+    "sv2-draw-02",
+    "sv2-draw-03",
+    "sv2-draw-04",
+    "sv2-draw-10",
+    "sv2-draw-11",
+    "sv2-draw-13",
+    "sv2-draw-14",
+    "sv2-draw-15",
+    "sv2-draw-25",
+    "sv2-draw-26",
+    "sv2-draw-29",
+    "sv2-draw-32",
+    "sv2-draw-35",
+    "sv2-draw-40",
+    "sv2-draw-43"
+  ],
+  "costs": {
+    "encoding_seconds": {
+      "total": 0.14042265600011206,
+      "median": 0.0006759280000068202
+    },
+    "spec_io_seconds": {
+      "total": 4.953968030999846,
+      "median": 0.023601410499935582
+    },
+    "author_seconds": {
+      "total": 186.23419875300056,
+      "median": 0.7605675694998979
+    },
+    "author_output_recording_seconds": {
+      "total": 10.689777209999079,
+      "median": 0.04536046549998218
+    },
+    "result_processing_seconds": {
+      "total": 0.12895232900055476,
+      "median": 0.0004007744999512397
+    },
+    "complete_query_seconds": {
+      "total": 202.14731897900015,
+      "median": 0.8333364434999453
+    },
+    "offline_reference_seconds": {
+      "total": 0.10755054600016933,
+      "median": 0.0006299710000092773
+    },
+    "offline_diagnostic_seconds": {
+      "total": 282.43200140100043,
+      "median": 1.23854015750004
+    },
+    "query_wall_seconds": {
+      "total": 502.01371564299956,
+      "median": 2.154440901000015
+    },
+    "harness_seconds": {
+      "total": 17.326844716998778,
+      "median": 0.07702876900009414
+    }
+  },
+  "limits": [
+    "bounded finite domain",
+    "no author synthesis",
+    "single diagnostic timing pass",
+    "no new host or protocol run",
+    "no novelty claim"
+  ]
+}

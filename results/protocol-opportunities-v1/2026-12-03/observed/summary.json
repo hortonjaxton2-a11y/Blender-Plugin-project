@@ -1,0 +1,1 @@
+{"call_sites":{"initialize":120,"planning_search":711},"classifier_calls":831,"classifier_unique":374,"logical_peer_steps":699,"phases":{"ABORTED":16,"COMMITTED":104},"plan_unique":36,"plans":120,"rounds":120,"status":"pass","targeted_controls":4,"traces":52,"workflow_traces":48}

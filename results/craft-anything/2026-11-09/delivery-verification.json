@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-09T10:21:18.445953+00:00",
+  "release_zip_sha256": "45dbe3420d6254aa39ab8e15160a09539dd241ac1d1cc20fec9e7b175654a1fc",
+  "zip_members_matching_extracted": 23,
+  "craft_cli_calls_verified": 17,
+  "included_tracked_files_matching": {
+    "mixer": 205,
+    "meerkat": 68,
+    "multiuser": 192
+  },
+  "same_code_object_qualnames_rea_craft": 12,
+  "tracked_pyc": 22,
+  "comparable_pyc_pairs": 21,
+  "source_syntax_errors": 1,
+  "blender_versions": [
+    "4.5.15",
+    "5.2.3"
+  ],
+  "probes_per_version": 3,
+  "mcp_call": "app_source_import success",
+  "upstream_worktrees_clean": true
+}

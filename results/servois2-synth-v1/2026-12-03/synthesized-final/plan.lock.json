@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-03T21:49:59.292984+08:00",
+  "stage": "synthesized-final",
+  "sources": {
+    "experiments/servois2-multievent-v1/bridge.py": "4f7c90383a7a642feaeb3294d2e3e205fec5caf5d8b9765e9d20807775158668",
+    "experiments/servois2-multievent-v1/cases.py": "09ed3f8c47902e383820c2fe195ff3a2386a746fd72b1755c78ed2b1910b2f34",
+    "experiments/servois2-multievent-v1/run.py": "00f5d488ef837fa44053db00069a50c4c38c4d9513277b08d5312e02af1c01e0",
+    "experiments/servois2-synth-v1/PROTOCOL.md": "7089dcb8cc864e38587f55316a28c13751cfb4240b8e5b643b1ef3ac80277d20",
+    "experiments/servois2-synth-v1/RUN_NOTES.md": "155fcda520eee8791bd39bff1fb74d55f1c186bb6834e881e27dcd83b991570f",
+    "experiments/servois2-synth-v1/ss_eval.py": "d4f74cdd68aa6d5a4c7939fc29190306fb64629f6a2078f016e5d08925b19525",
+    "experiments/servois2-synth-v1/ss_online.py": "11f620f094bb3ce37261f7ffa6cf7134e3a625abbee16fd4978ef71b09406455",
+    "experiments/servois2-synth-v1/ss_specs.py": "7f815002736d253572c1633d54c3a7e41ce251177a6ba5a039d718a2fa905aa6",
+    "experiments/servois2-synth-v1/ss_wsl_synth.py": "628ddb2bdd91d433ce9ee8d0f6ede4c02bd05d728284d3ef4d7a6bbcf9df03ee",
+    "experiments/servois2-synth-v1/ss_wsl_synth_final.py": "6bbeb4859f5f7bfe84fb3488cb222b036c09365748ec58bd77ac6f6f52007444"
+  },
+  "inputs_sha256": "1cc7547d661bcd80fbb08b49a9bc01d3723136ee503ce4a4ef7082074f718dc9",
+  "prior_receipt_sha256": "17fad3c4ac54cd4c6905c6d623adcc458694c28f0b319a9afc8e7c73fe36a992",
+  "prior_attempt_failure_sha256": "3cb20a2ec471cc0a2f2d8b534936d30e81928ecca1f01485d59907f71049c93f",
+  "runtime": {
+    "executable_and_linked_hashes": {
+      "build/servois2/src/_build/default/run.exe": "409258923b45ea6c8384c98770451c591ad013a1a6505582599873082204d462",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "sysroot/usr/bin/z3": "c05be002097e2f2106efeeac03e58032e3f5cca10104f95d7a0ddc0bd3f907cb",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "sysroot/usr/bin/ocamlc": "84825ef63ded23b445acd4ef399e1bb0a11081976da4741e1033c8569eaa2bd6",
+      "sysroot/usr/bin/dune": "0f96511d2c00693c654072f02bc51243ac16794d80eb2e31e6b6a508d37e4af2",
+      "sysroot/usr/bin/menhir": "a76283c8fa5094e105f31cdd9d3c6ad3d526f7659df5df89eb3d0089d687a152"
+    },
+    "author_files": 186,
+    "archive_sha256": "b7bd1e8c571195b777f7c61d7a7cf2a1b07eda73a9226becb08cf7e4cd81f637",
+    "commit": "e0302cf8f0bc0f07de73d50ce7aebdb2da844ba8",
+    "dependency_lock_sha256": "e8b48f08f725cd06cba53fe251ba92d84e6b6132bb81cdab48496eadc1481a90",
+    "z3_version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "executable": "/usr/bin/python3"
+}

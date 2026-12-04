@@ -1,0 +1,1 @@
+{"compatible_delivery_permutations":6,"received_messages":13,"scenarios":4,"scope":"In-memory admission and message-arrival tests; no TCP or Blender execution","status":"pass","test_methods":8,"trace_sha256":"97bd3422f9214fe9cf50fe2c7c11c30794b8a1ce793715ee516f7646cbdb5df1"}

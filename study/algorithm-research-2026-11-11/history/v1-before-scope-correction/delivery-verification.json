@@ -1,0 +1,80 @@
+{
+  "checked_at_utc": "2026-11-11T05:39:39.058357+00:00",
+  "runtime": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "pdf": {
+    "pages": 16,
+    "bookmarks": 12,
+    "link_annotations": 31,
+    "nonempty_pages": true,
+    "replacement_character_absent": true,
+    "rendered_pages": 16,
+    "render_directory": "C:\\Users\\control\\Desktop\\Blender-Plugin-project\\tmp\\algorithm-research-20261111"
+  },
+  "evidence": {
+    "repositories_clean": 7,
+    "source_hashes_matched": 38,
+    "fixed_commit_source_links_checked": 19,
+    "wheel_files_equal": 19,
+    "upstream_tests_passed": 7,
+    "controlled_probes_passed": 3
+  },
+  "visual_review": {
+    "contact_sheet_pages": "1-16",
+    "full_page_samples": [
+      6,
+      10,
+      13,
+      16
+    ],
+    "result": "Chinese text, tables, pseudocode, links and footers visible; no clipping observed."
+  },
+  "scope_limits": [
+    "No Maya host execution",
+    "No new Blender concurrent network experiment",
+    "Original repository code unchanged",
+    "Candidate algorithm not implemented or proved",
+    "No CoMaya-derived open-source repository confirmed"
+  ],
+  "deliverable_files": {
+    "crosscoop-upstream-tests.txt": {
+      "sha256": "3c2fbfd4362c391fbdd967a30236367bb0841ba8874be149352fdf4af24be39f",
+      "bytes": 789
+    },
+    "filmakademie-repos.json": {
+      "sha256": "185b55fd8075e2512a8d61f2a2a676403e7582d32a1f48773991b1020249024c",
+      "bytes": 4144
+    },
+    "github-search-extra.json": {
+      "sha256": "0f567b91fe5eb097f72eaaf73a15ef0bc5ce4dd678ee74219087d2b15d581bc1",
+      "bytes": 13324
+    },
+    "github-search.json": {
+      "sha256": "2a644a5070b5e4301668ec088c186e541a9e1bb653fd113c3789ecfb68444f74",
+      "bytes": 34411
+    },
+    "mechanism-probes.json": {
+      "sha256": "39536f7a27c37caab40fd4ba69c18257a027747fe2e80be9c4764858848eaa40",
+      "bytes": 1901
+    },
+    "probe_mechanisms.py": {
+      "sha256": "f9ca461575b47fbe5d5e83bdf6d068068ccd68926d9f58a7ca0fd8ae72615d82",
+      "bytes": 3966
+    },
+    "README.md": {
+      "sha256": "be691fe27d55d37fafe5975b7c2c91949d85ae9c73f06aa9c1ccf3d294ace185",
+      "bytes": 2446
+    },
+    "source-manifest.json": {
+      "sha256": "2c0d10511a299536eaab3ea31d19ada07ae580d2842cb517a55099a797006db5",
+      "bytes": 9523
+    },
+    "算法研究报告.md": {
+      "sha256": "9f7535c1aa116324aa48e68159c39b55cde3e11cc4cf32900e23328806f6d226",
+      "bytes": 50624
+    },
+    "算法研究报告.pdf": {
+      "sha256": "24980cc7c9cc409078d6a782b3e1cbdae734b641b114e5de682a70511825e8e4",
+      "bytes": 330432
+    }
+  }
+}

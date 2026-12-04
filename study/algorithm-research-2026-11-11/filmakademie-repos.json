@@ -1,0 +1,140 @@
+[
+  {
+    "name": "AnimHost",
+    "description": null,
+    "default_branch": "main",
+    "size": 96520,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    }
+  },
+  {
+    "name": "DataHub",
+    "description": "A software agnostic communication infrastructure and toolset for plugging open-source tools into the pipeline of Virtual Productions and XR Productions.",
+    "default_branch": "main",
+    "size": 10640,
+    "license": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    }
+  },
+  {
+    "name": "Frapper",
+    "description": "Frapper features a node-based scene model with plugins for node types, a model-view-controller architecture, a panel-oriented user interface and a viewport using the Ogre 3D render engine. Frapper is developed at Filmakademie/Institute of Animation.",
+    "default_branch": "master",
+    "size": 129247,
+    "license": {
+      "key": "lgpl-2.1",
+      "name": "GNU Lesser General Public License v2.1",
+      "spdx_id": "LGPL-2.1",
+      "url": "https://api.github.com/licenses/lgpl-2.1",
+      "node_id": "MDc6TGljZW5zZTEx"
+    }
+  },
+  {
+    "name": "IMRL",
+    "description": "https://cli.filmakademie.de/imrl",
+    "default_branch": "main",
+    "size": 0,
+    "license": null
+  },
+  {
+    "name": "LBXExample",
+    "description": "LBX Example a sample implementation that shows how the Filmakademie TRACER framework can be used to create a location-based experience. It was created as part of the EU project EMIL and extends the TRACER framework by functionality focused on multi player network gaming. ",
+    "default_branch": "main",
+    "size": 597398,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    }
+  },
+  {
+    "name": "Palander",
+    "description": null,
+    "default_branch": "master",
+    "size": 36817,
+    "license": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    }
+  },
+  {
+    "name": "SegmentThat",
+    "description": null,
+    "default_branch": "main",
+    "size": 7016,
+    "license": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    }
+  },
+  {
+    "name": "SegmentThat_GSplat_UnityPlugin",
+    "description": null,
+    "default_branch": "main",
+    "size": 1414,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    }
+  },
+  {
+    "name": "TD25",
+    "description": null,
+    "default_branch": "main",
+    "size": 82099,
+    "license": null
+  },
+  {
+    "name": "TRACER",
+    "description": "TRACER is a software agnostic communication infrastructure and toolset for plugging open-source tools into a production pipeline.",
+    "default_branch": "master",
+    "size": 14514,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    }
+  },
+  {
+    "name": "TracerSceneDistribution",
+    "description": "Tracer scene distribution plugins allow the use of third party software as a Tracer scene host.",
+    "default_branch": "main",
+    "size": 121949,
+    "license": null
+  },
+  {
+    "name": "VPET",
+    "description": "VPET is a tablet based onset editing application to work within a virtual production environment.",
+    "default_branch": "VPET2.0",
+    "size": 2945462,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    }
+  }
+]

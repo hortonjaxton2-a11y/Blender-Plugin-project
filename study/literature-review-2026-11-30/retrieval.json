@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-30",
+  "attempts": [
+    {
+      "id": "P12-acm",
+      "url": "https://dl.acm.org/doi/pdf/10.1145/2145204.2145412",
+      "error": "<HTTPError 403: 'Forbidden'>",
+      "pdf": false
+    },
+    {
+      "id": "P12-ntu-bundles",
+      "url": "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/bundles",
+      "status": 200,
+      "content_type": "application/hal+json;charset=UTF-8",
+      "bytes": 1285,
+      "pdf": false
+    },
+    {
+      "id": "P18-publisher",
+      "url": "https://www.sciencedirect.com/science/article/pii/S147403461730486X",
+      "error": "<HTTPError 403: 'Forbidden'>",
+      "pdf": false
+    }
+  ]
+}

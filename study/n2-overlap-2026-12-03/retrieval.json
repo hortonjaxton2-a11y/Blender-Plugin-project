@@ -1,0 +1,59 @@
+[
+  {
+    "name": "snlp-1991",
+    "url": "https://cdn.aaai.org/AAAI/1991/AAAI91-099.pdf",
+    "checked_at": "2026-12-03T15:19:11.704926+08:00",
+    "http_status": 200,
+    "content_type": "application/pdf",
+    "final_url": "https://cdn.aaai.org/AAAI/1991/AAAI91-099.pdf",
+    "bytes": 1094448,
+    "path": "papers/related-work-2026-12-03/snlp-1991.pdf",
+    "sha256": "b452fa7f62ec73a81a79077b23c33c8117bba34b64276f129a75244e02ade5b7",
+    "pages": 6
+  },
+  {
+    "name": "p12-ntu",
+    "url": "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43",
+    "checked_at": "2026-12-03T15:19:16.189296+08:00",
+    "http_status": 200,
+    "content_type": "application/hal+json;charset=UTF-8",
+    "final_url": "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43",
+    "bytes": 6934,
+    "path": "study/n2-overlap-2026-12-03/retrieval/p12-ntu.json",
+    "sha256": "dfd4e6dd50bd12062b045b98a63317a1d2fea47e5d47e7c514b369e84019db2c"
+  },
+  {
+    "name": "p12-bundles",
+    "url": "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/bundles",
+    "checked_at": "2026-12-03T15:19:17.848991+08:00",
+    "http_status": 200,
+    "content_type": "application/hal+json;charset=UTF-8",
+    "final_url": "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43/bundles",
+    "bytes": 1285,
+    "path": "study/n2-overlap-2026-12-03/retrieval/p12-bundles.json",
+    "sha256": "846c2a9e97b2d02a5174825aff66f4e5e68f89c2b333209ec2a5e9fa7fa9fb49"
+  },
+  {
+    "name": "thesis-bundles",
+    "url": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/bundles",
+    "checked_at": "2026-12-03T15:19:19.549369+08:00",
+    "http_status": 200,
+    "content_type": "application/hal+json;charset=UTF-8",
+    "final_url": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/bundles",
+    "bytes": 1289,
+    "path": "study/n2-overlap-2026-12-03/retrieval/thesis-bundles.json",
+    "sha256": "a72728d61beae3cc9a97e3b60271f313bf8a1936d3176183fbb5f83afccc92af"
+  },
+  {
+    "name": "p12-acm",
+    "url": "https://dl.acm.org/doi/pdf/10.1145/2145204.2145412",
+    "checked_at": "2026-12-03T15:19:20.830886+08:00",
+    "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  {
+    "name": "p18-pdf",
+    "url": "https://www.sciencedirect.com/science/article/pii/S147403461730486X/pdfft",
+    "checked_at": "2026-12-03T15:19:22.205009+08:00",
+    "error": "<HTTPError 403: 'Forbidden'>"
+  }
+]

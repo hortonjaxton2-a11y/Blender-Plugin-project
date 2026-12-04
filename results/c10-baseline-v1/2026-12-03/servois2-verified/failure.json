@@ -1,0 +1,5 @@
+{
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/control/Desktop/Blender-Plugin-project/experiments/c10-baseline-v1/cb_servois2.py\", line 199, in main\n    res, ref = execute_one(row, folder / f'{idx:03d}', candidate, oracle, expected[idx])\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/c/Users/control/Desktop/Blender-Plugin-project/experiments/c10-baseline-v1/cb_servois2.py\", line 103, in execute_one\n    assert key(expected['prefixes'][idx]['reference']) == key(ref)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "completed": 0
+}

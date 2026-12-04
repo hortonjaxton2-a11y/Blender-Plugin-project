@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-11-27T13:27:54+08:00",
+  "status": "pass",
+  "receipts": [
+    {
+      "path": "results/semantic-v2/2026-11-24/delivery-verification.json",
+      "sha256": "dbc8c42f9bec043eb70956aae0ea2c83441719bd31fad49cb5bfe6de186065a0",
+      "recorded_status": "pass",
+      "hash_entries_checked": 19
+    },
+    {
+      "path": "results/reactive-v1/2026-11-25/delivery-verification.json",
+      "sha256": "c8ee5395b98db719fcd1fbe21a52e43bb56178ed477b223fd8d739d99b80c93f",
+      "recorded_status": "pass",
+      "hash_entries_checked": 18
+    },
+    {
+      "path": "results/history-v1/2026-11-25/delivery-verification.json",
+      "sha256": "bd34ffea759933c8064c6f16b1d20ca76956411c1f003a66ff8c7b80e4d969f0",
+      "recorded_status": "pass",
+      "hash_entries_checked": 14
+    },
+    {
+      "path": "results/reuse-coordination-v1/2026-11-25/delivery-verification.json",
+      "sha256": "d1e39185977dac602ad53817c987ebaa8b9138c9a815d3335b10b644f0aed29a",
+      "recorded_status": "pass",
+      "hash_entries_checked": 107
+    },
+    {
+      "path": "results/reuse-workloads-v1/2026-11-25/delivery-verification.json",
+      "sha256": "d2305961bd6500e48eddb1d3289b3c92924f180d627dad78d5d1fe86fa5dcdec",
+      "recorded_status": "pass",
+      "hash_entries_checked": 35
+    },
+    {
+      "path": "results/prefix-reuse-v1/2026-11-26/delivery-verification.json",
+      "sha256": "db77716f898cc3043e57f951e15eb9219625305ad4ffe765fe2710376cdb5192",
+      "recorded_status": "pass",
+      "hash_entries_checked": 36
+    },
+    {
+      "path": "results/protocol-reuse-v1/2026-11-26/delivery-verification.json",
+      "sha256": "b6377812695d41251f4d306b2e8b13a3bf6aed1839b23792c8a47d0e5ce4e096",
+      "recorded_status": "pass",
+      "hash_entries_checked": 45
+    },
+    {
+      "path": "results/host-prefix-v1/2026-11-26/delivery-verification.json",
+      "sha256": "22d7949c06ac8a7b82c5002d2239dfd42a034f1d98c69ad83d5bff72f7e53de4",
+      "recorded_status": "pass",
+      "hash_entries_checked": 46
+    }
+  ],
+  "unique_files_checked": 320,
+  "differences": [],
+  "plugin_preserved": true,
+  "literature": {
+    "path": "study/literature-review-2026-11-24/audit.json",
+    "sha256": "84bf4e216219ed5c1a53455e694c0cb7c349a55ba6191699e5934b8791e53404",
+    "recorded_status": "pass",
+    "incomplete_fulltext_ids": [
+      "P12",
+      "P18"
+    ]
+  },
+  "scope": "Existing artifact/hash continuity, no rerun or scientific novelty certification; old contracts and sample counts stay separate"
+}

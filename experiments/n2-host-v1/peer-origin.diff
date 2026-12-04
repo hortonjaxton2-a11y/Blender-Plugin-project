@@ -1,0 +1,57 @@
+--- host-prefix-v1/peer.py
++++ n2-host-v1/peer.py
+@@ -10,7 +10,7 @@
+ import bpy
+ 
+ HERE=Path(__file__).resolve().parent
+-sys.path.insert(0,str(HERE))
++sys.path.insert(0,str(HERE.parents[1]/'experiments/host-prefix-v1'))
+ from evidence import ROOT,encode,decode,digest,save
+ 
+ spec=importlib.util.spec_from_file_location('frozen_native_peer',ROOT/'experiments/reuse-coordination-v1/host_client.py')
+@@ -108,20 +108,20 @@
+                 active=dict(session=message['session'],epoch=message['epoch'],scenario=message['scenario'],history=[],
+                             state=deepcopy(message['root_state']),revision=0,pending={},round_id=None,packet=None,
+                             object_ids={k:obj.as_pointer() for k,obj in objects.items()})
+-                inspect(active['state']);bootstrap=[]
++                initial=inspect(active['state']);bootstrap=[]
+                 for item in message['bootstrap']:
+                     assert item['revision']==active['revision']+1
+                     adapter.apply_operation(objects,item['event']);actual=inspect(item['state'])
+                     active['revision']=item['revision'];active['state']=deepcopy(item['state'])
+                     active['history'].append(deepcopy(item['event']))
+                     bootstrap.append(record('bootstrap_step',revision=active['revision'],event=item['event'],**actual))
+-                send(dict(type='started',client=args.client,revision=active['revision'],history=active['history'],steps=bootstrap))
++                send(dict(type='started',client=args.client,revision=active['revision'],history=active['history'],steps=bootstrap,initial=initial))
+             elif kind=='begin_round':
+                 assert active['epoch']==message['epoch'] and active['revision']==message['base_revision']
+                 assert active['state']==message['state'] and active['history']==message['history']
+                 baseline=inspect(active['state']);carried=deepcopy(active['pending'])
+                 active.update(round_id=message['round_id'],base=deepcopy(active['state']),buffer={},applied=[],duplicates=0,
+-                              ack_sent=False,previous_digest=active['packet']['digest'] if active['packet'] else None,packet=None)
++                              ack_sent=False,stale_ready=message.get('stale_ready',False),previous_digest=active['packet']['digest'] if active['packet'] else None,packet=None)
+                 record('round_boundary',round_id=active['round_id'],revision=active['revision'],carried=carried,**baseline)
+                 # Carried operations are applied for preview, never recaptured at the new base.
+                 for operation in carried.values():
+@@ -154,7 +154,7 @@
+                 if active['scenario']=='timeout_retry' and active['round_id'].endswith(':r1') and args.client=='charlie':
+                     send(dict(type='not_ready',client=args.client))
+                 else:
+-                    if active['scenario']=='affine_delivery' and active['round_id'].endswith(':r2') and args.client=='bob':
++                    if active['stale_ready'] and args.client=='bob':
+                         send(dict(type='ready',client=args.client,epoch=active['epoch'],digest=active['previous_digest']))
+                     send(dict(type='ready',client=args.client,epoch=active['epoch'],digest=message['digest']))
+             elif kind=='capture_later':
+@@ -184,9 +184,9 @@
+                            applied=active['applied'],duplicates=active['duplicates'],blend=filename,**actual)
+                 send(dict(type='checked',client=args.client,record=row))
+             elif kind=='end_case':
+-                assert not active['pending'] and not active['buffer']
+-                send(dict(type='ended',client=args.client,revision=active['revision']))
+-                record('ended',revision=active['revision']);active=None
++                assert active['pending']==message['pending'] and not active['buffer']
++                send(dict(type='ended',client=args.client,revision=active['revision'],pending=active['pending']))
++                record('ended',revision=active['revision'],pending=active['pending']);active=None
+             else:
+                 raise ValueError('unexpected message '+kind)
+         save(args.output/'result.json',dict(status='pass',client=args.client,version=bpy.app.version_string,events=events))

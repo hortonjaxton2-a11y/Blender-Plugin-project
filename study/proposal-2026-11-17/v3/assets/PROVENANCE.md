@@ -1,0 +1,9 @@
+# Multi-user 架构图来源
+
+文件：`multiuser-architecture.png`。生成方式：内置 `image_gen`，2026-11-17。
+原始输出：`C:/Users/control/.codex/generated_images/01a1aaf5-475e-7cb3-a550-3b567533be57/exec-a0e8de8f-11bf-4a8f-b418-f6eacdbc8d2b.png`。
+用于 PPT 第 3 页。图是固定源码架构的教学示意，不是实验截图或原论文图。标签与箭头已对照客户端适配、Repository、Session 和服务端源码检查。
+
+生成提示词：
+
+Create one precise, clean scientific software architecture schematic, wide landscape 3:1 aspect ratio, for a Chinese master's thesis presentation about the Blender Multi-user plugin. Background exactly warm white #F7F7F3, flat restrained navy #112338, teal #087E8B and rust #BC5638, no gradients or shadows, no 3D illustration, no logos. Large crisp Chinese text. Three architecture columns from left to right. Left column heading 'Alice 客户端', with three vertically connected layers labelled 'Blender 场景' (top), 'Multi-user 类型适配' (middle), 'replication 本地仓库' (bottom). Right column heading 'Bob 客户端' and exactly the same three layers. Vertical arrows within each client are bidirectional. In the center a single clearly separated server boundary with heading '独立服务端', with inner text lines '会话与 owner 管理' and '仓库状态与数据转发'. Left client's bottom replication repository connects bidirectionally to the center server; center server connects bidirectionally to right client's bottom replication repository. These two horizontal connections must not overlap any text or cross the client vertical connections. Label the left connection 'command / data' and the right connection 'command / data'. Use clear server boundary and layer boxes only, no irrelevant decorations. Small bottom caption 'TTL 连接维护在线状态'. Use sufficiently large text to be readable within a PowerPoint slide. The server does not contain a Blender scene and does not perform Blender evaluation. This is an explanatory architecture diagram, not an experimental screenshot. Do not add a slide title, slide number, equations, certification seals, or other content.

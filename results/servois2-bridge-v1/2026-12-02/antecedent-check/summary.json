@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "inputs": 86,
+  "author_diagnostic_calls": 86,
+  "direct_z3_checks": 86,
+  "sat": 86,
+  "unsat": 0,
+  "unknown": 0
+}

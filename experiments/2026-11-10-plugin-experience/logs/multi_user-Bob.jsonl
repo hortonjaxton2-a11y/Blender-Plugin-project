@@ -1,0 +1,6 @@
+{"time": "2026-11-10T08:31:22.181078+00:00", "event": "startup", "blender": "5.2.3 LTS", "executable": "D:\\Blender\\blender-5.2.3-windows-x64\\5.2\\python\\bin\\python.exe"}
+{"time": "2026-11-10T08:31:24.186092+00:00", "event": "observation", "state": 0, "users": [], "cube": {"location": [0.0, 0.0, 0.0], "id": ""}}
+{"time": "2026-11-10T08:31:25.197061+00:00", "event": "connect_operator", "result": ["FINISHED"]}
+{"time": "2026-11-10T08:31:25.197709+00:00", "event": "observation", "state": 0, "users": [], "cube": null}
+{"time": "2026-11-10T08:31:25.691472+00:00", "event": "observation", "state": 2, "users": ["Alice", "Bob"], "cube": {"location": [0.0, 0.0, 0.0], "id": "d6255bf8-7676-4dca-a9d8-dc2ac4a4522a"}}
+{"time": "2026-11-10T08:35:05.411295+00:00", "event": "observation", "state": 2, "users": ["Alice", "Bob"], "cube": {"location": [3.0, 0.0, 0.0], "id": "d6255bf8-7676-4dca-a9d8-dc2ac4a4522a"}}

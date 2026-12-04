@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "specs": 12,
+  "nonvacuity_sat": 12,
+  "synth_runs": 38,
+  "verify_calls": 88,
+  "parse_calls": 12,
+  "all_phi_sound": true,
+  "all_phi_tilde_sound": true,
+  "hard_timeouts": 0,
+  "complete_by_grammar": {
+    "G_atomic": {
+      "runs": 18,
+      "complete": 8,
+      "incomplete": 10
+    },
+    "G_domain": {
+      "runs": 20,
+      "complete": 15,
+      "incomplete": 5
+    }
+  },
+  "total_recorded_smt_queries": 1666,
+  "total_wall_seconds": 176.236096907
+}

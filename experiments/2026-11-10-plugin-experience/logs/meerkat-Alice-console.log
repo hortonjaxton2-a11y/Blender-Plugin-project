@@ -1,0 +1,15 @@
+00:02.422  reports          | WARNING Path 'D:\Blender\blender-5.2.3-windows-x64\5.2\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Dots Stroke'
+00:02.422  reports          | WARNING Path 'D:\Blender\blender-5.2.3-windows-x64\5.2\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Material'
+Info: Saved as "meerkat-Alice.blend"
+02:21.406  bpy.rna          | WARNING current value '171' matches no enum in 'Event', '(null)', 'type'
+02:21.406  bpy.rna          | WARNING current value '171' matches no enum in 'Event', '(null)', 'type'
+05:39.359  operator         | Saved "meerkat-Alice.blend"
+05:39.375  blend            | Saved session recovery to "C:\Users\control\AppData\Local\Temp\quit.blend"
+Info: Creating session local-demo-20261110…
+[Meerkat] FullStateSync: 0 objects, 1 users, my_id=06f430d7-4aff-400b-9445-51fdf76b209d
+[Meerkat] User joined: Bob
+[Meerkat] Detected native add: Cube 'SharedCube' id=f7877dcd-75d0-40ee-88c9-b2f0bede58a4
+[Meerkat] User left: Bob
+
+Blender quit
+Error: Not freed memory blocks: 1, total unfreed memory 0.000061 MB

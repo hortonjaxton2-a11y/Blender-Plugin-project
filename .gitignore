@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------------
+# 本仓库只收录“研究源码 + 文档 + 摘要/回执 + 对话导出”。
+# 原始实验产物、第三方源码、本地运行时与缓存不入库；详见 docs/REPO_MAP.md。
+# ---------------------------------------------------------------------------
+
+# Python / 本地环境
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / 构建产物
+node_modules/
+npm-cache/
+.research/*-build*/
+.research/extracted/
+
+# 大型本地工具与下载（REA、Craft Anything、Servois2 运行时等）
+tools/
+tmp/
+
+# 第三方源码与论文 PDF：只保留来源清单
+references/*
+!references/README.md
+!references/sources.lock.json
+!references/source-files.csv
+papers/
+
+# Blender 场景、安装包、二进制
+*.blend
+*.blend1
+*.exe
+*.dll
+*.deb
+*.whl
+*.pyc
+study/**/*.pptx
+study/**/*.docx
+study/**/*.doc
+study/**/*.png
+.research/**/*.png
+.research/**/*.pptx
+.research/**/*.pdf
+*.before-package-inclusion
+
+# 各阶段 results：只保留摘要、回执、失败记录与说明；
+# 原始 records.jsonl / inputs.json / .blend / 快照源码不入库。
+results/**
+!results/**/
+!results/**/summary.json
+!results/**/delivery-verification.json
+!results/**/failure.json
+!results/**/failures.json
+!results/**/RUN_NOTES.md
+!results/**/README.md
+!results/**/plan.lock.json
+!results/**/catalog.json
+!results/**/corrections.json
+!results/**/reconciliation.json
+
+# 系统垃圾
+Thumbs.db
+desktop.ini
+.DS_Store

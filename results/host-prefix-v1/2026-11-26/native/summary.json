@@ -1,0 +1,1 @@
+{"bootstrap_native_steps":168,"classifier_calls":116,"client_round_checks":168,"committed_native_steps":240,"prefix_hits":10,"processes":6,"reconnects":8,"rounds":56,"scenario_mode_version_pairs":28,"scope":"Two persistent editing rounds; small integer native drivers; no performance or novelty claim","status":"pass"}

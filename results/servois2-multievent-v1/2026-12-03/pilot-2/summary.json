@@ -1,0 +1,59 @@
+{
+  "status": "pass",
+  "stage": "pilot-2",
+  "unique_inputs": 2,
+  "origins": {
+    "sv2_manual": 2
+  },
+  "statuses": {
+    "CONFLICT": 2
+  },
+  "new_inputs": 2,
+  "prefixes": 32,
+  "author_calls": 42,
+  "author_nonvacuity_sat": 42,
+  "prefix_smt_checks": 64,
+  "guarded": 12,
+  "initial_only_false_safe": [
+    "three_binding_cycle",
+    "zero_weight_cycle"
+  ],
+  "pair_only_false_safe": [],
+  "costs": {
+    "encoding_seconds": {
+      "total": 0.008659608000002095,
+      "median": 0.004329804000001047
+    },
+    "spec_io_seconds": {
+      "total": 0.13729182399998052,
+      "median": 0.06864591199999026
+    },
+    "author_seconds": {
+      "total": 7.024831080999974,
+      "median": 3.512415540499987
+    },
+    "result_processing_seconds": {
+      "total": 0.006329545999982145,
+      "median": 0.0031647729999910723
+    },
+    "complete_query_seconds": {
+      "total": 7.177112058999938,
+      "median": 3.588556029499969
+    },
+    "offline_reference_seconds": {
+      "total": 0.002174939000006759,
+      "median": 0.0010874695000033796
+    },
+    "offline_diagnostic_seconds": {
+      "total": 9.488603043999994,
+      "median": 4.744301521999997
+    }
+  },
+  "limits": [
+    "bounded finite domain",
+    "no author synthesis",
+    "single diagnostic timing pass",
+    "no new host or protocol run",
+    "no novelty claim"
+  ]
+}

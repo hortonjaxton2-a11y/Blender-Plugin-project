@@ -1,0 +1,187 @@
+{
+  "status": "pass",
+  "checked_at": "2026-12-01T00:27:04.784725+08:00",
+  "scope": "Audit of existing targeted runs; no new experiment or statistical accuracy claim.",
+  "peer_original_files_unchanged": 201,
+  "peer_runtime_modules_match_zip": 9,
+  "native": {
+    "4.5.15": {
+      "registration": true,
+      "undo_scenarios_per_strategy": 10,
+      "stress_meshes_per_strategy": 4,
+      "stress_rounds_per_mesh": 4,
+      "recover_counts": {
+        "generated": 32,
+        "lost": 10,
+        "lost_why:conflict": 7,
+        "lost_why:chain": 1,
+        "restore_try": 10,
+        "restore:no_edge_at_old_position": 3,
+        "restore_reason:no_edge_at_old_position": 3,
+        "restore:nothing_at_old_position": 2,
+        "restore_reason:nothing_at_old_position": 2,
+        "restore:remapped": 4,
+        "restored_sent": 4,
+        "restored_dropped_again": 1,
+        "lost_why:merge": 2,
+        "restored_kept": 3,
+        "restore:no_face_at_old_position": 1,
+        "restore_reason:no_face_at_old_position": 1,
+        "converged": 2
+      }
+    },
+    "5.2.3": {
+      "registration": true,
+      "undo_scenarios_per_strategy": 10,
+      "stress_meshes_per_strategy": 4,
+      "stress_rounds_per_mesh": 4,
+      "recover_counts": {
+        "generated": 32,
+        "lost": 10,
+        "lost_why:conflict": 7,
+        "lost_why:chain": 1,
+        "restore_try": 10,
+        "restore:no_edge_at_old_position": 3,
+        "restore_reason:no_edge_at_old_position": 3,
+        "restore:nothing_at_old_position": 2,
+        "restore_reason:nothing_at_old_position": 2,
+        "restore:remapped": 4,
+        "restored_sent": 4,
+        "restored_dropped_again": 1,
+        "lost_why:merge": 2,
+        "restored_kept": 3,
+        "restore:no_face_at_old_position": 1,
+        "restore_reason:no_face_at_old_position": 1,
+        "converged": 2
+      }
+    }
+  },
+  "retained_startup_failure": -1073741790,
+  "tcp": {
+    "status": "pass",
+    "checks": [
+      "joined_same_snapshot",
+      "same_vertex_relative_translations_compose",
+      "undo_preserves_other_author_move",
+      "redo_reapplies_own_move",
+      "delete_vs_move_retains_one_and_reports_loss",
+      "reconnect_unique_identity_and_snapshot",
+      "edit_after_reconnect"
+    ],
+    "blenders": [
+      "4.5.15 LTS",
+      "5.2.3 LTS"
+    ],
+    "server_version": 5,
+    "exit_codes": {
+      "server": 0,
+      "alice": 0,
+      "bob": 0
+    }
+  },
+  "ours": {
+    "core_tests": 17,
+    "integration_checks": [
+      "two_real_hosts_connected",
+      "create_and_preserve_unshared_scene",
+      "concurrent_independent_axes_merge",
+      "same_field_conflict_preserved_and_explicit_retry",
+      "whole_mesh_edit_propagates",
+      "affine_dependency_evaluates_in_both_hosts",
+      "float32_dependency_has_no_feedback_loop",
+      "zero_weight_preserves_independent_edits",
+      "historical_dependency_conflict_and_accept_remote",
+      "delete_propagates",
+      "reconnect_snapshot_with_local_blend_backup",
+      "packaged_addon_disable_and_clean_host_exit"
+    ],
+    "final_revision": 19
+  },
+  "semantic": {
+    "cases": 4,
+    "orders_each": 2,
+    "versions": 2,
+    "same_results_excluding_only_session_uuid_and_proposal_timestamp": true,
+    "absolute_patch_diagnostics": [
+      {
+        "case": "different_vertices",
+        "order": [
+          0,
+          1
+        ],
+        "peer_kept": 2,
+        "peer_final_values_satisfied": 2,
+        "ours_final_values_satisfied": 1
+      },
+      {
+        "case": "different_vertices",
+        "order": [
+          1,
+          0
+        ],
+        "peer_kept": 2,
+        "peer_final_values_satisfied": 2,
+        "ours_final_values_satisfied": 1
+      },
+      {
+        "case": "different_values",
+        "order": [
+          0,
+          1
+        ],
+        "peer_kept": 2,
+        "peer_final_values_satisfied": 1,
+        "ours_final_values_satisfied": 1
+      },
+      {
+        "case": "different_values",
+        "order": [
+          1,
+          0
+        ],
+        "peer_kept": 2,
+        "peer_final_values_satisfied": 1,
+        "ours_final_values_satisfied": 1
+      },
+      {
+        "case": "equal_values",
+        "order": [
+          0,
+          1
+        ],
+        "peer_kept": 1,
+        "peer_final_values_satisfied": 2,
+        "ours_final_values_satisfied": 2
+      },
+      {
+        "case": "equal_values",
+        "order": [
+          1,
+          0
+        ],
+        "peer_kept": 1,
+        "peer_final_values_satisfied": 2,
+        "ours_final_values_satisfied": 2
+      }
+    ]
+  },
+  "topology": {
+    "cases": 1,
+    "orders_each": 2,
+    "versions": 2,
+    "checks_all_true": true,
+    "tested_path": "C1 replay; not the DRD rederive branch"
+  },
+  "binding": {
+    "queries": 7,
+    "pair_subsets_safe": 3,
+    "triple_conflict": true,
+    "candidate_reference_agree": true,
+    "peer_model": "not applicable"
+  },
+  "delivery_source_files": 46,
+  "report_local_links": 57,
+  "state_revision": 40,
+  "state_mentions_runtime_report": true,
+  "recorded_artifacts": 594
+}

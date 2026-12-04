@@ -1,0 +1,220 @@
+{
+  "status": "completed_with_findings",
+  "created_at": "2026-12-01T15:21:55+08:00",
+  "state_revision": 44,
+  "scope": "Scoped integrity, saved-result recomputation and directed rerun; not universal correctness, novelty or current DOCX visual certification",
+  "combined_inventory": {
+    "hash_references": 1971,
+    "byte_matches": 1959,
+    "mutable_version_references": 10,
+    "content_version_findings": 2,
+    "distinct_paths": 1860
+  },
+  "audit_documents": 33,
+  "source_paths_rechecked": 1962,
+  "semantic_rerun": {
+    "algorithm_sources_unchanged": true,
+    "detector_comparisons": 370,
+    "guards": 16,
+    "inputs_preserved": true,
+    "labels": {
+      "CONFLICT": 33,
+      "INVALID": 7,
+      "INVALID_HISTORY": 4,
+      "INVALID_SCHEDULE": 1,
+      "SAFE": 21,
+      "UNKNOWN": 3,
+      "UNSCHEDULABLE": 2,
+      "WAIT": 3
+    },
+    "search_comparisons": 296,
+    "smt_actual": 58,
+    "smt_invocations": 74,
+    "source_cases": 74,
+    "source_groups": {
+      "HC2": 17,
+      "HS1": 29,
+      "OS4": 27,
+      "user_decision": 1
+    },
+    "status": "pass",
+    "unique": 74
+  },
+  "plugin_tests_rerun": 17,
+  "prior_host_files_rechecked": 216,
+  "new_host_runs": 0,
+  "new_network_runs": 0,
+  "findings": [
+    "Later README progress paragraph restores original hash when removed",
+    "DOCX three metadata text edits plus package formatting/metadata changes; research text unchanged; current version preserved",
+    "Historical state/progress hashes are version-specific; undated obsolete next-step note now marked historical",
+    "Inherited inputs and repeated comparisons cannot be accumulated as independent samples"
+  ],
+  "unfinished": [
+    "P4b",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "novelty_confirmed": false,
+  "comparison_branch_preserved": true,
+  "artifacts": {
+    ".research/STATE.md": "2f9778a0e20dc80bc5eedc68f12ec0ef969261ecacba0952677b054e6bdd7534",
+    ".research/verification/progress-before-2026-12-01-audit.md": "277f5eb6d4142c5730054a78e44b39a21af9a9774e620361673a9a4450032c82",
+    ".research/verification/STATE-before-2026-12-01-audit-rev43.md": "22008bc10ea37194652d80b5b4ef2766f2a32d93d2e8c716eae98e2eb0ea5b9e",
+    "experiments/project-audit-v1/accounting.py": "27b4d88ea12f6d62cc30dfc8f344b680572177bce299b38c2c62c3f9545a02ef",
+    "experiments/project-audit-v1/integrity.py": "9beeba9ae37a5c92152eb9382324d4e70238d8bf7e0fe463dda2c36deaa06279",
+    "experiments/project-audit-v1/PROTOCOL.md": "3aee7d9a6ea601d4d7e24a454131c56793b89bfee11e642ba73824a2f0be0003",
+    "experiments/project-audit-v1/README.md": "0d8373f924bf5c44ed449ac065fa0fde8126f034551a3eb8d2636749e6565663",
+    "experiments/project-audit-v1/reconcile_integrity.py": "afeaade1ae820a580afb0c0e0c09cd4e70de0357aeae4d4d0d4579586ce5b7f7",
+    "experiments/project-audit-v1/semantic_rerun.py": "88628d9dbe33f12d25aa3920a404d31e5aee91330af6a4c9aa00d1775e7058dc",
+    "experiments/project-audit-v1/verify_delivery.py": "859c8287a4d86985d86df662432b3cb89d8f1e7f4ecc8ddf5d3636ef9fafa455",
+    "results/project-audit-v1/2026-12-01/accounting.json": "39a84b6955291925d98b1d37d509c243ac9d77fb83de9f271fcaff73e83e75b9",
+    "results/project-audit-v1/2026-12-01/docx-version-diff.json": "533e93088e0975050e5e6cd75e28b3ca8eca615c9bebf87fc54b4fd301261d53",
+    "results/project-audit-v1/2026-12-01/integrity-reconciled.json": "6c09619957b2f756b58bfcd6ef239c6c7168f075ff08cdb8dafa2500c79997b5",
+    "results/project-audit-v1/2026-12-01/integrity.json": "0fd0ce846df86cd004d369b2a0d8de60961937b95a769852883b16e8004e6f5b",
+    "results/project-audit-v1/2026-12-01/plugin-core.log": "2d3a21c7a98b84e63e4786e9731164d9a72e714f2e5ba567abef35565daa7dfb",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/guards.json": "dc40c023c321668cc363f0e9b027e5b37b31f85933e091c8413710bcf9bebc1d",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/inputs.json": "65085a00c79a8dfe3305378122426400b5cbac1559c08b15bc50e4fbdddc477b",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/plan.lock.json": "38bebbdc769d9ad09a0b0ac3953d331d200983f6c36d0200327229f8c4d690ae",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/records.jsonl": "f7a1e3e32c2ede2793d44acee99b96b05b3805d1d685ac09974d75e3c3ae5908",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-map.json": "f9eb3f9eb1faa908fd6c6f762598d08b3e7fd85fe726e137afba9a8ae6c11ff1",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/bs_cases.py": "3dfb36e197bcabef5bb31dd38a33441cef966be4862bb117430aefad21a7ba73",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/bs_guards.py": "ec838bed10dcd448ce40ae338bd05269d9b1db09f0a5b4274e1411c10d152f5c",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/CONTRACT.md": "40e513b98eae3bbab92506804c8b109e89d5769e9564c0d21ce9128619c34853",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/model.py": "222bec8b3a9a0516dd470abb87a1f3f900f7c85fed25678449c67915093399a0",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/oracle.py": "38b4938cfe5a42cee835ac4dd3d45fabf3daeaff26096e081319a561fdefc660",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/PROOF_NOTES.md": "10f65b5f360d791dd503c0d55e2c41dda8415fea7fe4c9c4864dab6775e459af",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/PROTOCOL.md": "f74b55a0c07bebddf8cb3d714bb67d3179bb889228ed28f96cf8f4eddd7dd3df",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/run.py": "bc1cc072929371f06ee8debf8c9b55c317da83a51b32095ab3f28d5663ac11c7",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/RUN_NOTES.md": "7ca55f3464791bf79cbe2a3c95a83e0bcbb472c8d5fe890b84436def0d7761a9",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/binding-semantics-v2/runtime.py": "1965a6912a0e13db8b0d5c44930e239e08ff0b12512ab8359e101d17ae072f10",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/component-reuse-v1/audit_delivery.py": "1bf87276e834b451090f78d1f9b67a2443ff1ce3ace61d82392c623bed63f4fd",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/component-reuse-v1/cf_cache.py": "72d2eaf29c2cdcf1587830c2731232aa47ad42d5f5fc8ea184c3ee95b5e1d5fa",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/component-reuse-v1/fixtures.py": "1fe8f9d943fc57692e70b7c58b1e4231b1c09a64db645477a6597a09540beda6",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/component-reuse-v1/PROTOCOL.md": "59087365b3a6b4140cbe9fd87c8aa856882861fe7bfcf5f960831b43ce262849",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/component-reuse-v1/run.py": "60ed2d32fa1dca2a1f569f3f2cc5798a56046985a6de2db93f3602da06701b24",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/component-reuse-v1/shared.py": "b38ed9b3e563654e1cc720b621131d1d6df690735bcf07f566e2237fad71533a",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/hc2-smt-v1/encoding.py": "8e38674c00b85a0624640311bbcf3d0543e218f3c4887ac54955497f3d9118be",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/hc2-smt-v1/hs_cases.py": "353e7beb98c49a51d006e8ecaf61d9374aa30f768292df30465109b454febe8f",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/hc2-smt-v1/hs_support.py": "fc4b2ede51a4cdb7fa54e31d25c2a75db0a47912a31f068cdbe86752faa8ec19",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/hc2-smt-v1/ordering.py": "c209bc14595d2eed921b664469cbe4aec2ae0466605d6b78794393ae1676ef78",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/hc2-smt-v1/PROTOCOL.md": "bea9d5f90d413b193357a8649d4043162c686d1762c27bf3e2c5bcf838bfb4e1",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/hc2-smt-v1/run.py": "53015c8ba5d480f0f7688ca1cb07ec1a8ef996efe103a13cca9c94c3937ad752",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/hc2-smt-v1/solver_env.py": "074b7f8860886b6fe3c6118a309bb7eb90b2a3bd12a6f345c224917356c3849a",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/history-v1/admission.py": "e189ec393b65f369b450674f9fb1733129907fa431e89d5518a0f4599fe214a8",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/history-v1/oracle.py": "c7bd0396adfd972acadb2604310cf6cbf96c4ba82002b3417bcf6243ace93b87",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/incremental-baselines-v1/fixtures.py": "8adc2252f40f96abe919d9c61b5530d3e95d3eea744ef683c98611714b8c8f9e",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/incremental-baselines-v1/gated.py": "abd45f137de6bf51999c0b38bbd8e98d7e32dfb1362304f63f6f4d71b1c800a4",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/incremental-baselines-v1/guards.py": "5fec50ddbb540e81d3b8bec1396b85f812dbc1b7012c837e20e09df838f537d3",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/incremental-baselines-v1/ib_support.py": "a791350977bea15ef51e4d111adfcaa59b2430fe0d63e5a63a909fb374bef627",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/incremental-baselines-v1/memory_probe.py": "9abbcfe245e7aa3ff13021f093c06fea466ebcf9f7ad1fc6dc0b9d046282a4a0",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/incremental-baselines-v1/PROTOCOL.md": "661b7fe51382029d0f3e406f059621518cef8a5a201ea41ffc033c37d4d24909",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/incremental-baselines-v1/run.py": "d84b8bdff2ecc33010fe789724ce1baa1df56c451a8fedbca8401c38dcd4e4cb",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/incremental-baselines-v1/trace_eval.py": "529930b5dacc6e8ce12ef43e373d1aa6030f964346727a8a55c4cb1297b42022",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v1/cases.py": "e796174963040c55e49fabd0eea39205b53434a240262e61f309212a7d1ddd34",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v1/os_support.py": "113e07aebccfcc6bce3881f9393152e9fb0326aae1ee20f704b276e45337487c",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v1/PROTOCOL.md": "82e03c3dd0db17bbb9c0b0a0975470b5ca25bebfff984dd0c3c68d4a99c100c4",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v1/run.py": "59455b407be5641549468491660834f0dc2eaaca315e113722c5015ed46b6a0c",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v1/search.py": "dcf405e930c519b8b638f12797fd654943b36f0b7099ea97385e80bc2ca10161",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v1/verification.py": "b953019108e1f46e63add009af52fae7035114b37570dcc6e1f7b32cda90946e",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v2/os2_cases.py": "7c2538fd9630e9ec50b72ae29e3027a6dae56611cb90387367f70543024c90df",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v2/os2_support.py": "81d6dba7a01bc97f5f25a98ca3fc0633ed40f85db8438e4457a19c35488ff0a5",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v2/os2_verify.py": "2adbce2a078a1f6c0624a9b9546239bae4de36dd615ecf6c4101b3ef61b6a250",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v2/PROTOCOL.md": "8d214f14e1f52c91e423b8e70e161d57b06423c29fb782b19bc0ea0c8524a4cf",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v2/reduce_cases.py": "24c4ad127b63ecd01df633cb5c1d630c36c8c81e03636dc88539c373b71adc5f",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v2/rules.py": "b2e45c0c04055d20e670103ddaba134481e868abd5222460b4a06abb34090cf1",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v2/run.py": "8ccca45bb2a1bae96a6a188931ea4968c88c1c0aa47ea2854ebe9ff3328aaf4e",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v2/staged.py": "f2c27bc05a21340d38c1a39709ac5c80956efb409d299cdcfe0e0b7877b093d8",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v3/os3_cases.py": "3818bc57a3adcce0678895b76a6bff5962211019ffd26e70219d53dceb9f9b7d",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v3/os3_domains.py": "8a688b640cf7bedd6ed1754609df16e15ab740fa21ea9093147911bbaec9d903",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v3/os3_observed.py": "a6c0fea96c4cfad23d113deb2eb9cffdd39a7972cc559947e69c33ccfa293803",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v3/os3_reduce.py": "3829eee771378cf9351c6c866e21b648f3ab25c2f3faae35f26105c514a9b0f7",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v3/os3_run.py": "ce24f8e3155a0022a49fc016cd7eb01025851273334a19d3414648e5889b0898",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v3/os3_search.py": "f1469bc513094a8e1d759cc986ba6168d75a2d1bb233e6dfb64c580b81c3bf0a",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v3/os3_support.py": "fa0de1c4daa699fcb1959d5336e60b771c67167a5795e6a7abe6b1952bd966a1",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v3/os3_verify.py": "645a781e9f084ab44f1c448065dc9f7170719cefda2973a7493c3dff155bff35",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v3/PROTOCOL.md": "ba8e3fa170a6ce7211d40b486ef225d530486364895899f286eb60d0602cf0db",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v4/os4_cases.py": "ecbba815314d9d9446268f1e7f5242562068dca67259bb0214652d4b1f69ba84",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v4/os4_domains.py": "06b9a0fcb0fb929977db822ecb18747f93cb2ca2a583f9e063349fd9ea7b3aed",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v4/os4_run.py": "78354df043899ff47a5470c8183d24b1318fd64e5c30f0f30f31aac18d806614",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v4/os4_search.py": "d48ddb26a58ec20e687d8ec4ff7cdd8b6f555d578d4583527ed7bef296f376f3",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v4/os4_support.py": "4a5cfe2a04d6455719c0166e8f53c34b1b2b53353eccc6010ecde9d86803503d",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v4/os4_verify.py": "027078bd292f2e930b21261054ef0021f0d57dd100fdc13b12d8a58ce70b871a",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/order-search-v4/PROTOCOL.md": "01fca522a4be399cb9fc57a366ec7f47400945687cbcf75519dee8f016d98e37",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/prefix-reuse-v1/cache.py": "39c02ed45f95c306e0d59ddb5f7f1cbbe3ac4a1fe13ed2ac7d1b2365d0f3fdb2",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/project-audit-v1/semantic_rerun.py": "88628d9dbe33f12d25aa3920a404d31e5aee91330af6a4c9aa00d1775e7058dc",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/reuse-coordination-v1/engine.py": "cea2043b7acacccce0c7d6b8912be4bb9d61cbd27e81602bea3c2d32b94a0ba3",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/reuse-coordination-v1/evidence_cache.py": "07ce20aa50e86cb4ca69fc67b58f9bf4b3c2df51f3809d57ee4cca1f1d72a3ee",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/reuse-coordination-v1/planner.py": "a21dacc97c66a13ab06314e8c9d2504fc0f5a143dd1a6fe5c2756580b1367523",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/reuse-coordination-v1/reference.py": "bab7c3089d272f28e36840864e6737900aec9e184576166061df5d5a2ba88953",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/reuse-workloads-v1/partition_baseline.py": "9ec017303384af19b156cd7071fd3db06e5cd4fcaade58ab92cd1dffe45d9ed9",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/reuse-workloads-v1/support.py": "1be3414f0c92b6fef59e13f5c7f898919af6d63c0cb48ccd7d048363521917d9",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/semantic-v2/codec.py": "b447ddf06ae90bf406c0d38479604d04470ac9cbb41485b7cbf30d7ecf473ac8",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/semantic-v2/detector.py": "2a5cc20a43f42e1103dadaa7c9963a5ade2e6bc4ef2163ccd4fd8d5b40190161",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/source-snapshot/experiments/semantic-v2/reference.py": "1fe54990eb932e7df62ddc0b1397115ffc421dfb2d1627786790d16766cee4d1",
+    "results/project-audit-v1/2026-12-01/semantic-rerun/summary.json": "6619df8862a59ba4ea905c28b94d2be09e48b88666c2f98151892e48d817a5a6",
+    "study/project-audit-2026-12-01.md": "c49c22f5d094ea7c4e532234ee7d6e7205a0a7ad98d147b1ddc0de966fdd90ff",
+    "study/research-progress-2026-11-24.md": "aa5be4646172bfd3f1533dd9eac66739bc7d6f6c4160cbfc6e5a22b763bfb298"
+  },
+  "links": [
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "research-progress-2026-12-01-entry-context.md"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../results/order-search-v4/2026-12-01/delivery-verification.json"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../results/project-audit-v1/2026-12-01/integrity.json"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../results/project-audit-v1/2026-12-01/integrity-reconciled.json"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../results/project-audit-v1/2026-12-01/docx-version-diff.json"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../results/project-audit-v1/2026-12-01/accounting.json"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../results/project-audit-v1/2026-12-01/plugin-core.log"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../results/project-audit-v1/2026-12-01/semantic-rerun/summary.json"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../results/project-audit-v1/2026-12-01/semantic-rerun/records.jsonl"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../experiments/project-audit-v1/README.md"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../results/project-audit-v1/2026-12-01/delivery-verification.json"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "research-progress-2026-11-24.md"
+    },
+    {
+      "document": "study/project-audit-2026-12-01.md",
+      "target": "../.research/STATE.md"
+    },
+    {
+      "document": "experiments/project-audit-v1/README.md",
+      "target": "../../study/project-audit-2026-12-01.md"
+    }
+  ]
+}

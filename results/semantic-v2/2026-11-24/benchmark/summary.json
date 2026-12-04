@@ -1,0 +1,143 @@
+{
+  "python": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "python_version": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "warmups": 3,
+  "repetitions": 15,
+  "rows": [
+    {
+      "nodes": 16,
+      "mode": "reference",
+      "median_ms": 0.8226,
+      "min_ms": 0.814,
+      "max_ms": 1.1139,
+      "nodes_evaluated": 112
+    },
+    {
+      "nodes": 16,
+      "mode": "full",
+      "median_ms": 1.8047,
+      "min_ms": 1.0372,
+      "max_ms": 1.9024,
+      "nodes_evaluated": 112
+    },
+    {
+      "nodes": 16,
+      "mode": "slice",
+      "median_ms": 0.5137,
+      "min_ms": 0.5057,
+      "max_ms": 0.5248,
+      "nodes_evaluated": 40
+    },
+    {
+      "nodes": 16,
+      "mode": "rules",
+      "median_ms": 0.3169,
+      "min_ms": 0.3133,
+      "max_ms": 0.3495,
+      "nodes_evaluated": 24
+    },
+    {
+      "nodes": 16,
+      "mode": "cache",
+      "median_ms": 0.1346,
+      "min_ms": 0.1328,
+      "max_ms": 0.1408,
+      "nodes_evaluated": 16
+    },
+    {
+      "nodes": 64,
+      "mode": "reference",
+      "median_ms": 2.7949,
+      "min_ms": 2.7352,
+      "max_ms": 5.2392,
+      "nodes_evaluated": 448
+    },
+    {
+      "nodes": 64,
+      "mode": "full",
+      "median_ms": 3.5775,
+      "min_ms": 3.5486,
+      "max_ms": 3.6765,
+      "nodes_evaluated": 448
+    },
+    {
+      "nodes": 64,
+      "mode": "slice",
+      "median_ms": 0.8324,
+      "min_ms": 0.8244,
+      "max_ms": 1.1223,
+      "nodes_evaluated": 88
+    },
+    {
+      "nodes": 64,
+      "mode": "rules",
+      "median_ms": 0.6295,
+      "min_ms": 0.6215,
+      "max_ms": 0.6368,
+      "nodes_evaluated": 72
+    },
+    {
+      "nodes": 64,
+      "mode": "cache",
+      "median_ms": 0.3626,
+      "min_ms": 0.3568,
+      "max_ms": 0.4195,
+      "nodes_evaluated": 64
+    },
+    {
+      "nodes": 256,
+      "mode": "reference",
+      "median_ms": 14.1698,
+      "min_ms": 13.425,
+      "max_ms": 22.4678,
+      "nodes_evaluated": 1792
+    },
+    {
+      "nodes": 256,
+      "mode": "full",
+      "median_ms": 17.7502,
+      "min_ms": 17.6011,
+      "max_ms": 19.0347,
+      "nodes_evaluated": 1792
+    },
+    {
+      "nodes": 256,
+      "mode": "slice",
+      "median_ms": 2.7283,
+      "min_ms": 2.701,
+      "max_ms": 2.8704,
+      "nodes_evaluated": 280
+    },
+    {
+      "nodes": 256,
+      "mode": "rules",
+      "median_ms": 2.4803,
+      "min_ms": 2.4509,
+      "max_ms": 2.5719,
+      "nodes_evaluated": 264
+    },
+    {
+      "nodes": 256,
+      "mode": "cache",
+      "median_ms": 1.8581,
+      "min_ms": 1.8433,
+      "max_ms": 2.1585,
+      "nodes_evaluated": 256
+    }
+  ],
+  "fixed_workload": "two free assignments cancel at a two-input target, concurrent unbind; unrelated outer node changes each query",
+  "limits": "one synthetic locality workload and fixed mode order; no real-user or network performance claim",
+  "files": {
+    "benchmark.py": "a37ac5e65672a58552b53310adc4b3804660eb124a91fcb53f69bd7faeadd17e",
+    "codec.py": "b447ddf06ae90bf406c0d38479604d04470ac9cbb41485b7cbf30d7ecf473ac8",
+    "corpus.py": "898b3ad9bb1e47b35472b24c2c6056dbfc2ed43567ce398ee3b7cc6a03c0bd2f",
+    "detector.py": "2a5cc20a43f42e1103dadaa7c9963a5ade2e6bc4ef2163ccd4fd8d5b40190161",
+    "evidence_cache.py": "3cc3867e674c66f563843c5b251366c0a360d95e8ce066836e37aba44fe2307c",
+    "reference.py": "1fe54990eb932e7df62ddc0b1397115ffc421dfb2d1627786790d16766cee4d1",
+    "run.py": "6f65c89afd7f5208e02374e74aaef9c49a772ba839d0f0a999b8faf4fac3e8b9",
+    "test_contract.py": "ce0f46f21992597296df53901cb1babb52faa838b3a345c9adb100cd36560a60",
+    "validate_cache.py": "f61d1a403a2bb8b2136548c9528ef50e01ef97ee3ab60f0df5c47be10145e39b",
+    "validate_sr1_holdout.py": "7677b84d942696c5ee31c66ab9f53d1de58ec092e1fb37959491ea519d2a970c"
+  }
+}

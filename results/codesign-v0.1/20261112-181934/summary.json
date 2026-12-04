@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "checks": [
+    "two_real_hosts_connected",
+    "create_and_preserve_unshared_scene",
+    "concurrent_independent_axes_merge",
+    "same_field_conflict_preserved_and_explicit_retry",
+    "whole_mesh_edit_propagates",
+    "affine_dependency_evaluates_in_both_hosts",
+    "float32_dependency_has_no_feedback_loop",
+    "zero_weight_preserves_independent_edits",
+    "historical_dependency_conflict_and_accept_remote",
+    "delete_propagates",
+    "reconnect_snapshot_with_local_blend_backup"
+  ],
+  "versions": [
+    {
+      "version": "4.5.15 LTS",
+      "pid": 30572
+    },
+    {
+      "version": "5.2.3 LTS",
+      "pid": 32172
+    }
+  ],
+  "final_revision": 19,
+  "scope": "real TCP + two Blender hosts; not a formal proof or benchmark"
+}

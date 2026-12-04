@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-24",
+  "scope": "targeted contribution review; not exhaustive; no new experiment run",
+  "evidence": [
+    {
+      "id": "E01",
+      "source": "P08",
+      "pdf_pages": [
+        1
+      ],
+      "locator": "Abstract",
+      "finding": "CoMaya研究把协同能力接入商业三维工具的透明适配。",
+      "implication": "Blender插件与同步适配首先是工程基础。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E02",
+      "source": "P13",
+      "pdf_pages": [
+        4,
+        13
+      ],
+      "locator": "Definitions 4-5; modelling assumptions; Algorithm 9",
+      "finding": "检测依赖须匹配操作上下文；文中已讨论多属性、多输入及一般函数推广。",
+      "implication": "历史图、多输入或函数这几个概念不能单独作为本项目新意。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E03",
+      "source": "PM21",
+      "pdf_pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "locator": "Sections 3.3-3.5 and 4",
+      "finding": "框架分离数据表示/依赖解析、owner权限及COMMIT/PUSH/APPLY，并给出Blender集成。",
+      "implication": "用作架构和工作流来源；不把2021论文自动当作固定2026源码的严格原子锁证明。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E04",
+      "source": "P17",
+      "sections": [
+        "5.2.2",
+        "5.2.3",
+        "6"
+      ],
+      "locator": "Publisher HTML",
+      "finding": "操作排序考虑因果、站点和依赖优先级；合法性检查与需设计者解决的语义问题分别讨论。",
+      "implication": "顺序一致与设计效果保持不应混为一项；需在同一契约下比较。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E05",
+      "source": "PC18",
+      "pdf_pages": [
+        6,
+        10
+      ],
+      "locator": "Sections 3 and 5",
+      "finding": "方法语义包括状态、参数、返回值和部分转移；合成条件有可靠性保证，完整终止依赖额外前提。",
+      "implication": "R1是条件交换问题的实例；不能假设该框架只能比较最终数值，须尝试表达同样效果谓词。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E06",
+      "source": "PC23",
+      "pdf_pages": [
+        12
+      ],
+      "locator": "Section 5 Early Termination; Section 6",
+      "finding": "合成可提前结束并保留有效但不完整的条件；谓词表达力与搜索成本仍限制覆盖。",
+      "implication": "SAFE/未覆盖的分层输出并非独有；对比时记录覆盖与成本。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E07",
+      "source": "PV22",
+      "pdf_pages": [
+        15
+      ],
+      "locator": "Sections 5.3-5.4; Theorem 5.5",
+      "finding": "并行化论证同时要求guard有效和scoped serializability。",
+      "implication": "局部交换条件不是任意多操作安全组合的完整证明。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E08",
+      "source": "PQ25",
+      "sections": [
+        "Abstract",
+        "1 Introduction"
+      ],
+      "locator": "Publisher corrected chapter landing page",
+      "finding": "按需用反例与证明扩展上下文交换关系，目标是并发程序验证约简。",
+      "implication": "反例驱动规则改进本身已有先例；不据摘要或引言判断其与新领域算法完全等价。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E09",
+      "source": "P26",
+      "pdf_pages": [
+        3,
+        5,
+        6
+      ],
+      "locator": "Sections 3.1, 3.3-3.4; Theorems 3.2-3.3",
+      "finding": "模型使用不可变语义前提、entails/discards和visibility；图的强最终一致与冲突解决后的寄存器收敛不同。定理3.3的证明采用无新操作、汇总历史、集中消解等条件。",
+      "implication": "显式语义依赖与冲突处置已有框架；不能称其自动实现任意三维图或任意并发消解下的状态收敛。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E10",
+      "source": "PA14",
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "locator": "Section 5.1",
+      "finding": "动态计算图记录依赖与观测值；输入修改后传播脏标记，按需复核并重新建立依赖。",
+      "implication": "一般失效/惰性重算已有方法；若研究判定证据复用，须说明查询与证明前提的新结构。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E11",
+      "source": "PD23",
+      "pdf_pages": [
+        1,
+        8
+      ],
+      "locator": "Abstract; Section 5, Algorithm 5.3, Theorem 5.4",
+      "finding": "提出查询增量化框架并覆盖递归与图可达性等查询；具体递归计算仍有收敛前提。",
+      "implication": "不能把维护新边或否定查询自动当作新贡献；需比较领域表示的必要性及成本。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E12",
+      "source": "PI14",
+      "pdf_pages": [
+        5
+      ],
+      "locator": "Sections 4.1-4.2; Definition 6; Theorem 1",
+      "finding": "I-confluence针对同祖先可达有效状态的合并保持不变量；免协调结论依赖论文的事务、合并、可用性与收敛模型。",
+      "implication": "全局无环等条件不能靠共同初态下的成对兼容代替；不直接把定理移植为本系统已满足的保证。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E13",
+      "source": "PT22",
+      "pdf_pages": [
+        1
+      ],
+      "locator": "Abstract and Introduction",
+      "finding": "论文给出复制树并发移动并维持树结构及收敛的算法。",
+      "implication": "树父级编辑是强近邻；树保证不等同一般求值图或几何效果契约。",
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E14",
+      "source": "P12",
+      "sections": [
+        "institutional bibliographic record"
+      ],
+      "locator": "HKU handle 10722/321477; NTU handle 10356/99016",
+      "finding": "核实题名、作者、出处和依赖冲突消解主题；本轮没有取得完整算法。",
+      "implication": "具体规则是否重叠保持未知。",
+      "insufficient_fulltext": true,
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    },
+    {
+      "id": "E15",
+      "source": "P18",
+      "sections": [
+        "abstract",
+        "section previews"
+      ],
+      "locator": "ScienceDirect S147403461730486X",
+      "finding": "预览讨论依赖冲突、互斥与兼容关系，以及特征CAD的CRDT同步。",
+      "implication": "不能从预览排除某种控制或历史规则。",
+      "insufficient_fulltext": true,
+      "finding_kind": "source_paraphrase",
+      "implication_kind": "project_inference_not_author_claim"
+    }
+  ],
+  "project_claims": [
+    {
+      "id": "C01",
+      "status": "known_mechanism",
+      "claim": "历史上下文和一般条件交换不能单独作为本项目创新。",
+      "evidence": [
+        "E02",
+        "E05",
+        "E06"
+      ],
+      "local_basis": [
+        "experiments/semantic-reference/CONTRACT.md"
+      ]
+    },
+    {
+      "id": "C02",
+      "status": "implementation_instance_not_novelty",
+      "claim": "R1目前是受限充分条件实例；没有完成新颖性论证。",
+      "evidence": [
+        "E05",
+        "E06"
+      ],
+      "local_basis": [
+        "experiments/semantic-reference/rules.py",
+        "results/semantic-reference/2026-11-24/"
+      ]
+    },
+    {
+      "id": "C03",
+      "status": "candidate_unproven",
+      "claim": "受限参数/结构编辑的效果保持兼容规则及其安全组合值得进一步验证。",
+      "evidence": [
+        "E02",
+        "E05",
+        "E07",
+        "E09",
+        "E12",
+        "E13"
+      ],
+      "local_basis": [
+        "experiments/semantic-reference/CONTRACT.md"
+      ]
+    },
+    {
+      "id": "C04",
+      "status": "candidate_unproven",
+      "claim": "跨上下文的证据复用需区别于不可变历史查询的普通记忆化。",
+      "evidence": [
+        "E02",
+        "E10",
+        "E11"
+      ],
+      "local_basis": [
+        "study/literature-review-2026-11-24/README.md"
+      ]
+    },
+    {
+      "id": "C05",
+      "status": "novelty_review_incomplete",
+      "claim": "P12/P18算法全文缺口和强基线尚未落地，不能确认最终算法新颖性。",
+      "evidence": [
+        "E14",
+        "E15",
+        "E05",
+        "E06"
+      ],
+      "local_basis": [
+        "study/literature-review-2026-11-24/retrieval-log.md"
+      ]
+    }
+  ]
+}

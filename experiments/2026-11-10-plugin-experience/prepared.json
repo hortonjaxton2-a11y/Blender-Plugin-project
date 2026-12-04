@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "multi_user": "references\\plugins\\multi-user\\multi_user",
+    "meerkat": "references\\plugins\\meerkat\\blender_plugin"
+  },
+  "multiuser_wheels": [
+    {
+      "name": "deepdiff-8.1.1-py3-none-any.whl",
+      "sha256": "b0231fa3afb0f7184e82535f2b4a36636442ed21e94a0cf3aaa7982157e7ebca"
+    },
+    {
+      "name": "orderly_set-5.2.3-py3-none-any.whl",
+      "sha256": "d357cedcf67f4ebff0d4cbd5b0997e98eeb65dd24fdf5c990a501ae9e82c7d34"
+    },
+    {
+      "name": "replication-0.10.3-py3-none-any.whl",
+      "sha256": "4a4097920c199d7a81b97839e92bf77f1407f83cf45871bbb58ed66f5b01dd81"
+    }
+  ],
+  "meerkat_websockets": "16.0 (installed separately into vendor)",
+  "note": "isolated copies; original plugin code is not changed"
+}

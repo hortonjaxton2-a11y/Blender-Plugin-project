@@ -1,0 +1,927 @@
+{
+  "id": null,
+  "scope": null,
+  "query": "\"Real-time collaborative technologies\"",
+  "appliedFilters": null,
+  "sort": null,
+  "configuration": null,
+  "type": "discover",
+  "uniqueType": "discover.discover",
+  "_links": {
+    "self": {
+      "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522"
+    }
+  },
+  "_embedded": {
+    "searchResult": {
+      "_embedded": {
+        "objects": [
+          {
+            "hitHighlights": {
+              "dc.title": [
+                "<em>Real-time</em> <em>collaborative</em> <em>technologies</em> and systems for 3D digital media design over the internet"
+              ]
+            },
+            "type": "discover",
+            "uniqueType": "discover.discover",
+            "_links": {
+              "indexableObject": {
+                "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0"
+              }
+            },
+            "_embedded": {
+              "indexableObject": {
+                "id": "c306d4ab-e02c-4f53-acff-7ece099512e0",
+                "uuid": "c306d4ab-e02c-4f53-acff-7ece099512e0",
+                "name": "Real-time collaborative technologies and systems for 3D digital media design over the internet",
+                "handle": "10356/53705",
+                "metadata": {
+                  "datacite.rights": [
+                    {
+                      "value": "metadata.only",
+                      "language": null,
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.contributor.author": [
+                    {
+                      "value": "Agustina",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.contributor.school": [
+                    {
+                      "value": "School of Computer Engineering",
+                      "language": "en_US",
+                      "authority": "fcd133af-ad04-4af2-985f-82c3976e0c14",
+                      "confidence": 600,
+                      "place": 0
+                    }
+                  ],
+                  "dc.contributor.supervisor": [
+                    {
+                      "value": "-",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.contributor.supervisor2": [
+                    {
+                      "value": "Sun Chengzheng",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.contributor.supervisoremail": [
+                    {
+                      "value": "CZSun@ntu.edu.sg",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.date.accessioned": [
+                    {
+                      "value": "2013-06-07T01:48:24Z",
+                      "language": null,
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.date.available": [
+                    {
+                      "value": "2013-06-07T01:48:24Z",
+                      "language": null,
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.date.copyright": [
+                    {
+                      "value": "2012",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.date.issued": [
+                    {
+                      "value": "2012",
+                      "language": null,
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.description.abstract": [
+                    {
+                      "value": "Real-time collaborative editing systems allow multiple geographically dispersed people to concurrently edit or design shared text/graphic/multimedia documents over the Internet. Main benefits of real-time collaborative document editing and design include more efficient use of human and financial resources, and improved productivity, quality, and competitiveness of data and knowledge workers. Prior research on real-time collaborative editing systems has been mainly conducted in the context of one-dimensional (ID) and two-dimensional (2D) systems, such as plain text editors, word processors, 2D graphics editors, etc. 1D/2D collaborative editing techniques are inadequate for supporting real-time collaborative three- dimensional (3D) design systems, which are radically different from and much more complex than collaborative 1D/2D editing systems. The goal of this research is to advance the state-of- the-art collaboration techniques for supporting real-time collaborative 3D design systems.",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.description.degree": [
+                    {
+                      "value": "Doctor of Philosophy",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.format.extent": [
+                    {
+                      "value": "258 p.",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.identifier.citation": [
+                    {
+                      "value": "Agustina (2012). Real-time collaborative technologies and systems for 3D digital media design over the internet. Doctoral thesis, Nanyang Technological University, Singapore. http://hdl.handle.net/10356/53705",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.identifier.uri": [
+                    {
+                      "value": "https://hdl.handle.net/10356/53705",
+                      "language": "en",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.language.iso": [
+                    {
+                      "value": "en",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.publisher": [
+                    {
+                      "value": "Nanyang Technological University",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.rights": [
+                    {
+                      "value": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.subject": [
+                    {
+                      "value": "DRNTU::Engineering::Computer science and engineering",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.title": [
+                    {
+                      "value": "Real-time collaborative technologies and systems for 3D digital media design over the internet",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.type": [
+                    {
+                      "value": "Thesis-Doctor of Philosophy",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dspace.entity.type": [
+                    {
+                      "value": "Publication",
+                      "language": null,
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ]
+                },
+                "inArchive": true,
+                "discoverable": true,
+                "withdrawn": false,
+                "lastModified": "2025-05-15T00:17:22.340+00:00",
+                "entityType": "Publication",
+                "type": "item",
+                "uniqueType": "core.item",
+                "_links": {
+                  "accessStatus": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/accessStatus"
+                  },
+                  "bundles": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/bundles"
+                  },
+                  "identifiers": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/identifiers"
+                  },
+                  "mappedCollections": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/mappedCollections"
+                  },
+                  "owningCollection": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/owningCollection"
+                  },
+                  "relationships": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/relationships"
+                  },
+                  "version": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/version"
+                  },
+                  "templateItemOf": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/templateItemOf"
+                  },
+                  "thumbnail": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/thumbnail"
+                  },
+                  "metrics": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/metrics"
+                  },
+                  "submitter": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0/submitter"
+                  },
+                  "self": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/c306d4ab-e02c-4f53-acff-7ece099512e0"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "hitHighlights": null,
+            "type": "discover",
+            "uniqueType": "discover.discover",
+            "_links": {
+              "indexableObject": {
+                "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4"
+              }
+            },
+            "_embedded": {
+              "indexableObject": {
+                "id": "5f8e9f1a-1240-49da-adce-f1dd8fbdafa4",
+                "uuid": "5f8e9f1a-1240-49da-adce-f1dd8fbdafa4",
+                "name": "Design and implementation of an automatic testing tool for real-time collaborative word processors",
+                "handle": "10356/52864",
+                "metadata": {
+                  "datacite.rights": [
+                    {
+                      "value": "restricted",
+                      "language": null,
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.contributor.author": [
+                    {
+                      "value": "Gong, Yifei",
+                      "language": "",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.contributor.research": [
+                    {
+                      "value": "Parallel and Distributed Computing Centre",
+                      "language": "en_US",
+                      "authority": "c34ef581-fb0a-49b0-97d2-bef2e0fe8e2c",
+                      "confidence": 600,
+                      "place": 0
+                    }
+                  ],
+                  "dc.contributor.school": [
+                    {
+                      "value": "School of Computer Engineering",
+                      "language": "en_US",
+                      "authority": "fcd133af-ad04-4af2-985f-82c3976e0c14",
+                      "confidence": 600,
+                      "place": 0
+                    }
+                  ],
+                  "dc.contributor.supervisor": [
+                    {
+                      "value": "Sun Chengzheng",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.date.accessioned": [
+                    {
+                      "value": "2013-05-28T08:35:29Z",
+                      "language": "",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.date.available": [
+                    {
+                      "value": "2013-05-28T08:35:29Z",
+                      "language": "",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.date.copyright": [
+                    {
+                      "value": "2013",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.date.issued": [
+                    {
+                      "value": "2013",
+                      "language": "",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.description.abstract": [
+                    {
+                      "value": "The objective of the project aims to test and demonstrate the Transparent Adaptation algorithm from the end-user’s perspective by simulating their operations and watching the application’s responses. The testing tool designed in this project was one of a set of testing tools, known as CoX tools, for all collaborative applications adopted the TA approach, known as CoX Applications. The application to be tested is CoWord, which is one of the world’s leading full-featured real-time collaborative word processor. This report discusses several approaches and functionalities implemented throughout the whole project. In the first chapter, two interruption handling mechanisms are introduced with different interrupting levels. In the second chapter, a logging system is introduced. It was designed to log all executed compound operations in a test for future reference. Issues like inadequate logging caused by the old layer-structure of operations were handled. At last, a testing console with a user interface that has similar look-and-feel of Microsoft Word was designed. Multiple user-interactive functions including context reproducing and test script parsing was implemented. This report also documents the logic behind the implementation as well as the lessons learnt from the exploring experience. Suggestions and recommendations are also made regarding the possible improvements the future directions of this project at the end of the report.",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.description.degree": [
+                    {
+                      "value": "Bachelor of Engineering (Computer Science)",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.format.extent": [
+                    {
+                      "value": "51 p.",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.identifier.uri": [
+                    {
+                      "value": "https://hdl.handle.net/10356/52864",
+                      "language": "en",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.language.iso": [
+                    {
+                      "value": "en",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.rights": [
+                    {
+                      "value": "Nanyang Technological University",
+                      "language": "",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.subject": [
+                    {
+                      "value": "DRNTU::Engineering::Computer science and engineering::Computer systems organization::Computer-communication networks",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.title": [
+                    {
+                      "value": "Design and implementation of an automatic testing tool for real-time collaborative word processors",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dc.type": [
+                    {
+                      "value": "Final Year Project (FYP)",
+                      "language": "en_US",
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ],
+                  "dspace.entity.type": [
+                    {
+                      "value": "Publication",
+                      "language": null,
+                      "authority": null,
+                      "confidence": -1,
+                      "place": 0
+                    }
+                  ]
+                },
+                "inArchive": true,
+                "discoverable": true,
+                "withdrawn": false,
+                "lastModified": "2025-05-14T20:22:38.575+00:00",
+                "entityType": "Publication",
+                "type": "item",
+                "uniqueType": "core.item",
+                "_links": {
+                  "accessStatus": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/accessStatus"
+                  },
+                  "bundles": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/bundles"
+                  },
+                  "identifiers": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/identifiers"
+                  },
+                  "mappedCollections": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/mappedCollections"
+                  },
+                  "owningCollection": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/owningCollection"
+                  },
+                  "relationships": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/relationships"
+                  },
+                  "version": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/version"
+                  },
+                  "templateItemOf": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/templateItemOf"
+                  },
+                  "thumbnail": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/thumbnail"
+                  },
+                  "metrics": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/metrics"
+                  },
+                  "submitter": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4/submitter"
+                  },
+                  "self": {
+                    "href": "https://dr.ntu.edu.sg/server/api/core/items/5f8e9f1a-1240-49da-adce-f1dd8fbdafa4"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "_links": {
+        "self": {
+          "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%22Real-time%20collaborative%20technologies%22"
+        }
+      },
+      "page": {
+        "number": 0,
+        "size": 20,
+        "totalPages": 1,
+        "totalElements": 2
+      }
+    },
+    "facets": [
+      {
+        "name": "itemtype",
+        "facetType": "hierarchical",
+        "facetLimit": 10,
+        "missing": "0",
+        "uniqueType": "discover.discover",
+        "page": {
+          "number": 0,
+          "size": 10
+        },
+        "_links": {
+          "self": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/itemtype?query=%22Real-time%20collaborative%20technologies%22&size=10"
+          },
+          "missing": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/itemtype?query=%2522Real-time%20collaborative%20technologies%2522&f.itemtype=%5B*%20TO%20*%5D,notequals"
+          }
+        },
+        "_embedded": {
+          "values": [
+            {
+              "label": "Final Year Project (FYP)",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.itemtype=Final%20Year%20Project%20(FYP),equals"
+                }
+              }
+            },
+            {
+              "label": "Thesis-Doctor of Philosophy",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.itemtype=Thesis-Doctor%20of%20Philosophy,equals"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "graphitemtype",
+        "facetType": "chart.pie",
+        "facetLimit": 10,
+        "missing": "0",
+        "more": "0",
+        "totalElements": "2",
+        "uniqueType": "discover.discover",
+        "page": {
+          "number": 0,
+          "size": 10
+        },
+        "_links": {
+          "self": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/graphitemtype?query=%22Real-time%20collaborative%20technologies%22&size=10"
+          },
+          "missing": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/graphitemtype?query=%2522Real-time%20collaborative%20technologies%2522&f.graphitemtype=%5B*%20TO%20*%5D,notequals"
+          },
+          "more": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/graphitemtype?query=%2522Real-time%20collaborative%20technologies%2522&f.graphitemtype=final%20year%20project%20(fyp),notequals&f.graphitemtype=thesis-doctor%20of%20philosophy,notequals"
+          }
+        },
+        "_embedded": {
+          "values": [
+            {
+              "label": "final year project (fyp)",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.graphitemtype=final%20year%20project%20(fyp),equals"
+                }
+              }
+            },
+            {
+              "label": "thesis-doctor of philosophy",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.graphitemtype=thesis-doctor%20of%20philosophy,equals"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "graphpubldate",
+        "facetType": "chart.bar",
+        "facetLimit": 10,
+        "missing": "0",
+        "more": "0",
+        "totalElements": "2",
+        "uniqueType": "discover.discover",
+        "page": {
+          "number": 0,
+          "size": 10
+        },
+        "_links": {
+          "self": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/graphpubldate?query=%22Real-time%20collaborative%20technologies%22&size=10"
+          },
+          "missing": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/graphpubldate?query=%2522Real-time%20collaborative%20technologies%2522&f.graphpubldate=%5B*%20TO%20*%5D,notequals"
+          },
+          "more": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/graphpubldate?query=%2522Real-time%20collaborative%20technologies%2522&f.graphpubldate=2013,notequals&f.graphpubldate=2012,notequals"
+          }
+        },
+        "_embedded": {
+          "values": [
+            {
+              "label": "2013",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.graphpubldate=2013,equals"
+                }
+              }
+            },
+            {
+              "label": "2012",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.graphpubldate=2012,equals"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "author",
+        "facetType": "text",
+        "facetLimit": 5,
+        "missing": "0",
+        "minValue": "(Akmal) Ridhwan Omar Ali, Amal",
+        "maxValue": "﻿Sathrin Kaur Saggi Karamjit Singh",
+        "uniqueType": "discover.discover",
+        "page": {
+          "number": 0,
+          "size": 5
+        },
+        "_links": {
+          "self": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/author?query=%22Real-time%20collaborative%20technologies%22&size=5"
+          },
+          "missing": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/author?query=%2522Real-time%20collaborative%20technologies%2522&f.author=%5B*%20TO%20*%5D,notequals"
+          }
+        },
+        "_embedded": {
+          "values": [
+            {
+              "label": "Agustina",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.author=Agustina,equals"
+                }
+              }
+            },
+            {
+              "label": "Gong, Yifei",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.author=Gong,%20Yifei,equals"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "subject",
+        "facetType": "hierarchical",
+        "facetLimit": 5,
+        "missing": "0",
+        "uniqueType": "discover.discover",
+        "page": {
+          "number": 0,
+          "size": 5
+        },
+        "_links": {
+          "self": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/subject?query=%22Real-time%20collaborative%20technologies%22&size=5"
+          },
+          "missing": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/subject?query=%2522Real-time%20collaborative%20technologies%2522&f.subject=%5B*%20TO%20*%5D,notequals"
+          }
+        },
+        "_embedded": {
+          "values": [
+            {
+              "label": "Engineering",
+              "count": 2,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.subject=Engineering,equals"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "dateIssued",
+        "facetType": "date",
+        "facetLimit": 5,
+        "minValue": "1971",
+        "maxValue": "2027",
+        "uniqueType": "discover.discover",
+        "page": {
+          "number": 0,
+          "size": 5
+        },
+        "_links": {
+          "self": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/dateIssued?query=%22Real-time%20collaborative%20technologies%22&size=5"
+          },
+          "missing": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/dateIssued?query=%2522Real-time%20collaborative%20technologies%2522&f.dateIssued=%5B*%20TO%20*%5D,notequals"
+          }
+        },
+        "_embedded": {
+          "values": [
+            {
+              "label": "2000 - 2019",
+              "count": 2,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.dateIssued=%5B2000%20TO%202019%5D,equals"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "has_content_in_original_bundle",
+        "facetType": "standard",
+        "facetLimit": 2,
+        "missing": "0",
+        "uniqueType": "discover.discover",
+        "page": {
+          "number": 0,
+          "size": 2
+        },
+        "_links": {
+          "self": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/has_content_in_original_bundle?query=%22Real-time%20collaborative%20technologies%22&size=2"
+          },
+          "missing": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/has_content_in_original_bundle?query=%2522Real-time%20collaborative%20technologies%2522&f.has_content_in_original_bundle=%5B*%20TO%20*%5D,notequals"
+          }
+        },
+        "_embedded": {
+          "values": [
+            {
+              "label": "false",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.has_content_in_original_bundle=false,equals"
+                }
+              }
+            },
+            {
+              "label": "true",
+              "count": 1,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.has_content_in_original_bundle=true,equals"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "entityType",
+        "facetType": "text",
+        "facetLimit": 5,
+        "missing": "0",
+        "uniqueType": "discover.discover",
+        "page": {
+          "number": 0,
+          "size": 5
+        },
+        "_links": {
+          "self": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/entityType?query=%22Real-time%20collaborative%20technologies%22&size=5"
+          },
+          "missing": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/entityType?query=%2522Real-time%20collaborative%20technologies%2522&f.entityType=%5B*%20TO%20*%5D,notequals"
+          }
+        },
+        "_embedded": {
+          "values": [
+            {
+              "label": "Publication",
+              "count": 2,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.entityType=Publication,equals"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "language",
+        "facetType": "text",
+        "facetLimit": 10,
+        "missing": "0",
+        "uniqueType": "discover.discover",
+        "page": {
+          "number": 0,
+          "size": 10
+        },
+        "_links": {
+          "self": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/language?query=%22Real-time%20collaborative%20technologies%22&size=10"
+          },
+          "missing": {
+            "href": "https://dr.ntu.edu.sg/server/api/discover/facets/language?query=%2522Real-time%20collaborative%20technologies%2522&f.language=%5B*%20TO%20*%5D,notequals"
+          }
+        },
+        "_embedded": {
+          "values": [
+            {
+              "label": "English",
+              "count": 2,
+              "authorityKey": null,
+              "type": "discover",
+              "uniqueType": "discover.discover",
+              "_links": {
+                "search": {
+                  "href": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=%2522Real-time%20collaborative%20technologies%2522&f.language=English,equals"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

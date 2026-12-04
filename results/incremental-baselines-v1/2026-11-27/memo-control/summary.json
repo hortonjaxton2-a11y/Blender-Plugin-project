@@ -1,0 +1,1 @@
+{"comparisons":803,"guards":4,"labels":{"CONFLICT":29,"INVALID":42,"INVALID_HISTORY":48,"SAFE":576,"UNKNOWN":54,"UNSCHEDULABLE":12,"WAIT":42},"new_independent_inputs":0,"posthoc":true,"status":"pass","timed_flows":1080,"timed_queries":4320}

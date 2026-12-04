@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "source_paths": 8,
+  "initially_unlisted": 6,
+  "repeated_inputs": 150,
+  "repeated_model_calls": 300,
+  "repeated_prefixes": 1091,
+  "new_inputs": 0,
+  "new_author_calls": 0,
+  "scope": "provenance supplement and reference rerun; not additional experimental samples"
+}

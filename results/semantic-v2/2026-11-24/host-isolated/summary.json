@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "versions": [
+    {
+      "bob": "4.5.15 LTS",
+      "alice": "4.5.15 LTS"
+    },
+    {
+      "alice": "5.2.3 LTS",
+      "bob": "5.2.3 LTS"
+    }
+  ],
+  "scenario_version_pairs": 10,
+  "host_checks": 20
+}

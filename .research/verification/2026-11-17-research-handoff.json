@@ -1,0 +1,96 @@
+{
+  "verified_at": "2026-11-17T14:59:44.2925830+08:00",
+  "project_root": "C:/Users/control/Desktop/Blender-Plugin-project",
+  "scope": "三聊天交接；核对现存源码、ZIP、固定仓库与历史结果。未重跑测试，未调用实时 Blender，未核验或改变持久服务。",
+  "state_revision_before": 15,
+  "state_sha256_before": "e96345159ded826f92ce33941c77b12ce7cc0e6978107cc872709f2e07435f07",
+  "thread_reads": [
+    {
+      "thread_id": "01a1aaf5-475e-7cb3-a550-3b567533be57",
+      "host_id": "local",
+      "title": "插件学习",
+      "pages_read": 4,
+      "turns_read": 22,
+      "reached_oldest": true,
+      "reading_scope": "All available turns' user messages and final answers; relevant local source and evidence cross-checks. Historical command/tool bodies not exhaustively audited."
+    },
+    {
+      "thread_id": "01a19b73-4212-7280-a79c-a3cb060eb993",
+      "host_id": "local",
+      "title": "MCP 接入 Blender",
+      "pages_read": 1,
+      "turns_read": 4,
+      "reached_oldest": true,
+      "reading_scope": "All available turns' user messages and final answers; relevant local source and evidence cross-checks. Historical command/tool bodies not exhaustively audited."
+    },
+    {
+      "thread_id": "01a17df9-4813-76a3-824e-f536b69fba59",
+      "host_id": "local",
+      "title": "论文学习",
+      "pages_read": 2,
+      "turns_read": 6,
+      "reached_oldest": true,
+      "reading_scope": "All available turns' user messages and final answers; relevant local source and evidence cross-checks. Historical command/tool bodies not exhaustively audited."
+    }
+  ],
+  "package": {
+    "path": "dist/CoDesign-0.1.0.zip",
+    "sha256": "46fefc5c7f871b02036dec9b532c5707a95d0c685830fb7448fc93c601baef78",
+    "matches_manifest_and_delivery": true,
+    "source_and_zip_files": {
+      "__init__.py": "811c33839b010c86b2ce4af95dcd6866555d67ca355adf414dd533f0b42f63d4",
+      "core.py": "7f4fd181543c836d5305fce6ca6b59148b5669bc56e35bc009e3dce8623cf76d",
+      "session.py": "3b1ebd75e780f9783e01687ddf545f9e3768e5950e21e1fc2aa5aec035cda605",
+      "transport.py": "4c53ddc03399bcc009359f74acf2df8c359a265f96be5ecc53a9e69b9e5d2f22"
+    },
+    "all_four_match_manifest_and_2026_11_13_delivery": true
+  },
+  "repositories": [
+    {
+      "path": "references/plugins/mixer",
+      "head": "5f6edaf971f6f5dc9fa976b1f4181bdf982aa482",
+      "matches_lock": true,
+      "clean": true
+    },
+    {
+      "path": "references/plugins/meerkat",
+      "head": "740d6087bacad3e2704bc4b61d53e7137a3ece67",
+      "matches_lock": true,
+      "clean": true
+    },
+    {
+      "path": "references/plugins/multi-user",
+      "head": "74c20b5cbc7a89b80fc55fcc28dbc4b78745a169",
+      "matches_lock": true,
+      "clean": true
+    }
+  ],
+  "historical_results": {
+    "core_log": "results/codesign-v0.1/core-tests.txt",
+    "core_log_sha256": "17bf14c1c22454b541b0e1dbabb6358af886b19255fa3a8e3ee1912eacfed25f",
+    "core_pass_count": 17,
+    "integration_summary": "results/codesign-v0.1/20261112-183023/summary.json",
+    "integration_summary_sha256": "871aae11fca3c1786b8c55f5a02a91594ca4941647bbe1843e646ab6f802a512",
+    "integration_ok": true,
+    "integration_check_count": 12,
+    "integration_final_revision": 19,
+    "integration_matches_2026_11_13_delivery": true,
+    "blender_versions_recorded": [
+      "4.5.15 LTS",
+      "5.2.3 LTS"
+    ],
+    "tests_rerun": false
+  },
+  "required_artifacts_checked": 19,
+  "required_artifacts_missing": [],
+  "key_document_hashes": {
+    "study/algorithm-research-2026-11-11/算法研究报告.md": "58534c88e3d5005c22db7eb34a60eb8ffb899fca063392b5c4c7ebdd7988200e",
+    "plugin/ALGORITHM.md": "1b5bed33ca917939a4543aee6e1ac1b2d0a3c3b9d06c540ac529840c5c67b985",
+    "study/proposal-2026-11-17/杨念-专业学位硕士开题报告.docx": "837854cbd121c3aa102545be79a088ed22e056a5469d5f690bff2987d31bdc0a",
+    "study/proposal-2026-11-17/v2/杨念-开题答辩-优化版-v2.pptx": "f67d258c071e90b332b21d240f3f17f7c5661c5e112eb22f0b0512923ada5692",
+    "study/proposal-2026-11-17/v2/杨念-开题答辩配套讲稿-v2.docx": "b1dfc0254bf31a491b0b639e3f010a93d51064ace8915b1fcf64473595b6b69a"
+  },
+  "live_blender_connection_checked": false,
+  "persistent_processes_checked": false,
+  "literature_novelty_researched_this_turn": false
+}

@@ -1,0 +1,102 @@
+{
+  "verified_at": "2026-11-09T13:37:27+08:00",
+  "workspace": "C:\\Users\\control\\Desktop\\Blender-Plugin-project",
+  "scope": "complete tracked trees; shallow Git history",
+  "repositories": [
+    {
+      "name": "mixer",
+      "source_url": "https://github.com/ubisoft/mixer",
+      "head": "5f6edaf971f6f5dc9fa976b1f4181bdf982aa482",
+      "tree": "b47a0f494c4064856b7c7e62c69c26f96d0a348e",
+      "commit_time": "2022-08-01T14:58:40+02:00",
+      "relative_path": "references/plugins/mixer",
+      "shallow": true,
+      "tracked_files": 216,
+      "tracked_bytes": 9921499,
+      "working_tree_clean": true,
+      "git_fsck": {
+        "exit_code": 0,
+        "stdout": ""
+      }
+    },
+    {
+      "name": "meerkat",
+      "source_url": "https://github.com/arryllopez/meerkat",
+      "head": "740d6087bacad3e2704bc4b61d53e7137a3ece67",
+      "tree": "07b21c7da19155679b7710f88dfeeba0cf6d6241",
+      "commit_time": "2026-04-29T12:39:14-04:00",
+      "relative_path": "references/plugins/meerkat",
+      "shallow": true,
+      "tracked_files": 94,
+      "tracked_bytes": 2012244,
+      "working_tree_clean": true,
+      "git_fsck": {
+        "exit_code": 0,
+        "stdout": ""
+      }
+    },
+    {
+      "name": "multi-user",
+      "source_url": "https://gitlab.com/slumber/multi-user",
+      "head": "74c20b5cbc7a89b80fc55fcc28dbc4b78745a169",
+      "tree": "51bf9e882e1facfd93272f43d91b91dd03911bb9",
+      "commit_time": "2026-09-01T12:07:57Z",
+      "relative_path": "references/plugins/multi-user",
+      "shallow": true,
+      "tracked_files": 202,
+      "tracked_bytes": 40641529,
+      "working_tree_clean": true,
+      "git_fsck": {
+        "exit_code": 0,
+        "stdout": ""
+      }
+    }
+  ],
+  "bundled_replication": {
+    "wheel_path": "references/plugins/multi-user/multi_user/wheels/replication-0.10.3-py3-none-any.whl",
+    "wheel_sha256": "4a4097920c199d7a81b97839e92bf77f1407f83cf45871bbb58ed66f5b01dd81",
+    "metadata_version": "0.10.3\r",
+    "internal_version_literal": "0.10.2",
+    "extracted_path": "references/dependencies/replication-0.10.3",
+    "file_count": 19,
+    "all_extracted_bytes_match_wheel": true
+  },
+  "review_artifacts": [
+    {
+      "path": "study/source-review/README.md",
+      "sha256": "69a2234dc605ba9bc5842903254e71a76226f39e02cafa620af1b856bec619cb"
+    },
+    {
+      "path": "study/source-review/mixer.md",
+      "sha256": "04a5813b7956905a35058085ce18935e18ad16374c5adacc5d27fe2d8ee49e82"
+    },
+    {
+      "path": "study/source-review/meerkat.md",
+      "sha256": "bec10eed9d865e4a5da1c5d32d8666894cea01664d40fd99be47a27b34c7e667"
+    },
+    {
+      "path": "study/source-review/multi-user.md",
+      "sha256": "c813d13194c47d532e6afaba07a7457faeaab4054e39ec6c000292b619350f87"
+    },
+    {
+      "path": "study/source-review/algorithm-research.md",
+      "sha256": "0abf6ff205c23bec11cd631d0f3e24f571664a312604036b086b9297fe6458c4"
+    },
+    {
+      "path": "study/source-review/verification.md",
+      "sha256": "fb46872051f0ad265e10a2582214731ea2bd61e14e28372b2149e037737f99cc"
+    },
+    {
+      "path": "study/source-review/verify_source_claims.py",
+      "sha256": "0acfe1fee51ed491167e92344945150d241fc962ce8c2055822ef299f1375521"
+    },
+    {
+      "path": "study/source-review/probes-blender-4.5.15.json",
+      "sha256": "f4adbaa36f07e8bb58afc0c130218af0c21f63ee03122152aabcadfe510d3817"
+    },
+    {
+      "path": "study/source-review/probes-blender-5.2.3.json",
+      "sha256": "b8042cd09c47c8638a820d015cd090e470c322befb3bafbdd73a118380a65563"
+    }
+  ]
+}

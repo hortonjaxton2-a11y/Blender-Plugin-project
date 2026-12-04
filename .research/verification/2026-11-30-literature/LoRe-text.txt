@@ -1,0 +1,1348 @@
+
+=== PDF PAGE 1 ===
+LoRe: A Programming Model for Verifiably Safe Local-First
+Software
+JULIAN HAAS, Technische Universität Darmstadt, Germany
+RAGNAR MOGK, Technische Universität Darmstadt, Germany
+ELENA YANAKIEVA,University of Kaiserslautern-Landau, Germany
+ANNETTE BIENIUSA, University of Kaiserslautern-Landau, Germany
+MIRA MEZINI, Technische Universität Darmstadt, Germany
+Local-first software manages and processes private data locally while still enabling collaboration between
+multiple parties connected via partially unreliable networks. Such software typically involves interactions
+with users and the execution environment (the outside world). The unpredictability of such interactions paired
+with their decentralized nature make reasoning about the correctness of local-first software a challenging
+endeavor. Yet, existing solutions to develop local-first software do not provide support for automated safety
+guarantees and instead expect developers to reason about concurrent interactions in an environment with
+unreliable network conditions.
+We propose LoRe, a programming model and compiler that automatically verifies developer-supplied safety
+properties for local-first applications. LoRe combines the declarative data flow of reactive programming with
+static analysis and verification techniques to precisely determine concurrent interactions that violate safety
+invariants and to selectively employ strong consistency through coordination where required. We propose a
+formalized proof principle and demonstrate how to automate the process in a prototype implementation that
+outputs verified executable code. Our evaluation shows that LoRe simplifies the development of safe local-first
+software when compared to state-of-the-art approaches and that verification times are acceptable.
+CCS Concepts: • Software and its engineering→ Formal software verification; Distributed program-
+ming languages; Data flow languages; Consistency; • Theory of computation→ Pre- and post-conditions ;
+Program specifications; • Computer systems organization→ Peer-to-peer architectures.
+Additional Key Words and Phrases: Local-First Software, Reactive Programming, Invariants, Consistency,
+Automated Verification
+1 INTRODUCTION
+Applications that enable multiple parties connected via partially unreliable networks to collabora-
+tively process data prevail today. An illustrative example is a distributed calendar application with
+services to add or modify appointments, where a user may maintain multiple calendars on different
+devices, may share calendars with other users, back them up in a cloud; calendars must be accessible
+to users in a variety of scenarios, including offline periods, e.g., while traveling – yet, planning
+appointments may require coordination between multiple parties. The calendar application is
+representative for other collaborative data-driven software such as group collaboration tools, digital
+(cross-organizational) supply chains, multiplayer online gaming, and more.
+The dominating software architecture for such applications is centralized: data is collected,
+managed, and processed centrally in data centers, while devices on the edge of the communication
+infrastructure serve primarily as interfaces to users and the outside world. This architecture
+simplifies the software running on edge devices since concerns like consistent data changes to
+ensure safety properties are managed centrally. However, this comes with issues including loss of
+control over data ownership and privacy, insufficient offline availability, poor latency, inefficient
+use of communication infrastructure, and waste of (powerful) computing resources on the edge.
+PL’18, January 01–03, 2018, New York, NY, USA
+2018.
+1
+arXiv:2304.07133v2  [cs.PL]  19 Oct 2023
+
+=== PDF PAGE 2 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+To address these issues, local-first principles for software development have been formulated [25],
+calling for moving data management and processing to edge devices instead of confining the data to
+clouds. But for programming approaches that implement these principles to be viable alternatives to
+the centralized approach, they must support automatically verifiable safety guarantees to counter for
+the simplifying assumptions afforded by a centralized approach. Unfortunately, existing approaches
+to programming local-first applications such as Yjs [42] or Automerge [4] do not provide such
+guarantees. They use conflict-free replicated data types (CRDTs) [47] to store the parts of their state
+that is shared across devices and rely on callbacks for modeling and managing state that changes
+in both time and space. CRDTs have been invented in the context of geo-replicated databases
+and are available as off-the-shelf databases [46] or libraries [16, 24]. But the strongest consistency
+level ensured by CRDTs, causal consistency [34], is not enough to maintain invariants that require
+coordination among the participants, e.g., the invariant that employees should not enter more than
+the available vacation days in a use of the calendar app in a business setting. At the same time,
+we need to delimit the scope of coordination so as to “maximize combinations of availability and
+consistency that make sense for a particular application” [10]. To find the set of interactions that
+actually need coordination, in a local-first setting, one must reason about possible interleavings of
+their data flows "end-to-end", i.e., from the interface to the outside world, through device-local data-
+dependency chains, to remote devices and back. The unpredictability of the interactions triggered
+by the outside world, concurrently at different devices, paired with the absence of a central authority
+and the prevailing implicit dependencies in current callback-centered programming models, makes
+such reasoning without automated support a challenging, error-prone endeavour.
+To close this gap, we propose a programming model for local-first applications that features
+explicit safety properties and automatically enforces them. The model has three core building
+blocks: reactives, invariants, and interactions. Reactives express values that change in time, but also
+in space by being replicated over multiple devices. They enable systematic treatment of complex
+state, dependencies, and concurrent changes, enabling developers to reason in terms of functional
+composition. Invariants are formula in first-order logic specifying safety properties that must
+hold at all times when the application interacts with the outside world, or values of reactives are
+observable. Interactions interface to the outside world and encapsulate changes to all reactives
+affected by interactions with it (state directly changed by the interactions, device-local values
+derived from the changed state, and shared state at remote devices). They serve as language-
+managed cross-device data flows that automatically use best-in-class consistency. On one device,
+interactions are logically processed instantaneously, i.e., no intermediate states are observable,
+similar to atomicity in databases. We use automatic verification with invariants as verification
+obligations to identify interactions that need coordination across devices, for which the compiler
+generates the coordination protocol; all other interactions become visible in causal order. This way,
+the compiler makes an application-specific availability-safety trade-off.
+The availability-safety trade-off has been explored in the systems and database community under
+the term "coordination avoidance" and there exist approaches that leverage user-specified safety
+invariants to synthesize distributed objects or to correctly configure the consistency level for each
+database operation [7, 12, 18, 52]. Our work draws inspiration from these approaches, but differs
+in two key aspects: (1) Instead of geo-replicated databases, we target a peer-to-peer local-first
+setting with unique challenges; specifically, we do not assume any centralized authority and feature
+offline availability and interactions with the outside world. (2) Instead of programming applications
+against the interface to a distributed datastore/object, which fosters designs split into two separate
+tiers – an automatically managed monolithic data store and the application tier that uses the store’s
+API – we provide a language-integrated mixed consistency with whole program guarantees, i.e.,
+we verify the safety of derived data “all the way down”. This is necessary in a local-first setting,
+2
+
+=== PDF PAGE 3 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+vacation
+AWSet[Appointment]
+remaining_vacation
+30 - size(vacation)
+work
+AWSet[Appointment]
+all_appointments
+union(vacation, work)
+Fig. 1. The data-flow graph of the calendar application.
+where most of the complexity arises from the interactions with the external world and are handled
+as part of the application logic, not as part of the data store.
+In summary, we make the following contributions:
+(1) A programming model for local-first applications with verified safety properties (Section 2),
+called LoRe. While individual elements of the model, e.g., CRDTs or reactives, are not novel,
+they are repurposed, combined, and extended in a unique way to systematically address
+specific needs of local-first applications with regard to ensuring safety properties.
+(2) A formal definition of the model including a formal notion of invariant preservation and
+confluence for interactions, and a modular verification that invariants are never violated.
+In particular, our model enables invariants that reason about the sequential behaviour of
+the program. In case of potential invariant violation due to concurrent execution, LoRe
+automatically adds the necessary coordination logic (Section 3).
+(3) A verifying compiler1 that translates LoRe programs to Viper [39] for automated verification
+and to Scala for the application logic including synthesized synchronization to guarantee the
+specified safety invariants (Section 4).
+(4) An evaluation of LoRe in two case studies (Section 5). Our evaluation validates two claims
+we make about the programming model proposed, (a) It facilitates the development of safe
+local-first software, and (b) it enables an efficient and modular verification of safety properties.
+It further shows that the additional safety properties offered by our model do not come with
+prohibitive costs in terms of verification effort and time.
+2 LORE IN A NUTSHELL
+We introduce the concepts of LoRe along the example of a distributed calendar for tracking
+work meetings and vacation days. LoRe is an external DSL that compiles to Scala (for execution)
+and Viper IR [ 39] (for verification); its syntax is inspired by both. A LoRe program defines a
+distributed application that runs on multiple physical or virtual devices.2 Listing 1 shows a simplified
+implementation of the calendar example application in LoRe. As any LoRe program, it consists of
+replicated state (Source reactives in Lines 2-3), local values derived from them (Derived reactives in
+Lines 5-6), interactions (Lines 8-15), and invariants (Lines 20-23).
+2.1 Reactives
+Reactives are the composition units in a LoRe program. We distinguish two types of them: source
+and derived reactives, declared by the keywords Source and Derived, respectively. Source reactives
+are values that are directly changed through interactions. Their state is modeled as conflict-free
+replicated data types (CRDTs) [44, 47] and is replicated between the different devices collaborating
+on the application. Derived reactives represent local values that are automatically computed by
+1The source code of our prototype implementation is available at https://github.com/stg-tud/LoRe.
+2We assume that every device is running the same application code (i.e., the same binary), and different types of devices
+(such as client and server) are modeled by limiting them to execute a subset of the defined interactions.
+3
+
+=== PDF PAGE 4 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+1 type Calendar = AWSet [ Appointment ]
+2 val work : Source [ Calendar ] = Source ( AWSet () )
+3 val vacation : Source [ Calendar ] = Source ( AWSet () )
+4
+5 val all_a ppointme nts : Derived [ Set [ Appointment ]] = Derived { work . toSet . union (
+vacation . toSet ) }
+6 val r em a i ni n g _v a c at i o n :Derived [ Int ] = Derived { 30 - sumDays ( vacation . toSet ) }
+7
+8 val add_appointment : Unit = Interaction [ Calendar ][ Appointment ]
+9 . requires { cal = > a = > get_start ( a ) < get_end ( a ) }
+10 . requires { cal = > a = > !( a in cal . toSet ) }
+11 . executes { cal = > a = > cal . add ( a ) }
+12 . ensures { cal = > a = > a in cal . toSet }
+13 val add_vacation : Unit = add_appointment . modifies ( vacation )
+14 . requires { cal = > a = > r em a i ni n g _v a ca t i on - a . days >= 0}
+15 val add_work : Unit = add_appointment . modifies ( work )
+16
+17 UI . display ( all_appointments , r e ma i n in g _ va c a ti o n )
+18 UI . vacationDialog . onConfirm { a = > add_vacation . apply ( a ) }
+19
+20 invariant forall a : Appointment ::
+21 a in all _appoint ments == > get_start ( a ) < get_end ( a )
+22
+23 invariant r em a i ni n g _v a c at i o n >= 0
+Listing 1. The distributed calendar application.
+the system from the values of other reactives (source or derived). Changes to source reactives
+automatically (a) trigger updates of derived reactives and (b) cause devices to asynchronously send
+update messages to the other devices, which then merge the changes into their local state. Together,
+local propagations and asynchronous cross-device update messages ensure that users always have
+a consistent view of the overall application state. All reactives are statically declared in the program
+source code. LoRe then statically extracts knowledge about the data flow for modular verification
+and to minimize the proof goals (cf. Section 4.1). We discuss the technical implications of static
+reactives in Section 7.
+Listing 1 shows two source reactives, work and vacation (Line 2 and 3), each modeling a calendar
+as a set of appointments. The work calendar tracks work meetings, while the vacation calendar
+contains registered vacation days. When defining a source reactive, programmers have to choose
+a CRDT for the reactive’s internal state. LoRe offers a selection of pre-defined CRDTs including
+various standard data types such as sets, counters, registers and lists. Further data types can be
+supported by providing a Viper specification for that data type. In this case, an add-wins-set (a
+set CRDT where additions have precedence over concurrent deletions) is selected for both source
+reactives. Appointments from both calendars are tracked in the all_appointments derived reactive
+(Line 5), while the remaining_vacation reactive (line 6) tracks the number of remaining vacation
+days. The data-flow graph of the application, where nodes are reactives and edges represent the
+derivation relation – in the direction of data flow – is visualized in Figure 1. This data-flow graph
+is created by the LoRe compiler and managed by its runtime.
+4
+
+=== PDF PAGE 5 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+→ remaining_vacation: -2
+→ remaining_vacation: -2
+D1
+add_appointment(vacation, 𝑎1)
+→ remaining_vacation: 10
+add_appointment(vacation, 𝑎2)
+→ remaining_vacation: 18
+𝐷2
+𝐷1
+Fig. 2. Concurrent execution of interactions may cause invariant violations. In this example, device 𝐷1 adds a
+vacation of 20 days to the calendar, while𝐷2 concurrently adds a vacation of 12 days. Given a total amount of
+30 available vacation days, this leads to a negative amount of remaining vacation once the devices synchronize.
+2.2 Interactions
+Changes to the state of the system, e.g., adding appointments to a calendar, happen through explicit
+interactions. Each interaction has two sets of type parameters: the types of source reactives that
+it modifies and the types of parameters that are provided when the interaction is applied. For
+example, the add_appointment interaction in Line 8 modifies a reactive of type Calendar and takes
+a parameter of type Appointment. The semantics of an interaction I are defined in four parts: (1)
+requires (Line 9) defines the preconditions that must hold for I to be executed, (2) executes (Line 11)
+defines the changes to source reactives, (3) ensures (Line 12) defines the postconditions that must
+hold at the end of I’s execution, (4) modifies (Line 13) defines the source reactives that I changes.
+The parameters of requires, executes, and ensures are functions that take the modified reactives and
+the interaction parameters as input (cal is of type Calendar and a is of type Appointment). The splitting
+of the definition of interactions in four parts allows for modularization and reuse. For instance,
+add_appointment is only a partial specification of an interaction, missing the modifies specification.
+Both add_work (Line 15) and add_vacation (Line 13) specify complete interactions by adding modifies
+to add_appointment; they are independent interactions that differ only in their modifies set.
+Interactions encapsulate reactions to input from the outside world (e.g., the callback in Line 18
+that is triggered by the UI and applies the arguments to add_vacation). Applying an interaction
+checks the preconditions, and – if they are fulfilled – computes and applies the changes to the
+source reactives, and propagates them to derived reactives – all in a “transactional” way in the
+sense that all changes to affected reactives become observable at-once (“atomically”). Only source
+reactives are replicated between devices, while derived reactives are computed by each device
+individually. LoRe gurantees that executing interactions does not invalidate neither postconditions
+nor invariants.
+2.3 Invariants and Conflicts
+LoRe expects the developer to use invariants, introduced with the keyword invariant, to specify
+application properties that should always hold. Invariants are first-order logic assertions given to a
+verifier based on the Viper verification infrastructure [39]. Invariants can help uncover programming
+bugs and reveal where the eventually-consistent replication based on CRDTs could lead to safety
+problems.
+For illustration, consider the invariants for the calendar application in Lines 20 and 23. The
+invariant in Line 20 requires that all appointments must start before they end. Notice, how the
+invariant can be defined without knowing the amount of calendars and the actual structure of
+the data-flow graph by simply referring to the all_appointments reactive. This invariant represents
+a form of input validation, and is directly ensured by add_appointment interactions because the
+precondition on the arguments requires the added appointment to start before it ends (Line 9). In
+absence of this precondition, the LoRe compiler would reject the program and report a safety error
+5
+
+=== PDF PAGE 6 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+due to a possible invariant violation. The invariant in Line 23 requires that employees do not take
+more vacation days than available to them. Again, this is locally enforced by the precondition of
+the add_vacation interaction, which ensures that new entries do not exceed the remaining vacation
+days. But there is nothing stopping two devices from concurrently adding vacation entries, which
+in sum violates the invariant. Figure 2 illustrates such a situation: A user plans a vacation of 20 days
+on the mobile phone (device𝐷1) and later schedules a 12-day vacation on a desktop (device𝐷2), at
+a time when𝐷1 was offline. Thus, both interactions happened concurrently and after merging the
+states the calendar contains a total of 32 days of vacation, violating the remaining_vacation invariant.
+This example illustrates a conflict between concurrent interactions that can potentially violate
+an invariant. In this case, two executions of add_vacation must not happen concurrently. A simple
+remedy for preventing conflicts and the resulting invariant violations is coordinating (synchronizing)
+the involved interactions. In the given example, this would mean that two devices could never add
+vacation entries concurrently, because every execution ofadd_vacation would need to be coordinated
+with the other devices.
+LoRe’s verifying compiler reports conflicting interactions to the developer and automatically
+generates the required coordination code for the execution of such interactions (see Section 4.3).
+The generated coordination code employs a token-based approach [18] which ensures that devices
+can only execute conflicting interactions iff they hold the tokens for the interaction itself and all its
+conflicts (in this case, they would only need the add_vacation token). Every token can only ever be
+held by one device at a time, effectively preventing every other device from executing conflicting
+interactions until they are able to coordinate with the token-holding device and can obtain the
+required token(s).
+This approach ensures program safety but can be at odds with one of the principles behind
+local-first software: offline-availability. Usually, adding stronger guarantees will lead to more
+synchronization, ultimately resulting in an availability/safety trade-off. In practice, one can improve
+the situation by employing more sophisticated token distribution algorithms and timeouts3 but
+this still blocks certain devices from performing certain actions at a given time. LoRe’s conflict
+reporting helps developers to explore these trade-offs and allows them to make informed decisions
+about the safety guarantees of their program. When they find that their program requires too much
+synchronization, they can lower the guarantees by adapting their invariants.
+3 PROGRAMMING MODEL
+This section formally presents the syntax and semantics of the programming model and discusses
+how we verify that execution of a program preserves safety guarantees specified by invariants. The
+definition of the program execution is split into a big-step semantics for handling reactive updates
+on a single device and a labelled transition system to model execution of the overall distributed
+system. LoRe guarantees that given a valid program state (that ensures the safety invariants), any
+step taken in the labelled transition system preserves the validity of the program. To preserve
+safety without sequentializing the whole distributed program execution, the formal semantics relies
+on an oracle that tells us when two interactions have a conflict. We then give a proof of safety
+preservation given our oracle. Using the insights of this proof, Section 4 shows how we use the
+verification infrastructure to compute this oracle.
+3One example would be assigning a primary device which manages the tokens. This could mean, e.g., that the user’s laptop
+is always able to perform all interactions (even when offline) while the user’s phone needs to be able to contact the laptop
+for certain conflicting interactions.
+6
+
+=== PDF PAGE 7 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+𝑃 ::=(𝐴,𝛿,𝐼, (𝐷| ... |𝐷)) Program
+𝐷 ::=⟨𝜎,𝐿⟩ Device
+𝐴 ::={Interaction((𝑟,...,𝑟 ),𝑙,𝑙,𝑡 )} Interactions
+𝜎 ::={val𝑟 = Source(𝑣)} Sources
+𝛿 ::={val𝑟 = Derived(𝑡)} Derived
+𝐼 ::={Invariant(𝑙)} Invariants
+𝑣 ::=𝑟| true| false|𝑥 =>𝑡 Value
+𝑡 ::=𝑣|𝑡 𝑡|𝑥| 𝜆 Term
+𝑟. value Reactive Access
+𝑙 ::=𝑡|𝑥 =>𝑙|¬𝑙|𝑙 ==𝑙|𝑙∧𝑙|𝑙∨𝑙| Logic Term
+forall𝑥.𝑙 | exists𝑥.𝑙 Quantifier
+𝑥 Variables
+𝑟 Reactive Identifiers
+𝐿⊆ A Locks
+Fig. 3. Abstract syntax of LoRe programs.
+3.1 Syntax and Evaluation Semantics
+3.1.1 Syntax. Figure 3 shows the abstract syntax for LoRe. A distributed program𝑃 is defined as a
+tuple, whose elements are a set of interactions𝐴, a set of derived reactives𝛿, a set of invariants
+I, and a list of devices(𝐷1|···| 𝐷𝑛), using| as a separator in reference to parallel composition.
+We write𝐷∈𝑃 to state that𝐷 is one of the devices in𝑃, where a device𝐷 =⟨𝜎,𝐿⟩ consists of an
+assignment of source reactives𝜎 and a set of locks𝐿. For the following definitions, we use curly
+braces as part of the meta syntax to denote that an expression occurs zero or more times in any
+order. This is used for top-level definitions in LoRe, and we treat such expressions as having set
+semantics.
+Every Interaction((𝑟1,...,𝑟 𝑛),𝑙𝑝𝑟𝑒,𝑙𝑝𝑜𝑠𝑡,𝑡𝑒𝑥𝑒𝑐) is composed of a list of affected reactives(𝑟1,...,𝑟 𝑛),
+pre- and postconditions𝑙𝑝𝑟𝑒 and𝑙𝑝𝑜𝑠𝑡 , and the interaction body𝑡𝑒𝑥𝑒𝑐 . We introduce an inner term
+language𝑡 for the bodies of reactives and interactions, which is a simple lambda-calculus extended
+with access to reactives. We write𝑣 =𝜎(𝑟) to refer to the current value of a source reactive, if the
+expression val𝑟 = Source(𝑣) is present in𝜎, and𝑡 =𝛿(𝑟) to refer to the body of a derived reactive
+if the expression val𝑟 = Derived(𝑡) is present in𝛿. We use a first-order logic language𝑙, which
+embeds𝜆-terms, for defining invariants, pre-, and postconditions.
+A,𝛿, and I are static and only devices 𝐷 =⟨𝜎,𝐿⟩ may change during execution by updating
+the values of source reactives 𝜎 or their currently held locks 𝐿. Semantically, each interaction
+𝑎∈ A has a one-to-one correspondence to a lock, thus we syntactically represent locks the same as
+interactions with𝐿⊆𝐴.
+3.1.2 Term evaluation. We use a big-step semantics for term evaluation. Figure 4 shows the rules
+for reactive evaluation – we omit rules related to standard lambda-calculus and logic evaluation.
+We write𝑡⇓𝜎 𝑣 to state that𝑡 evaluates to𝑣 given a current assignment of source reactives𝜎. Note
+that evaluation depends on𝛿, but we omit writing it in the rules as it is fixed for each program and
+thus always clear from context. Rule V alueSourceretrieves the current value of a source reactive
+7
+
+=== PDF PAGE 8 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+V alueSource
+𝑡⇓𝜎 𝑟 𝑣 =𝜎(𝑟)
+𝑡. value⇓𝜎 𝑣
+V alueDerived
+𝑡⇓𝜎 𝑟 𝑡 𝑑 =𝛿(𝑟) 𝑡𝑑⇓𝜎 𝑣
+𝑡. value⇓𝜎 𝑣
+Fig. 4. Semantics for reactive term evaluation.
+Interact
+𝑎 = Interaction((𝑟1,...,𝑟 𝑛),𝑙𝑝𝑟𝑒,𝑙𝑝𝑜𝑠𝑡,𝑡𝑒𝑥𝑒𝑐) 𝑎∈ A
+conflicts(𝑎)⊆ 𝐿 (𝑙𝑝𝑟𝑒 𝑣𝑎𝑟𝑔)⇓ 𝜎 true (𝑡𝑒𝑥𝑒𝑐 𝑣𝑎𝑟𝑔)⇓ 𝜎(𝑣1,...,𝑣 𝑛)
+(𝑙𝑝𝑜𝑠𝑡 𝑣𝑎𝑟𝑔)⇓ 𝜎′ true 𝜎′ = update(𝜎,(𝑟1,...,𝑟 𝑛),(𝑣1,...,𝑣 𝑛))
+(𝐷1| ... |⟨ 𝜎,𝐿⟩| ... |𝐷𝑛)
+𝑣𝑎𝑟𝑔
+= = = =⇒
+𝑎
+(𝐷1| ... |⟨ 𝜎′,𝐿⟩| ... |𝐷𝑛)
+Sync
+𝐿⊆𝐿𝑠 𝐿′𝑠 =𝐿𝑠\𝐿 𝐿 ′𝑟 =𝐿𝑟∪𝐿
+𝜎′𝑟 = merge(𝜎𝑟,𝜎𝑠)
+(𝐷1| ... |⟨ 𝜎𝑠,𝐿𝑠⟩| ... |⟨ 𝜎𝑟,𝐿𝑟⟩| ... |𝐷𝑛)
+𝐿
+= = = =⇒
+𝑠𝑦𝑛𝑐
+(𝐷1| ... |⟨ 𝜎𝑠,𝐿′𝑠⟩| ... |⟨ 𝜎′𝑟,𝐿′𝑟⟩| ... |𝐷𝑛)
+update(𝜎,(𝑟1,...,𝑟 𝑛),(𝑣1,...,𝑣 𝑛))(𝑟) =
+(
+merge𝑟(𝜎(𝑟),𝑣𝑖) if𝑟 =𝑟𝑖
+𝜎(𝑟) otherwise
+merge(𝜎1,𝜎 2)(𝑟) = merge𝑟(𝜎1(𝑟),𝜎 2(𝑟))
+conflicts : A→ P(A)
+Fig. 5. Semantics for interactions and device communication.
+from the store𝜎. Rule V alueDerivedevaluates the expression of a derived reactive, which may
+depend on other reactives, thus the rule potentially results in evaluating many derived and source
+reactives in the data-flow graph.
+3.1.3 Semantics for interactions and device communication. Figure 5 presents the semantics for
+interactions and device communication together with auxiliary functions. We use three auxiliary
+functions update, merge and conflicts. Function update takes a set of source reactives 𝜎, a tuple
+of reactive identifiers, a tuple of values and returns a new set with updated values. The value of
+each source reactive is a CRDT – we use a state-based model in our formalization: When a source
+reactive is updated, the new value is computed by merging the update into the current value. The
+function merge𝑟 is defined by the CRDT stored in𝑟.
+Function merge takes two stores𝜎1 and𝜎2 and merges them by pair-wise merging the values of
+each source reactive through merge𝑟 . The update and merge functions on stores are commutative,
+associative and idempotent, because merge𝑟 also has these properties by the definition of CRDTs.
+Notably, this implies a partial order on states where 𝜎≤ update(𝜎,(𝑟1,...,𝑟 𝑛),(𝑣1,...,𝑣 𝑛)) and
+𝜎1≤𝜎2 if merge(𝜎1,𝜎 2) =𝜎2. We will use this order to reason about cases where𝜎2 includes all
+changes of𝜎1.
+For syntactic convenience, we lift the order to devices 𝐷1/2 = ⟨𝜎 1/2,𝐿 1/2⟩, where we write
+𝐷1≤𝐷2 if𝜎 1≤𝜎 2.
+The conflicts function takes an interaction and returns the set of interactions that conflict with it.
+If an interaction𝑎1 has no conflicts, then conflicts(𝑎1) =∅, if there is an interaction𝑎2 that conflicts
+8
+
+=== PDF PAGE 9 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+with𝑎1, then{𝑎1,𝑎 2}⊆ conflicts(𝑎1) and{𝑎1,𝑎 2}⊆ conflicts(𝑎2). This ensures that whenever a
+device wants to execute an interaction with conflicts, it has to hold the locks for the interaction
+itself and for all the conflicting interactions. The conflicts function serves as an oracle to prevent
+concurrent execution of interactions. Semantically, it defines the synchronization requirements of
+the program. Specifying an empty conflict set for every interaction, induces no synchronization,
+thus providing only causal consistency, while specifying an interaction as conflicting with every
+other interaction yields sequential consistency, disallowing any concurrent executions. We show in
+Section 4 how to compute a conflict function that prevents only those concurrent executions that
+would result in invariant violations on merged state.
+We use a labelled transition system to model program execution, where transitions are labelled by
+interactions or synchronizations, which both occur non-deterministically. TheInteract rule defines
+the semantics for applying an interaction𝑎 with an argument𝑣𝑎𝑟𝑔. The definition assumes that𝑙𝑝𝑜𝑠𝑡 ,
+𝑙𝑝𝑟𝑒 , and𝑡𝑒𝑥𝑒𝑐 are functions; otherwise𝑎 is ill-defined and cannot be executed. The execution of𝑎
+moves a device from state⟨𝜎,𝐿⟩ to state⟨𝜎′,𝐿⟩ if: i) the precondition𝑙𝑝𝑟𝑒 applied to𝑣𝑎𝑟𝑔 evaluates
+to true before the execution, ii) the device executing 𝑎 holds the locks of all conflicts(a), iii) the
+postcondition𝑙𝑝𝑜𝑠𝑡 applied to𝑣𝑎𝑟𝑔 evaluates to true after the execution, iv) evaluating𝑡𝑒𝑥𝑒𝑐 returns
+a tuple4 of new values(𝑣1,...,𝑣 𝑛) for each source reactive(𝑟1,...,𝑟 𝑛), which are used to update
+the store of source reactives𝜎.
+The rule Sync models communication between devices. Synchronization happens between a
+sending device𝐷𝑠 =⟨𝜎𝑠,𝐿𝑠⟩ and a receiving device𝐷𝑟 =⟨𝜎𝑟,𝐿𝑟⟩, where the former transfers state
+and locks to the latter. A set of locks 𝐿⊆ 𝐿𝑠 is removed from 𝐷𝑠 and added to the locks of 𝐷𝑟 .
+The state𝜎𝑟 is merged with the sent state𝜎𝑠. By combining state updates and lock exchange in a
+single transition, we ensure that for every interaction𝑎 that needs coordination, a device𝐷𝑟 , which
+receives the locks for𝑎, also receives the effects of the last application of𝑎. Moreover, merging the
+state of all source reactives in a single step ensures causal consistency for the entire state of the
+application, not only for single reactives (i.e., single CRDTs).
+An interaction only changes a single device, hence, we can abbreviate applications of Interact
+to𝐷
+𝑣𝑎𝑟𝑔
+= = = =⇒
+𝑎
+𝐷′ to express that a device𝐷 executed an interaction regardless of the state of the other
+devices. Similarly, we write𝐷𝑠
+𝐷𝑟
+= = = =⇒
+sync
+𝐷′𝑟 to express that𝐷𝑠 was synchronized into𝐷𝑟 producing𝐷′𝑟
+(and𝐷′𝑠, which we do not need to state explicitly, as it is fully defined by the other 3 devices).
+3.2 Verifying Program Safety
+LoRe guarantees that program execution is safe: A program in a state where all safety invariants
+hold, transitions only into states where the invariants still hold. A given program state that satisfies
+all safety invariants is called valid. Formally:
+Definition 1 (V alidity). Given𝑃 with invariants I and devices𝐷1,...,𝐷 𝑛, we say that 𝑃 is valid,
+written valid(𝑃), if valid(𝐷𝑖),𝑖∈{ 1,...,𝑛 }. A device 𝐷 =⟨𝜎,𝐿⟩ is valid – written valid(𝐷) – if for
+any Invariant(𝑙)∈ I ,𝑙⇓𝜎 true.
+Definition 2 (Safety). A program𝑃 is safe, if for any possible transition 𝑃⇒𝑃′, valid(𝑃)⇒
+valid(𝑃′).
+To enable automatic and modular verification, we break safety checking into two simpler proper-
+ties on invariants that can be automatically checked by Viper: invariant preservation and confluence.
+Invariant preservation ensures the safety of individual interactions, whereas confluence (adapted
+4Using a suitable encoding of tuples in the lambda calculus.
+9
+
+=== PDF PAGE 10 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+from Bailis et al. [5] and other works that build on the CALM theorem [2, 19]) relates two interac-
+tion executions (of the same or different interactions). We show how to mechanically prove these
+properties using Viper in Section 4. The rest of this section formally introduces all mentioned
+properties and proves soundness of our approach by showing that safety preservation follows from
+invariant preservation of all interactions, and confluence of all interactions that are not marked as
+conflicting.
+Definition 3 (Invariant Preservation). An interaction 𝑎 is invariant preserving , written
+preserving(𝑎), if (valid(𝐷)∧ 𝐷
+𝑣𝑎𝑟𝑔
+= = = =⇒
+𝑎
+𝐷′) ⇒ valid(𝐷′), i.e., given a valid device 𝐷 and some
+argument𝑣𝑎𝑟𝑔 , the execution of 𝑎 in𝐷 produces a valid device 𝐷′.
+Definition 4 (Confluence). Interactions𝑎1 and𝑎2 are confluent, written confluent(𝑎1,𝑎 2), if
+for any valid devices 𝐷𝑖 =⟨𝜎𝑖,𝐿𝑖⟩ and𝐷𝑗 =⟨𝜎𝑗,𝐿 𝑗⟩, and any argument values 𝑣1 and𝑣2
+𝐷𝑖
+𝑣1
+= =⇒
+𝑎1
+⟨𝜎′𝑖,𝐿𝑖⟩∧ 𝐷𝑗 𝑣2= =⇒𝑎2 ⟨𝜎′𝑗,𝐿 𝑗⟩∧
+𝐷𝑚1 =⟨merge(𝜎𝑖,𝜎′𝑗),𝐿𝑖∪𝐿𝑗⟩∧
+𝐷𝑚2 =⟨merge(𝜎′𝑖,𝜎𝑗),𝐿𝑖∪𝐿𝑗⟩∧
+merge(𝜎′𝑖,𝜎′𝑗) =𝜎′ ∧ 𝐿𝑖∩𝐿𝑗 =∅
+=⇒𝐷𝑚1
+𝑣1
+= =⇒
+𝑎1
+⟨𝜎′,𝐿𝑖∪𝐿𝑗⟩∧
+𝐷𝑚2
+𝑣2
+= =⇒
+𝑎2
+⟨𝜎′,𝐿𝑖∪𝐿𝑗⟩
+Confluence states that applying interactions 𝑎1,𝑎 2 on two devices leads to the same results,
+no matter if a synchronization happens in-between or after the interactions. Thus, concurrent
+execution of the two interactions leads to the same result as sequential execution. Note that 𝑎1
+and𝑎2 are always trivially confluent if they affect disjoint subsets of source reactives and𝑎1 can
+never invalidate𝑎2’s precondition and vice versa. In this case, sequential execution of the two
+interactions (in any order) always has the same result as concurrent execution. We leverage this
+insight to reduce the amount of confluence proofs generated by our implementation in Section 4.1.
+Given the definitions of invariant preservation and confluence, we now move on to prove
+soundness of LoRe’s execution model.
+Definition 5 (Initial Program). The initial program𝑃 0 has devices(𝐷 01|···| 𝐷 0𝑛) that all have
+the same initial state of source reactives and all locks are with device 𝐷 01, i.e., 𝐷 01 =⟨𝜎, A⟩∧ 𝐷 0𝑖 =
+⟨𝜎,∅⟩,∀𝑖∈{ 2,...,𝑛 }.
+Lemma 1 (Correct locking). The locking mechanism ensures for any program execution 𝑃 0 =⇒
+··· =⇒𝑃𝑚 that conflicting interactions are sequentially ordered. Specifically, for any two conflicting
+interactions𝑎1,𝑎2 with transitions⟨𝜎 1,𝐿 1⟩
+𝑣1
+= =⇒
+𝑎1
+⟨𝜎′1,𝐿 1⟩ and⟨𝜎 2,𝐿 2⟩ 𝑣2= =⇒𝑎2 ⟨𝜎′2,𝐿 2⟩, and conflicts(𝑎1)∩
+conflicts(𝑎2) ≠∅, the starting state of either 𝑎1 or𝑎2 must include all changes produced by the other:
+𝜎′2≤𝜎 1 or𝜎′1≤𝜎 2.
+Proof. We first show by induction, that any program state that is reachable from the initial
+program𝑃0 assigns each lock to exactly one device. This is true for the initial program, interact
+transitions do not modify the lock assignment, and the sync rule removes the same set of locks
+from the sending devices that are added to the receiving device.
+Then, we prove that non-overlapping locks ensure Lemma 1. Conflicting interactions require
+the same lock𝑙∈ conflicts(𝑎1)∩ conflicts(𝑎2). This lock must be present on both devices executing
+10
+
+=== PDF PAGE 11 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+the conflicting interactions, i.e., 𝑙 ∈ 𝐿1 and𝑙 ∈ 𝐿2. Thus, the lock must be transferred from
+𝐷′1 =⟨𝜎′1,𝐿 1⟩ to𝐷2 =⟨𝜎 2,𝐿 2⟩ (or symmetrically from𝐷′2 to𝐷1), using any number of transitions.
+By commutativity, associativity and idempotence of themerge function, each sync transition ensures
+that the receiving device𝐷𝑟 has a state𝜎′𝑟 with𝜎𝑠≤𝜎′𝑟 where𝜎𝑠 denotes the state of the sending
+device. Similarly, every interact transition⟨𝜎,𝐿⟩
+𝑣
+=⇒
+𝑎
+⟨𝜎′,𝐿⟩ ensures that𝜎≤𝜎′. This implies that
+either𝜎′2≤𝜎 1 or𝜎′1≤𝜎 2. □
+Theorem 1 (Soundness). Given a program𝑃 with interactions A and invariants I , if the verifier
+has shown that (i)∀𝑎∈ A. preserving(𝑎), and (ii)∀𝑎1,𝑎 2∈ A, confluent(𝑎1,𝑎 2)∨ 𝑎2∈ conflicts(𝑎1),
+then𝑃 is safe.
+Proof. To prove soundness, we show that for any sequenceC of transitions𝑃 0 =⇒··· =⇒𝑃𝑚,
+valid(𝑃 0) implies valid(𝑃𝑚). To show valid(𝑃𝑚), we show that∀𝐷𝑚𝑖 ∈ 𝑃. valid(𝐷𝑚𝑖). We show
+that an arbitrary𝐷𝑚∈𝑃𝑚 is valid, by showing that we can construct a serialization orderS𝑖 of
+interaction transitions 𝐷 01 𝑣1= =⇒𝑎1 ... 𝑣𝑙= =⇒𝑎𝑙 𝐷′ that starts from the initial device state with all locks,
+consists exclusively of applications of the Interact rule, and yields a device 𝐷′ =⟨𝜎𝑚𝑖 ,𝐿⟩ with
+the same state of source reactives 𝜎𝑚𝑖 as𝐷𝑚𝑖 .5 Given suchS𝑖 and∀𝑎∈S 𝑖. preserving(𝑎) (which
+follows from premise (i) of the Theorem), we can conclude thatvalid(𝐷′). In turn, valid(𝐷′) implies
+valid(𝐷𝑚𝑖) because validity only depends on𝜎𝑚𝑖 . In other words, we show that every possible device
+state that is a result of interactions and synchronizations, could also be constructed through a
+sequence of only local interactions. Since every interaction on itself isinvariant preserving (premise
+(i)), this implies that the program is safe.
+Serial order construction. Let𝐷𝑚∈ 𝑃𝑚 be an arbitrary device that we choose to serialize. As
+a convention, we use 𝐷 (without the superscript) to refer to that device, in any program state
+belonging toC orS. e.g., an interaction on𝐷 would be a step of the form𝐷𝑘 𝑣= =⇒
+𝑎1
+𝐷𝑘+1. We construct
+the serial orderS for𝐷 stepwise from the concurrent orderC, by picking transitions at the end of
+C and prepend them toS. We say that the last (rightmost) transition inC is the focused transition
+𝑇 . Below we consider all possible rule applications that trigger𝑇 in a case-by-case way.
+Case 1:𝑇 is an interaction𝐷
+𝑣
+=⇒
+𝑎
+𝐷′. We prepend𝑇 toS and discard it fromC.
+Case 2:𝑇 is an interaction𝐷𝑖
+𝑣
+=⇒
+𝑎
+𝐷′𝑖 ,𝐷𝑖 ≠𝐷. We discard𝑇 fromC, because by being the last
+transition inC, it does not affect𝐷.
+Case 3:𝑇 is a synchronization𝐷𝑠
+𝐷𝑟
+= = = =⇒
+sync
+𝐷′𝑟 from any𝐷𝑠 (possibly𝐷) to𝐷𝑟 ≠𝐷. We discard𝑇
+fromC because we know that𝐷′𝑟 will not synchronize with𝐷 after𝑇 .
+Case 4: 𝑇 is a synchronization 𝐷𝑖
+𝐷
+= = = =⇒
+sync
+𝐷′ from any 𝐷𝑖 ≠ 𝐷 to𝐷. To handle this case, we
+consider possible states of𝐷𝑖 and𝐷 before𝑇 occurred, especially whether devices had concurrent
+changes since their last synchronization:
+Case 4.1:𝐷𝑖≤𝐷, i.e., there are no changes to𝐷𝑖 compared to𝐷. We discard𝑇 , because it only
+transfers some lock, and locks are irrelevant for the final serialization order.
+Case 4.2:𝐷≤𝐷𝑖, i.e., there are no changes to𝐷 compared to𝐷𝑖. Similar to case 4.1, but now all
+relevant changes are on𝐷𝑖. Because𝑇 is a sync, we know that the state of𝐷 after𝑇 is equal to𝐷𝑖
+(except locks). We discard𝑇 and continue the construction with𝐷𝑖 as the chosen device.
+Case 4.3: Both𝐷 and𝐷𝑖 have concurrent changes and the transition that produced the state of𝐷
+preceding𝑇 is the application of an interaction𝑎. We know that any interaction𝑎 is either confluent
+5Note that the length ofC andS𝑖 may differ, andS𝑖 does not necessarily include all interactions ofC.
+11
+
+=== PDF PAGE 12 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+Fig. 6. Overview of LoRe’s automated compilation and verification procedure.
+to any other interaction (including itself) or the other interaction is included inconflicts(𝑎) (premise
+(ii) of the Theorem). Given Lemma 1, this implies that all interactions on𝐷𝑖 that are concurrent to𝑎
+are confluent with𝑎. Thus, we can use the confluence definition to reorderC to put the application
+of𝑎 at the rightmost end ofC, directly after the synchronization𝑇 . After the reordering, we handle
+𝑎 according to case 1.
+Case 4.4: Both 𝐷 and 𝐷𝑖 have concurrent changes and the state of 𝐷 was produced by a
+synchronization𝑇𝑘,𝐷𝑘
+𝐷′
+= = = =⇒
+sync
+𝐷, that synchronizes a third device𝐷𝑘 ≠𝐷𝑖 into𝐷. In other words,
+the effect of the last two transitions is a merge between𝐷𝑘,𝐷𝑖, and𝐷 and we (potentially) have
+concurrent changes from all three for which we must find a single serialization order. On a high-
+level, we (arbitrarily) choose to order concurrent interactions on𝐷 first,𝐷𝑖 second, and𝐷𝑘 third
+by changing the transitions to first synchronize𝐷𝑘 into𝐷𝑖 and then𝐷𝑖 into𝐷. In other words, we
+change𝑇𝑘 (the sync from𝐷𝑘 to𝐷) inC to𝑇′𝑘 =𝐷𝑘 𝐷′= = = =⇒sync 𝐷𝑖.6 This does not change the result state
+of𝐷 – it is still a result of merging the states of𝐷,𝐷𝑖, and𝐷𝑘, where the change in merge order
+does not matter because merging is associative and commutative.
+Closing remarks. Our construction terminates, because (a) there is a finite amount of transitions
+in𝐶 and (b) each case above, except 4.4, reduces the size of𝐶. Case 4.4 does not reduce the size of
+C, but it is impossible to indefinitely repeat it, as this would entail that there are indefinitely many
+synchronizations from𝐷𝑘 into𝐷, which is impossible asC is assumed to be finite.
+Also, the construction handles all situations, because cases 1 and 2 cover all possible applications
+of interactions, while cases 3 and 4 cover all applications of synchronizations – these are the only
+two rules that produce transitions. We know that the distinction in case 4 is complete, because
+cases 4.1 and 4.2 handle all situations where there are no concurrent changes7 on one of the devices.
+If there are concurrent changes, then cases 4.3 and 4.4 again exhaustively cover that situation. In
+particular, the one exclusion from case 4.4, specifically the situation that 𝐷𝑘 =𝐷𝑖 is covered by
+case 4.2, because then𝐷𝑖 is synchronized into𝐷 twice, without any changes to𝐷 in between.
+In summary, by successively replacing and discarding transitions according to the cases above,
+we can generate a sequential order for any device𝐷𝑚𝑖 ∈𝑃𝑚, from which follows (using invariant
+preservation) that valid(𝐷𝑚𝑖). As we can construct such a serialization (which must not be the
+same) for all devices, we know that valid(𝑃𝑚).
+□
+12
+
+=== PDF PAGE 13 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+1 // GRAPH
+2 // sources
+3 field work : AWSet [ Appointment ]
+4 field vacation : AWSet [ Appointment ]
+5 // derived
+6 define all_ appointm ents ( work , vacation ) toSet ( work ) union toSet ( vacation )
+7 define r e ma i n in g _v a c at i o n ( vacation ) 30 - countDays ( toSet ( vacation ) )
+8
+9 // INVARIANTS
+10 define inv_1 ( all_ap pointmen ts ) forall a : Appointment :: a in all_a ppointme nts
+== > get_start ( a ) < get_end ( a )
+11 define inv_2 ( r e m ai n i ng _ v ac a t io n ) re m a in i n g_ v a ca t io n >= 0
+Listing 2. Viper representation of the graph and invariants of the calendar example.
+4 IMPLEMENTATION
+Figure 6 depicts the architecture of LoRe’s verifying compiler. The input to the compiler is a program
+with its specifications expressed by the invariants, e.g., the program in Listing 1. The output consists
+of the conflicting interactions and a safe executable program. To verify safety, we prove invariant
+preservation (Definition 3) for all interactions (a failed proof results in a compilation error) and try
+to prove invariant confluence (Definition 4) for all pairs of interactions. We employ an analysis of
+the data-flow graph to minimize confluence proof obligations to those invariant pairs that may
+actually conflict. Non-confluent interaction pairs are included in the conflict output. We use Viper
+for the verification step, but any other verification could be used and would still benefit from our
+minimization of the proof obligations. The implementation uses REScala, CRDTs, and a token-based
+locking protocol for generating a safe executable program. But they could be replaced by other
+implementations of data-flow programming, eventual consistency, and consensus with the same
+guarantees. The rest of this section describes the pipeline from Figure 6 in detail – from left to
+right, top to bottom.
+4.1 Graph Analysis
+Checking all pairs of interactions for confluence would result in an exponential amount of proof
+obligations. To avoid this, we employ a graph analysis to quickly detect pairs of interactions that
+cannot conflict, because they change completely separate parts of the data-flow graph. The graph
+analysis algorithm (Figure 7) checks every interaction to determine its reachable reactives: The
+source reactives that are affected by the interaction together with all transitively derived reactives
+that depend on them (Line 12). Next, the algorithm determines the overlaps between interactions
+and invariants (Line 4). An interaction and an invariant overlap if any reactive occurring in the
+invariant is part of the interaction’s reachable reactives. Two interactions overlap if there is at least
+one invariant they both overlap with. Only overlapping interactions produce proof obligations.
+For illustration, consider the add_work interaction. It modifies the work reactive, and – transitively
+– all_appointments. Hence, the reachable reactives are{work, all_appointments} and only the first
+but not the second invariant in Listing 1 overlaps. Thus, neither the remaining_vacation reactive, nor
+the invariant on this reactive will be part of the proof obligation for the add_work interaction.
+4.2 Automated Verification
+6This disregards changes in transferred locks, but at this point those are irrelevant for the serialization order.
+7Technically, both devices could apply confluent interactions that lead to the same result state – these are irrelevant due to
+idempotence of merges and thus can be discarded from the serialization.
+13
+
+=== PDF PAGE 14 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+1 Procedure overlapAnalysis:
+2 for each interaction do
+3 determine overlappingInvariants(interaction)
+4 Function overlappingInvariants(interaction):
+5 subgraph← reaches(interaction)
+6 I←∅
+7 for each invariant do
+8 R← all reactives that this invariant mentions
+9 ifR∩ subgraph ≠∅ then
+10 I←I∪{ invariant}
+11 returnI
+12 Function reaches(interaction):
+13 R← all reactives that this interaction modifies
+14 subgraph←R
+15 for each𝑟∈R do
+16 children← all reactives that transitively depend on𝑟
+17 subgraph← subgraph∪ children
+18 return subgraph
+Fig. 7. Pseudocode of the algorithm used to determine which invariants overlap with a transaction.
+4.2.1 Translation to Viper’s Intermediate Language. Listing 2 illustrates how we represent the data-
+flow graph and the safety invariants of our calendar example (Listing 1) in Viper’s intermediate
+verification language [39]. We represent the data-flow graph as a mutable object with one field
+per source reactive (Line 3). In Viper, objects are implicitly defined by which fields the program
+accesses. Derived reactives (Line 6) and invariants (Line 10) are expressed as Viper macros – pure
+functions that describe the invariant or body of the reactive, and receive the reactives they depend
+on as function inputs.
+Given these definitions, we synthesize one Viper method per interaction, based on the formal
+evaluation semantics in Section 3. Viper verifies programs on a per-method basis where methods
+represent a sequential computation annotated with pre- and postconditions. Listing 3 shows the
+Viper method for the add_work interaction. Pre- and postconditions of interactions are simply
+translated to pre- and postconditions of the Viper methods (Line 7 and 12) while the executes
+part of each interaction is represented by the method body (Line 19). Reading derived reactives is
+modeled by inlining the respective Viper macro, which results in our big-step evaluation semantics.
+Additionally, we include every overlapping invariant as pre- and postconditions (Lines 10 and 17)
+so that the verifier can prove invariant preservation. Evaluating invariants is expressed by nested
+application of the previously defined macros (Listing 2) to the source reactives, corresponding to the
+propagation of values though the data-flow graph. Viper uses explicit permissions for shared state,
+thus we explicitly pass a reference to the data-flow graph (Line 2); it declares write permissions for
+all reactives that are modified by the interaction and read permissions for the reactives that are
+only accessed as part of the invariants (Line 5)8.
+4.2.2 Proving Invariant Preservation and Confluence. Given the Viper encoding of each interaction
+– which includes overlapping invariants – Viper directly outputs verification results that correspond
+8Viper uses fractional permissions where an acc(n) statement with any𝑛 < 1 corresponds to a read-permission and a
+statement with𝑛 = 1 corresponds to a write-permission.
+14
+
+=== PDF PAGE 15 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+1 method add_work (
+2 graph : Ref ,
+3 appointment : Appointment )
+4 // permissions
+5 requires acc ( graph . work , 1) && requires acc ( graph . vacation , 1/2)
+6 // preconditions
+7 requires !( appointment in toSet ( graph . work ) )
+8 requires get_start ( appointment ) < get_end ( appointment )
+9 // overlapping invariants
+10 requires inv_1 ( all_ap pointmen ts ( graph . vacation , graph . work ) )
+11 // postconditions
+12 ensures acc ( graph . work , 1) && acc ( graph . vacation , 1/2)
+13 ensures appointment in toSet ( graph . work )
+14 ensures size ( graph . work ) == old ( size ( graph . work ) ) + 1
+15 ensures toSet ( graph . work ) == old ( toSet ( graph . work ) ) union Set ( appointment )
+16 // overlapping invariants
+17 ensures inv_1 ( all_ap pointment s ( graph . vacation , graph . work ) )
+18 {
+19 graph . work := add ( graph . work , appointment )
+20 }
+Listing 3. Viper representation of the add_work interaction.
+to invariant preservation (Definition 3). Any verification errors at this stage are errors in the
+supplied specification or programming bugs and must be addressed by the programmer.
+To check for confluence the compiler creates a Viper method for each overlapping pair of
+interactions. Such a method models the specification for invariant confluence (Definition 4). Any
+verification errors here indicate that the two interactions are non-confluent. As our soundness proof
+requires either confluence of interactions, or their inclusion in the set of conflicting interactions,
+safety is ensured by marking all non-confluent pairs of interactions as conflicting. Developers
+should still check the conflicts to ensure that they are not due to a bug or specification error.
+4.3 Synchronization at Runtime
+Our compiler generates an executable application by converting the data-flow graph to a distributed
+REScala program [37, 38]. REScala supports all reactive features we require and integrates well with
+our CRDT-based replication, but has no mechanism for synchronization. LoRe’s formal synchroniza-
+tion semantics (cf. Section 3) could be implemented using any existing form of coordination, such as
+a central server, a distributed ledger, a consensus algorithm, or a distributed locking protocol. Which
+choice is suitable, depends on the target application, network size, and the reliability of the chosen
+transport layer. We use a simple distributed locking protocol for our prototype implementation:
+Each interaction has an associated lock (represented as a simple token). Whenever a device wants
+to execute an interaction, it acquires the tokens of all conflicting interactions. If multiple devices
+request the same token concurrently, the token is given to the device with the lowest ID that
+requested it. This ensures deadlock freedom; fairness is left for future work. After performing the
+interaction, the resulting state changes are synchronized with the other devices and the tokens are
+made available again. Timeouts ensure that whenever a device crashes or becomes unavailable for
+a longer period of time, its currently owned tokens are released and any unfinished interactions by
+the device are aborted.
+5 EVALUATION
+Our evaluation aims to validate two claims about LoRe’s programming model:
+15
+
+=== PDF PAGE 16 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+1 val districtYTD : Derived [ Map [ District , YTD ]] = Derived {
+2 districts . map { d = >
+3 val payments = paymentHistory . filter ( ph = > sameDistrict ( ph , d ) )
+4 val ytd = payments . sum ()
+5 (d , ytd )
+6 }. toMap () }
+Listing 4. The LoRe representation of the derived DistrictYTD reactive (simplified).
+C1: It facilitates the development of safe local-first software.
+C2: It enables an efficient and modular verification of safety properties.
+We base our validation on two case studies. First, we implemented the standard TPC-C bench-
+mark [49] as a local-first application in LoRe. This case study enables comparing LoRe’s model with
+traditional database-centered development of data processing software and showcasing the benefits
+of LoRe’s verifiable safety guarantees on standard consistency conditions. Second, we implemented
+the running calendar example (Section 2) using Yjs [42]. This case study allows comparing LoRe
+with an existing framework for local-first applications that we consider a representative of the
+state-of-the-art.
+5.1 Does LoRe facilitate the development of safe local-first software?
+5.1.1 Local-first TPC-C. TPC-C models an order fulfillment system with multiple warehouses in
+different districts, consisting of five database transactions alongside twelve consistency conditions.
+We implemented TPC-C in LoRe by mapping database tables to source reactives and derived
+database values to derived reactives. Each database transaction was modelled as a LoRe interaction.
+In the LoRe implementation of TPC-C, each warehouse holds a local copy of the data on which
+transactions – modeled as interactions – are executed before being synchronized with other
+warehouses.
+Reactives. Figure 8 shows the reactive graph of the application. The structure roughly follows the
+database structure described in TPC-C. We represent each database table by a source reactive and
+model derived database values as derived reactives. For example, theDistrictYTD reactive in Listing 4
+represents the year-to-date (YTD) balance of districts. After reading the districts reactive (Line 2),
+we perform the following steps for each district: We read the relevant entries in the payment
+history (Line 3), calculate the sum of the YTD values (Line 4), and return the result as a single entry
+mapping from district to YTD (Line 5).
+Interactions. We implement TPC-C transactions as interactions. For illustration, consider the
+payment interaction in Listing 5, which is applied whenever a customer pays a certain amount to
+the system. Payments are not associated to a specific order and are simply stored in the payment
+history. Table modifications in TPC-C have multiple arguments, which we encapsulate into an
+argument of type PaymentArgs (Line 1). Applying the interaction (Line 3) retrieves the customer
+object matching the payment arguments by executing a function that accesses thecustomers reactive
+(Line 4). Line 6 updates and returns the new history. The preconditions (Line 8) encodes assumptions
+about the arguments, notably that a customer for whom we add the payment actually exists, and
+the postcondition (Line 12) describes the effect of adding a new payment.
+Invariants. TPC-C defines 12 consistency conditions, of which 9 are consistency constraints
+between tables and derived tables. Their correctness is automatically ensured by LoRe without
+further specification. For example, the consistency condition 9 [49]:
+16
+
+=== PDF PAGE 17 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+1 val payment : Unit = Interaction [ PaymentHistory ][ PaymentArgs ]
+2 . modifies ( paymentHistory )
+3 . executes { ph = > pa = > {
+4 val c : Customer = findCustomer ( customers , pa . c_id , pa . c_last )
+5 val id : Id = getId ( c )
+6 ph . add ( new_payment ( id , pa ) ) }
+7 }
+8 . requires { ph = > pa = > pa . h_amount > 0 && exists c : Customer ::
+9 ( c in customers . toSet && ( c . id == pa . c_id || c . last == pa . c_last ) ) }
+10 . ensures { ph = > pa = > exists p : Payment ::
+11 toSet ( ph ) == old ( toSet ( ph ) ) union Set ( p ) }
+12 . ensures { ph = > pa = > old ( ph . toSet ) . subset ( ph . toSet ) }
+Listing 5. The LoRe representation of TPC-C’s payment interaction (simplified).
+1 invariant forall o : Order :: o in Orders == > (
+2 o . carrier_id == 0 <== >
+3 ( exist no : NewOrder :: no in NewOrders && no . id = o . id ) )
+Listing 6. TPC-C’s consistency condition 5 expressed as a LoRe invariant.
+Entries in the DISTRICT and HISTORY tables must satisfy the relationship:
+D_YTD = sum (H_AMOUNT) for each district defined by
+(D_W_ID, D_ID) = (H_W_ID, H_D_ID).
+directly corresponds to the definition of theDistrictYTD reactive in Listing 4 and is thus always true
+by design. Only the remaining 3 conditions require translating the natural language specification
+into first-order logic formulae to be used as invariants. As an example, consider consistency
+condition 5 from the TPC-C specification [49]:
+For any row in the ORDER table, O_CARRIER_ID is set to a null value if and only if
+there is a corresponding row in the NEW-ORDER table [. . . ].
+This condition cannot be represented as a derived reactive because the carrier ID is not derived
+from other values but set explicitly whenever an order is shipped. Listing 6 displays the encoding
+in LoRe – an (almost) literal translation of the specification.
+Comparison. The implementation effort for the core functionality of TPC-C in LoRe is comparable
+to a traditional design relying on a relational database model. While modelling the application using
+reactives might require some adaption from developers not familiar with data-flow programming,
+we found that using derived reactives led to a more concise and less error-prone design when
+compared to storing derived values in separate tables. This observation is supported by the fact
+that we only need to explicitly address 3 out of 12 consistency conditions of TPC-C. We were able
+to phrase the remaining 3 conditions as invariants by directly translating the natural language
+formulations into logical specifications. To prove them, we additionally needed to specify pre-
+and postconditions of interactions corresponding to transactions (see Figure 5). Other than that,
+LoRe relieves the TPC-C developer from any considerations of transaction interleavings that could
+potentially violate the conditions as well as from implementing the synchronization logic, both
+tedious and error-prone processes. Moreover, unlike TPC-C, which cares only about the consistency
+of the database, LoRe treats consistency constraints uniformly from (shared) state to UI. This is
+enabled by the reactive programming paradigm, which also guarantees 9 out of 12 consistency
+conditions by design.
+17
+
+=== PDF PAGE 18 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+Warehouses
+WarehouseYTD
+Districts
+DistrictYTD
+ NextOrderID
+Customers
+CustomerYTD
+CustomerBalance
+Orders
+OrderLineCount
+NewOrders
+OrderLines
+ Stocks
+ Items
+PaymentHistory
+Fig. 8. The data-flow graph of the TPC-C benchmark application.
+1 const ydoc = new Y . Doc ()
+2 let work = ydoc . getMap ( ' work ') ;
+3 let vacation = ydoc . getMap ( ' vacation '
+) ;
+4 let all_a ppointme nts ;
+5 let r em a i ni n g _v a c at i o n = 30;
+6
+7 work . observe ( ymapEvent = > {
+8 all_ appointm ents = getMap ( work ,
+vacation ) ;
+9 })
+10
+11 vacation . observe ( ymapEvent = > {
+12 let days_total = getTotalVacDays (
+vacation ) ;
+13 r e ma i ni n g _v a c at i o n = 30 - daysTotal ;
+14 all_ appointm ents = getMap ( work ,
+vacation ) ;
+15 })
+Listing 7. Defining source and derived
+variables in Yjs.
+1 function addAppointment ( calendar ,
+appointment ) {
+2 if ( appointment . start < appointment .
+end ) {
+3 calendar . set ( appointment . id ,
+appointment ) ;
+4 }
+5 }
+6
+7 function addVacation ( appointment )
+8 {
+9 let days =
+10 appointment . getDays () ;
+11 if ( r em ai ni ng Vac at io n < days ) {
+12 console . log ( " Sorry , no vacation
+left ! " ) ;
+13 }
+14 else {
+15 addAppointment ( vacation ,
+appointment )
+16 }
+17 }
+Listing 8. Adding appointments in Yjs.
+5.1.2 Yjs-based Calendar. We now compare the LoRe implementation of the distributed calendar
+to an implementation using the state of the art local-first framework Yjs [42]. Like other solutions
+for local-first software, Yjs uses a library of CRDTs (usually maps, sets, sequences / arrays, and
+counters) composed into nested trees – called a document – used to model domain objects.
+Source and Derived Variables. For illustration, consider Listing 7, showing how one could imple-
+ment the domain model of the calendar application. Lines 2 and 3 initialize two CRDTs for the
+work and vacation calendar. Yjs has no abstraction for derived values and only provides callbacks
+for reacting to value changes, e.g., Lines 7-15 declare callback methods that update the derived
+variables in case the Yjs document changes.
+Safety Guarantees. Using callbacks to model and manage complex state that changes both in
+time and in space has issues. It requires that developers programmatically update the derived
+values once the sources get updated, via local interactions or on receiving updates from other
+devices, with no guarantees that they do so consistently. It yields a complex control-flow and
+requires intricate knowledge of the execution semantics to ensure atomicity of updates, let alone to
+enforce application-level safety properties. Frameworks like Yjs do not offer support for application
+invariants and thus force developers to integrate custom safety measures at each possible source
+of safety violations. As an example, consider Listing 8, showing how the addVacation interaction
+could be implemented in Yjs. Lines 2 and 11 check the preconditions of the interaction, but as
+18
+
+=== PDF PAGE 19 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+discussed in Section 2.3, such local checks are insufficient to maintain safety. In general, global
+reasoning without tool support quickly becomes infeasible, and even more so for designs based
+on callbacks. Once updates inducing invariant violations are propagated, it is difficult to “undo”
+them. Thus, programmers are required to either provide and coordinate compensation actions or
+to integrate mechanisms for strong synchronization on top of CRDT-based eventual consistency.
+Both approaches are difficult to get right, putting safety and/or availability at risk.
+In summary, while the replication capabilities of systems like Yjs are valuable for local-first
+applications, these systems still require the developer to do state management manually. The
+prevailing use of callbacks and implicit dependencies makes reasoning about the code challenging for
+both developers and automatic analyses. In contrast, LoRe allows declarative definitions of derived
+values, with positive effects on reasoning [14, 45]. Moreover, LoRe integrates application invariants
+as explicit language constructs, which allows for a modular specification and verification and
+relieves developers from having to consider every involved interaction whenever the specification
+changes.
+5.1.3 On the Ergonomics of LoRe’s Programming Model. While a detailed evaluation of LoRe’s
+ergonomics is out of the scope of this paper, in this subsection, we briefly outline why we expect
+LoRe’s programming model to be easier to use than current models for local-first software. LoRe
+coherently combines the following main abstractions: reactives, interactions and invariants, which
+provide programmers with a principled way to think about the data flow, (user) interactions, and
+safety guarantees of their program respectively. None of these abstractions is in itself unfamiliar:
+Firstly, CRDTs – the basis for LoRe’s reactive data model – are popular data structures for modelling
+decentralized local-first software, available in libraries like Automerge [4], Collabs [51] or Yjs [42].
+Secondly, reactive programming is a popular paradigm especially for interactive web applications
+and is present in widely used frameworks like React [21]. Past research has shown in user studies
+that functional reactive programming (FRP), the variant of reactive programming used in LoRe can
+improve program comprehension when compared to a classic callback-driven programming style
+as it is present in vanilla JavaScript [14, 45]. LoRe combines CRDTs and FRP in one programming
+model. By doing so, LoRe makes it easier to reason about properties of compositions of CRDTs
+involved in an interaction. Finally, LoRe complements the CRDT-FRP combination with acorrectness-
+by-construction approach [28] through its invariants and its verifying compiler.
+By making invariants a first-class programming construct, LoRe encourages programmers to
+write programs alongside their specification. Given the specification, the verifying compiler helps
+programmers to refine their program until it meets their expectations. Depending on the complexity
+of the application, this verification step introduces some additional specification burden when
+compared to approaches that do not rely on verification and thus offer weaker guarantees. In our
+experience, the specification burden of LoRe’s model is modest and comparable to other deductive
+verification approaches [9, 30, 43] (see Section 5.1.1 for examples of the required specifications). It
+is also worth noting that in LoRe specifications and invariants are optional; they can thus be used
+depending on the desired strength of the correctness guarantees. This allows for an incremental
+workflow where specifications are added step-by-step to an existing codebase.
+Summarizing our observations from Sections 5.1.1 and 5.1.2, LoRe’s programming model proved
+very effective for our case studies and facilitated the development when compared to a classic
+relational data model (TPC-C) and existing local-first frameworks (Yjs). In our experience, the FRP
+model simplifies state management and composition of CRDTs, while the verification process helps
+port safety-critical applications like TPC-C to a decentralized setting.
+19
+
+=== PDF PAGE 20 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+Table 1. Seconds to verify combinations of interactions and invariants of the two example applications. Each
+entry represents the mean verification time over 5 runs with the deviation shown in parentheses.
+Distributed Calendar
+Interaction Invariant
+1 2
+Add vacation 3.32 ( ± 0.05) 2.97 ( ± 0.03)
+Remove vacation 3.28 ( ± 0.06) 3.00 ( ± 0.02)
+Change vacation 3.32 ( ± 0.05) 3.04 ( ± 0.03)
+Add work 3.31 ( ± 0.04) –
+Remove work 3.30 ( ± 0.06) –
+Change work 3.34 ( ± 0.06) –
+TPC-C
+Interaction Consistency Condition
+3 5 7
+New Order 45.4 ( ± 63.69) 7.63 ( ± 0.11) 14.49 ( ± 7.31)
+Delivery 5.78 ( ± 0.03) 5.74 ( ± 0.07) 5.76 ( ± 0.09)
+5.2 Does LoRe enable efficient and modular verification of safety properties?
+Safety invariants in LoRe are global in the sense that they must not be violated by any part of
+the program. But their enforcement is based on verifying individual local properties. We limit the
+need for verification to potential conflicts that we derive from the reactive data-flow graph. This
+optimization requires no further reasoning from the programmer and relies solely on the properties
+of the programming model. Programmers can add new functionality to the application (i.e., specify
+interactions) and only have to reason about the properties of that new functionality (i.e., specify its
+invariants) and the system ensures global safety – at only the cost of the amount of overlap with
+existing functionality. This allows a modular programming style where invariants and interactions
+are written by different developers and changes to the program are made incrementally.
+To empirically evaluate the performance of LoRe’s verifier, we quantify how long it takes to
+verify different combinations of interactions and invariants of our two case studies. The results
+are shown in Table 1. The calendar example has two additional types of interactions, which we
+have not shown in Section 2: removing and changing calendar entries. This leads to a total of 6
+interactions (3 per calendar reactive). As explained in the previous section, for TPC-C we only had
+to verify consistency conditions 3, 5, and 7. The benchmarks were performed on a desktop PC with
+an AMD Ryzen 7 5700G CPU and 32 GB RAM using Viper’s silicon verification backend (release
+v.23.01) [50].
+Results. Verification times differed depending mainly on the complexity and length of the transac-
+tions and invariants under consideration. Differences become apparent especially when looking at
+the results for TPC-C. Proofs involving the New Order interaction, which is the most "write-heavy"
+interaction of TPC-C that changes many source reactives at once, generally took longer to verify
+than others. For New Order, we also observe a much higher deviation of up to 64 seconds which we
+assume to be caused by internal Z3 heuristics9. When interpreting the results, it is important to
+note that each interaction/invariant combination has to be verified only once and independently of
+9These could likely be improved by annotating quantifiers in invariants and pre-/postconditions with hand-crafted trigger
+expressions [39].
+20
+
+=== PDF PAGE 21 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+other combinations. Large-scale applications can be verified step-by-step by splitting them into
+smaller pieces. Furthermore, we limit the need for verification to potential conflicts that we derive
+from the reactive data-flow graph. Programmers can add new functionality to the application (i.e.,
+specify interactions) and only have to reason about the properties of that new functionality (i.e.,
+specify its invariants) and the system ensures global safety – at only the cost of the amount of
+overlap with existing functionality. This allows for an incremental development style, where only
+certain parts of programs have to be (re-)verified, when they have been changed or added.
+6 RELATED WORK
+Our work relates to three areas: distributed data types, formal reasoning, and language-based
+approaches. Sections below relate work from each area to respective aspects of our approach.
+6.1 Consistency Through Distributed Data Types
+Conflict-Free Replicated Data Types (CRDTs) [44, 47] are a building block for constructing systems
+and applications that guarantee eventual consistency. CRDTs are used in distributed database
+systems such as Riak [26] and AntidoteDB [1]. These databases make it possible to construct
+applications that behave under mixed consistency, but unlike our approach, they leave reasoning
+about application guarantees to the programmer. Gomes et al . [17] and Nair et al. [41] propose
+frameworks for formally verifying the correctness of CRDTs while VeriFx [11] and Propel [53] are
+dedicated language-based solutions for specifying and verifying replicated data types.
+Several works suggest distributed data types that extend the capabilities of CRDTs: Mergeable
+Replicated Data Types (MRDTs) [23] automatically synthesize merge functions from relational
+specifications of the data type. Katara [29] synthesizes a verified CRDT from the specification of
+a sequential data type. De Porre et al. [13] suggest strong eventually consistent replicated objects
+(SECROs) relying on a replication protocol that tries to find a valid total order of all operations.
+Follow-up work on explicitly consistent replicated objects (ECROs)[12] reorders operations if possible
+and add coordination in cases where reordering is not sufficient. Similarly, Hamsaz [20] combines
+the specification of a sequential object with high-level invariants to synthesize a replicated object
+that satisfies the invariants. All approaches above tie consistency and safety properties to specific
+data types/objects. This is not sufficient to guarantee end-to-end correctness of an entire local-first
+application - consistency bugs can still manifest in derived information (e.g., in the user interface).
+6.2 Automated Reasoning about Consistency Levels
+Our formalization is in part inspired by the work of Balegas et al . [7, 8] on Indigo. The work
+introduces a database middleware consisting of transactions and invariants to determine the ideal
+consistency level - called explicit consistency. They build on the notion of invariant-confluence for
+transactions that cannot harm an invariant which was first introduced by Bailis et al. [5]. While they
+work on a database level, we show how to integrate this reasoning approach into a programming
+language (Section 3). An important difference between our invariant-confluence and the one by
+Balegas et al. [7] is that our approach also verifies local preservation of invariants, whereas their
+reasoning principle assumes invariants to always hold in a local context. In a more recent work
+called IPA, Balegas et al. [6] propose a static analysis technique that aims at automatically repairing
+transaction/invariant conflicts without adding synchronization between devices. We consider
+this latter work complementary to ours. Whittaker and Hellerstein [52] also build on the idea
+of invariant-confluence and extend it to the concept of segmented invariant-confluence . Under
+segmented invariant-confluence, programs are separated into segments that can operate without
+coordination and coordination only happens in between the segments. The idea is similar to our
+21
+
+=== PDF PAGE 22 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+definition of conflicting interactions, however, their procedure cannot suggest a suitable program
+segmentation, but requires developers to supply them.
+Gotsman et al. [18] propose an alternative formalization and proof rule which allows reasoning
+about the invariant-safety of database transactions. Their formalization employs a token-based
+synchronization protocol similar to ours (see Section 3). The SIEVE framework [32] uses invariants
+and program annotations to infer where a Java program can safely operate under CRDT-based repli-
+cation and where strong consistency is necessary. They do so by relying on a combination of static
+and dynamic analysis techniques. Compared to SIEVE, our formal reasoning does not require any
+form of dynamic analysis. Blazes [2] is another analysis framework that uses programmer supplied
+specifications to determine where synchronization is necessary to ensure eventual consistency.
+Unlike Blazes, LoRe ensures that programs are "by design" at least eventually consistent, while
+also allowing the expression and analysis of programs that need stronger consistency. Q9 [22]
+is a bounded symbolic execution system, which identifies invariant violations caused by weak
+consistency guarantees. Similar to our work, Q9 can determine where exactly stronger consistency
+guarantees are needed to maintain certain application invariants. However, its verification tech-
+nique is bound by the number of possible concurrent operations. LoRe can provide guarantees for
+an unlimited amount of devices with an unlimited amount of concurrent operations (see Section 3).
+6.3 Language Abstractions for Data Consistency
+We categorize language-based approaches based on how they achieve consistency and on the level
+of programmer involvement.
+Manual Choice of Consistency Levels. Approaches in this category expose consistency levels as
+language abstractions. Li et al. [33] propose RedBlue Consistency where programmers manually
+label their operations to be either blue (eventually consistent) or red (strongly consistent). In
+MixT [36], programmers annotate classes with different consistency levels and the system uses an
+information-flow type system to ensure that the requested guarantees are maintained. However,
+this still requires expert knowledge about each consistency level, and wrong choices can violate the
+intended program semantics. Other approaches [27, 40] expect programmers to choose between
+consistency and availability, again leaving the reasoning duty about consistency levels to the
+programmer. Compared to LoRe, languages in this category place higher burden on programmers:
+They decide which operation needs which consistency level, a non-trivial and error-prone selection.
+Automatically Deriving Consistency from Application Invariants. Approaches in this category
+relieve programmers from reasoning about consistency levels based on some form of programmer
+annotations about application invariants. CAROL [31] uses CRDTs to replicate data and features
+a refinement typing discipline for expressing safety properties similar to our invariants. Carol
+makes use of pre-defined data types with consistency guards used by the type system to check for
+invariant violations. The compatibility of datatype operations and consistency guards is verified
+ahead of time using an algorithm for the Z3 SMT solver. This approach hides much of the complexity
+from the programmer, but the abstraction breaks once functionality that is not covered by a pre-
+defined datatype is needed. Unlike Carol, LoRe does not rely on predefined consistency guards, but
+allows the expression of safety properties as arbitrary logical formulae. Additionally, CAROL only
+checks the concurrent interactions of a program for invariant violations, whereas LoRe verifies the
+overall application including non-distributed parts. Sivaramakrishnan et al. [48] propose QUELEA,
+a declarative language for programming on top of eventually consistent datastores. It features a
+contract-language to express application-level invariants and automatically generates coordination
+strategies in cases where invariants could be violated by concurrent operations.QUELEA’s contract-
+language requires programmers to express the desired properties using low-level visibility relations,
+which can be challenging to get right for non-experts. LoRe avoids this intermediate reasoning and
+22
+
+=== PDF PAGE 23 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+automatically derives the right level of consistency for satisfying high-level safety invariants to
+enable end-to-end correctness.
+Automating Consistency by Prescribing the Programming Model. Languages in this category seek
+to automate consistency decisions by prescribing a certain programming model such that certain
+consistency problems are impossible to occur. In Lasp [35], programmers model the data flow
+of their applications using combinator functions on CRDTs. Programs written in Lasp always
+provide eventual consistency but contrary to LoRe, Lasp does not allow arbitrary compositions
+of distributed data types. Bloom [3] provides programmers with ways to write programs that
+are logically monotonic and therefore offer automatic eventual consistency. Both Lasp and Bloom,
+however, are not meant to formulate programs that need stronger consistency guarantees. LoRe is
+similar to Lasp and Bloom in the sense that we also prescribe a specific – reactive – programming
+style. However, our programming model is less restrictive and allows arbitrary compositions of
+distributed datatypes. This is enabled by leveraging the composability properties of reactive data-
+flow graphs. Secondly, LoRe provides a principled way to express hybrid consistency applications
+with guarantees stronger than eventual consistency. Drechsler et al. [15] and Mogk et al. [37, 38]
+also use a reactive programming model similar to ours to automate consistency in presence of
+multi-threading respectively of a distributed execution setting. However, they do not support a
+hybrid consistency model. Drechsler et al . [15] enable strong consistency (serializability) only,
+while Mogk et al. [37, 38] support only eventual consistency.
+7 CONCLUSION AND FUTURE WORK
+In this paper, we proposed LoRe, a language for local-first software with verified safety guarantees.
+LoRe combines the declarative data flow of reactive programming with static analysis and verifi-
+cation techniques to precisely determine concurrent interactions that could violate programmer-
+specified safety properties. We presented a formal definition of the programming model and a
+modular verification that detects concurrent executions that may violate application invariants. In
+case of invariant violation due to concurrent execution, LoRe automatically enforces the necessary
+amount of coordination. LoRe’s verifying compiler translates LoRe programs to Viper [ 39] for
+automated verification and to Scala for the application logic including synthesized synchronization
+to guarantee the specified safety invariants. An evaluation of LoRe’s programming model in two
+case studies confirms that it facilitates the development of safe local-first applications and enables
+efficient and modular automated reasoning about an application’s safety properties. Our evaluation
+shows that verification times are acceptable and that the verification effort required from developers
+is reasonable.
+In the future, it would be desirable to integrate existing libraries of verified CRDTs [17] or even
+solutions that allow ad-hoc verification of CRDT-like data types [29, 41]. This would enable us to
+support a wider range of data types or even allow programmers to use custom distributed data
+types, which can be verified to be eventually consistent. Furthermore, our current data-flow analysis
+is limited to static data-flow graphs. While static reasoning about dynamic graphs is impossible in
+the general case, most applications make systematic use of dynamic dependencies, and we believe
+it would be feasible to support common cases.
+REFERENCES
+[1] Deepthi Devaki Akkoorath, Alejandro Z. Tomsic, Manuel Bravo, Zhongmiao Li, Tyler Crain, Annette Bieniusa, Nuno
+Preguiça, and Marc Shapiro. 2016. Cure: Strong Semantics Meets High Availability and Low Latency. In 2016 IEEE 36th
+International Conference on Distributed Computing Systems (ICDCS) . https://doi.org/10.1109/ICDCS.2016.98
+[2] Peter Alvaro, Neil Conway, Joseph M Hellerstein, and David Maier. 2014. Blazes: Coordination Analysis for Distributed
+Programs. In 2014 IEEE 30th International Conference on Data Engineering . IEEE. https://doi.org/10.1109/ICDE.2014.
+6816639
+23
+
+=== PDF PAGE 24 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+[3] Peter Alvaro, Neil Conway, Joseph M Hellerstein, and William R Marczak. 2011. Consistency Analysis in Bloom: A
+CALM and Collected Approach.. In CIDR. Citeseer. http://cidrdb.org/cidr2011/Papers/CIDR11_Paper35.pdf
+[4] Automerge contributors. 2023. Automerge: Build local-first software. https://automerge.org/ Accessed on 2023-04-19.
+[5] Peter Bailis, Alan Fekete, Michael J Franklin, Ali Ghodsi, Joseph M Hellerstein, and Ion Stoica. 2014. Coordination
+Avoidance in Database Systems. Proceedings of the VLDB Endowment 8, 3 (Nov. 2014), 185–196. https://doi.org/10.
+14778/2735508.2735509
+[6] Valter Balegas, Sérgio Duarte, Carla Ferreira, Rodrigo Rodrigues, and Nuno Preguiça. 2018. IPA: Invariant-Preserving
+Applications for Weakly Consistent Replicated Databases. Proceedings of the VLDB Endowment 12, 4 (Dec. 2018),
+404–418. https://doi.org/10.14778/3297753.3297760
+[7] Valter Balegas, Sérgio Duarte, Carla Ferreira, Rodrigo Rodrigues, Nuno Preguiça, Mahsa Najafzadeh, and Marc Shapiro.
+2015. Putting Consistency Back into Eventual Consistency. Proceedings of the Tenth European Conference on Computer
+Systems - EuroSys ’15 (2015), 1–16. https://doi.org/10.1145/2741948.2741972
+[8] Valter Balegas, Sérgio Duarte, Carla Ferreira, Rodrigo Rodrigues, Nuno Preguiça, Mahsa Najafzadeh, and Marc Shapiro.
+2015. Towards Fast Invariant Preservation in Geo-replicated Systems. ACM SIGOPS Operating Systems Review 49, 1
+(Jan. 2015), 121–125. https://doi.org/10.1145/2723872.2723889
+[9] Mike Barnett, Bor-Yuh Evan Chang, Robert DeLine, Bart Jacobs, and K Rustan M Leino. 2006. Boogie: A Modular
+Reusable Verifier for Object-Oriented Programs. In Formal Methods for Components and Objects , Frank S de Boer,
+Marcello M Bonsangue, Susanne Graf, and Willem-Paul de Roever (Eds.). Springer Berlin Heidelberg, Berlin, Heidelberg,
+364–387.
+[10] Eric A. Brewer. 2012. CAP twelve years later: How the "rules" have changed. Computer 45, 2 (2012), 23–29. https:
+//doi.org/10.1109/MC.2012.37
+[11] Kevin De Porre, Carla Ferreira, and Elisa Gonzalez Boix. 2023. VeriFx: Correct Replicated Data Types for the Masses. In
+37th European Conference on Object-Oriented Programming (ECOOP 2023) (Leibniz International Proceedings in Informatics
+(LIPIcs), Vol. 263), Karim Ali and Guido Salvaneschi (Eds.). Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl,
+Germany, 9:1–9:45. https://doi.org/10.4230/LIPIcs.ECOOP.2023.9
+[12] Kevin De Porre, Carla Ferreira, Nuno M. Preguiça, and Elisa Gonzalez Boix. 2021. ECROs: building global scale
+systems from sequential code. Proceedings of the ACM on Programming Languages 5, OOPSLA (2021), 1–30. https:
+//doi.org/10.1145/3485484
+[13] Kevin De Porre, Florian Myter, Christophe De Troyer, Christophe Scholliers, Wolfgang De Meuter, and Elisa Gonza-
+lez Boix. 2019. Putting Order in Strong Eventual Consistency. In Distributed Applications and Interoperable Systems .
+Springer International Publishing, Cham, 36–56. https://doi.org/10.1007/978-3-030-22496-7_3
+[14] Moritz Dinser. 2021. An Empirical Study on Reactive Programming . Master’s thesis. Technische Universität Darmstadt.
+http://tubama.ulb.tu-darmstadt.de/id/eprint/30079
+[15] Joscha Drechsler, Ragnar Mogk, Guido Salvaneschi, and Mira Mezini. 2018. Thread-Safe Reactive Programming.
+Proceedings of the ACM on Programming Languages 2, OOPSLA (Oct. 2018). https://doi.org/10.1145/3276477
+[16] Seph Gentle. 2021. 5000x faster CRDTs: An Adventure in Optimization. https://josephg.com/blog/crdts-go-brrr/.
+Accessed on 2023-09-08.
+[17] Victor B F Gomes, Martin Kleppmann, Dominic P Mulligan, and Alastair R Beresford. 2017. Verifying Strong Eventual
+Consistency in Distributed Systems. Proceedings of the ACM on Programming Languages 1, OOPSLA (Oct. 2017),
+109:1–109:28. https://doi.org/10.1145/3133933
+[18] Alexey Gotsman, Hongseok Yang, Carla Ferreira, Mahsa Najafzadeh, and Marc Shapiro. 2016. ’Cause I’m Strong
+Enough: Reasoning About Consistency Choices in Distributed Systems. In Proceedings of the 43rd Annual ACM
+SIGPLAN-SIGACT Symposium on Principles of Programming Languages . ACM, New York, NY, USA, 371–384. https:
+//doi.org/10.1145/2837614.2837625
+[19] Joseph M Hellerstein and Peter Alvaro. 2019. Keeping CALM: When Distributed Consistency Is Easy. CoRR abs/1901.0
+(2019). arXiv:1901.01930 http://arxiv.org/abs/1901.01930
+[20] Farzin Houshmand and Mohsen Lesani. 2019. Hamsaz: Replication Coordination Analysis and Synthesis. Proceedings
+of the ACM on Programming Languages 3, POPL (Jan. 2019), 74:1–74:32. https://doi.org/10.1145/3290387
+[21] Meta Platforms Inc. 2023. React: The Library for Web and Native User Interfaces. https://reactjs.org/ Accessed on
+2023-04-19.
+[22] Gowtham Kaki, Kapil Earanky, K C Sivaramakrishnan, and Suresh Jagannathan. 2018. Safe Replication through
+Bounded Concurrency Verification. Proceedings of the ACM on Programming Languages 2, OOPSLA (Oct. 2018).
+https://doi.org/10.1145/3276534
+[23] Gowtham Kaki, Swarn Priya, K C Sivaramakrishnan, and Suresh Jagannathan. 2019. Mergeable Replicated Data Types.
+Proceedings of the ACM on Programming Languages 3, OOPSLA (Oct. 2019), 154:1–154:29. https://doi.org/10.1145/
+3360580
+24
+
+=== PDF PAGE 25 ===
+LoRe: A Programming Model for Verifiably Safe Local-First Software PL’18, January 01–03, 2018, New York, NY, USA
+[24] Martin Kleppmann. 2017. Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable
+Systems. O’Reilly. https://dataintensive.net/
+[25] Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan. 2019. Local-First Software: You
+Own Your Data, in Spite of the Cloud. In Proceedings of the 2019 ACM SIGPLAN International Symposium on New Ideas,
+New Paradigms, and Reflections on Programming and Software (Onward! 2019) . Association for Computing Machinery,
+New York, NY, USA. https://doi.org/10.1145/3359591.3359737
+[26] Rusty Klophaus. 2010. Riak Core: Building Distributed Applications without Shared State. InACM SIGPLAN Commercial
+Users of Functional Programming. Association for Computing Machinery, New York, NY, USA. https://doi.org/10.1145/
+1900160.1900176
+[27] Mirko Köhler, Nafise Eskandani, Pascal Weisenburger, Alessandro Margara, and Guido Salvaneschi. 2020. Rethinking
+Safe Consistency in Distributed Object-Oriented Programming. Proceedings of the ACM on Programming Languages 4,
+OOPSLA (2020), 188:1–188:30. https://doi.org/10.1145/3428256
+[28] Derrick G. Kourie and Bruce W. Watson. 2012. The Correctness-by-Construction Approach to Programming . Springer,
+Berlin, Heidelberg. https://doi.org/10.1007/978-3-642-27919-5
+[29] Shadaj Laddad, Conor Power, Mae Milano, Alvin Cheung, and Joseph M. Hellerstein. 2022. Katara: Synthesizing CRDTs
+with Verified Lifting. Proceedings of the ACM on Programming Languages 6, OOPSLA2 (Oct. 2022), 173:1349–173:1377.
+https://doi.org/10.1145/3563336
+[30] K. Rustan M. Leino. 2010. Dafny: An Automatic Program Verifier for Functional Correctness. InLogic for Programming,
+Artificial Intelligence, and Reasoning (Lecture Notes in Computer Science) , Edmund M. Clarke and Andrei Voronkov
+(Eds.). Springer, Berlin, Heidelberg, 348–370. https://doi.org/10.1007/978-3-642-17511-4_20
+[31] Nicholas V Lewchenko, Arjun Radhakrishna, Akash Gaonkar, and Pavol Černý. 2019. Sequential Programming
+for Replicated Data Stores. Proceedings of the ACM on Programming Languages 3, ICFP (July 2019), 106:1–106:28.
+https://doi.org/10.1145/3341710
+[32] Cheng Li, João Leitão, Allen Clement, Nuno M. Preguiça, Rodrigo Rodrigues, and Viktor Vafeiadis. 2014. Automating
+the Choice of Consistency Levels in Replicated Systems. In 2014 USENIX Annual Technical Conference (USENIX ATC 14).
+USENIX Association, Philadelphia, PA. https://www.usenix.org/conference/atc14/technical-sessions/presentation/li_
+cheng_2
+[33] Cheng Li, Daniel Porto, Allen Clement, Johannes Gehrke, Nuno Preguic, and Rodrigo Rodrigues. 2012. Making Geo-
+Replicated Systems Fast as Possible, Consistent When Necessary. OSDI’12 Proceedings of the 10th USENIX conference on
+Operating Systems Design and Implementation (2012), 265–278. https://www.usenix.org/conference/osdi12/technical-
+sessions/presentation/li
+[34] Prince Mahajan, Lorenzo Alvisi, Mike Dahlin, et al. 2011. Consistency, Availability, and Convergence. In University of
+Texas at Austin Tech Report. https://www.cs.utexas.edu/users/dahlin/papers/cac-tr.pdf
+[35] Christopher Meiklejohn and Peter Van Roy. 2015. Lasp: A Language for Distributed, Coordination-free Programming.
+In Proceedings of the 17th International Symposium on Principles and Practice of Declarative Programming . Association
+for Computing Machinery, New York, NY, USA, 184–195. https://doi.org/10.1145/2790449.2790525
+[36] Mae Milano and Andrew C Myers. 2018. MixT: A Language for Mixing Consistency in Geodistributed Transactions. In
+Proceedings of the 39th ACM SIGPLAN Conference on Programming Language Design and Implementation . Association
+for Computing Machinery, New York, NY, USA. https://doi.org/10.1145/3192366.3192375
+[37] Ragnar Mogk, Lars Baumgärtner, Guido Salvaneschi, Bernd Freisleben, and Mira Mezini. 2018. Fault-Tolerant Distributed
+Reactive Programming. In 32nd European Conference on Object-Oriented Programming (ECOOP 2018) , Vol. 109. Schloss
+Dagstuhl–Leibniz-Zentrum fuer Informatik, Dagstuhl, Germany. https://doi.org/10.4230/LIPIcs.ECOOP.2018.1
+[38] Ragnar Mogk, Joscha Drechsler, Guido Salvaneschi, and Mira Mezini. 2019. A Fault-tolerant Programming Model
+for Distributed Interactive Applications. Proceedings of the ACM on Programming Languages 3, OOPSLA (Oct. 2019),
+144:1–144:29. https://doi.org/10.1145/3360570
+[39] P Müller, M Schwerhoff, and A J Summers. 2016. Viper: A Verification Infrastructure for Permission-Based Reasoning.
+In Verification, Model Checking, and Abstract Interpretation (VMCAI) , Vol. 9583. Springer-Verlag, Berlin, Heidelberg.
+https://doi.org/10.1007/978-3-662-49122-5_2
+[40] Florian Myter, Christophe Scholliers, and Wolfgang De Meuter. 2018. A CAPable Distributed Programming Model.
+In Proceedings of the 2018 ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections
+on Programming and Software (Onward! 2018) . Association for Computing Machinery, New York, NY, USA. https:
+//doi.org/10.1145/3276954.3276957
+[41] Sreeja S Nair, Gustavo Petri, and Marc Shapiro. 2020. Proving the Safety of Highly-Available Distributed Objects. In
+Programming Languages and Systems . Springer International Publishing, Cham, 544–571. https://doi.org/10.1007/978-
+3-030-44914-8_20
+[42] Petru Nicolaescu, Kevin Jahns, Michael Derntl, and Ralf Klamma. 2016. Near Real-Time Peer-to-Peer Shared Editing
+on Extensible Data Types. In Proceedings of the 19th International Conference on Supporting Group Work, Sanibel Island,
+25
+
+=== PDF PAGE 26 ===
+PL’18, January 01–03, 2018, New York, NY, USA Haas et al.
+FL, USA, November 13 - 16, 2016 . Association for Computing Machinery. https://doi.org/10.1145/2957276.2957310
+[43] David J. Pearce and Lindsay Groves. 2013. Whiley: A Platform for Research in Software Verification. In Software
+Language Engineering (Lecture Notes in Computer Science) , Martin Erwig, Richard F. Paige, and Eric Van Wyk (Eds.).
+Springer International Publishing, Cham, 238–248. https://doi.org/10.1007/978-3-319-02654-1_13
+[44] Nuno Preguiça. 2018. Conflict-Free Replicated Data Types: An Overview. ArXiv (June 2018). https://doi.org/10.48550/
+ARXIV.1806.10254
+[45] Guido Salvaneschi, Sebastian Proksch, Sven Amann, Sarah Nadi, and Mira Mezini. 2017. On the Positive Effect of
+Reactive Programming on Software Comprehension: An Empirical Study. IEEE Transactions on Software Engineering
+43, 12 (2017). https://doi.org/10.1109/TSE.2017.2655524
+[46] Marc Shapiro, Annette Bieniusa, Nuno M. Preguiça, Valter Balegas, and Christopher Meiklejohn. 2018. Just-Right
+Consistency: Reconciling availability and safety. CoRR abs/1801.06340 (2018). arXiv:1801.06340 http://arxiv.org/abs/
+1801.06340
+[47] Marc Shapiro, Nuno Preguiça, Carlos Baquero, and Marek Zawirski. 2011. A Comprehensive Study of Convergent and
+Commutative Replicated Data Types. Research Report RR-7506. Inria – Centre Paris-Rocquencourt ; INRIA. 50 pages.
+https://hal.inria.fr/inria-00555588
+[48] KC Sivaramakrishnan, Gowtham Kaki, and Suresh Jagannathan. 2015. Declarative Programming over Eventually
+Consistent Data Stores. In Proceedings of the 36th ACM SIGPLAN Conference on Programming Language Design and
+Implementation (PLDI ’15). Association for Computing Machinery, New York, NY, USA, 413–424. https://doi.org/10.
+1145/2737924.2737981
+[49] TPC. 2021. TPC-C Specification 5.11.0. http://tpc.org/TPC_Documents_Current_Versions/pdf/tpc-c_v5.11.0.pdf
+[50] Viper. 2021. Viperproject/Silicon Github Repository. Viper Project. https://github.com/viperproject/silicon
+[51] Matthew Weidner, Heather Miller, Huairui Qi, Maxime Kjaer, Ria Pradeep, Benito Geordie, and Christopher Meik-
+lejohn. 2022. Collabs: Composable Collaborative Data Structures. https://doi.org/10.48550/arXiv.2212.02618
+arXiv:2212.02618 [cs]
+[52] Michael Whittaker and Joseph M Hellerstein. 2018. Interactive Checks for Coordination Avoidance. Proceedings of the
+VLDB Endowment 12, 1 (Sept. 2018), 14–27. https://doi.org/10.14778/3275536.3275538
+[53] George Zakhour, Pascal Weisenburger, and Guido Salvaneschi. 2023. Type-Checking CRDT Convergence. Proceedings
+of the ACM on Programming Languages 7, PLDI (June 2023), 162:1365–162:1388. https://doi.org/10.1145/3591276
+26

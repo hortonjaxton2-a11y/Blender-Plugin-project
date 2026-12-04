@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "stage": "initial-prefix-reference",
+  "author_calls": 0,
+  "cause": "Z3 4.8.12 requires the body of a Real define-fun to have Real sort; bare integer literals had Int sort.",
+  "evidence": "000/prefix-00-reference.stdout.txt",
+  "fix": "Use (+ 0.0 body) for Real SSA definitions. Preserve pilot-1 source snapshot and output; rerun separately."
+}

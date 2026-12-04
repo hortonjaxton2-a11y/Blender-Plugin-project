@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "inputs": 116,
+  "planning_roots": 8,
+  "statuses": {
+    "SAFE": 71,
+    "CONFLICT": 45
+  },
+  "planned_statuses": {
+    "PLANNED": 7,
+    "UNRESOLVED": 1
+  },
+  "author_calls": 715,
+  "prefixes": 725,
+  "author_nonvacuity_sat": 723,
+  "ablations": 4,
+  "ablation_author_calls": 8,
+  "offline_setup_seconds": 5.756752679,
+  "costs": {
+    "main": {
+      "encoding_seconds": 0.3460016570000217,
+      "spec_io_seconds": 3.1687580140002876,
+      "author_seconds": 105.69781858100012,
+      "author_output_recording_seconds": 5.924521382999574,
+      "result_processing_seconds": 0.15166972700069792,
+      "complete_query_seconds": 115.2887693620007,
+      "offline_reference_seconds": 0.32129062999994495,
+      "offline_diagnostic_seconds": 168.62496170699958,
+      "query_wall_seconds": 294.51805721900007,
+      "harness_seconds": 10.283035519999846
+    },
+    "ablations": {
+      "encoding_seconds": 0.002522711999972671,
+      "spec_io_seconds": 0.054712973000050624,
+      "author_seconds": 1.1551383949999376,
+      "author_output_recording_seconds": 0.06961921600003507,
+      "result_processing_seconds": 0.0008088760001214723,
+      "complete_query_seconds": 1.2828021720001175,
+      "offline_reference_seconds": 0.002475573000026543,
+      "offline_diagnostic_seconds": 0.8986240630000566,
+      "query_wall_seconds": 2.3262956489999738,
+      "harness_seconds": 0.14239384099977315
+    }
+  },
+  "scope": "Fixed finite history mapping using author verify; not synthesis, timing ranking, or general correctness"
+}

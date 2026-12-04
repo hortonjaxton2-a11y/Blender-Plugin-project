@@ -1,0 +1,20 @@
+[
+  {
+    "name": "p12-prior-ntu-bundles",
+    "inherited_from": "study/n2-overlap-2026-12-03/retrieval/p12-bundles.json",
+    "checked_at": "2026-12-03T17:36:29+08:00",
+    "doi": "10.1145/2145204.2145412",
+    "open_access_fulltext_found": false,
+    "status": "metadata_and_abstract_only",
+    "note": "DR-NTU handle 10356/99016 and HKU handle 10722/321477 expose bibliographic metadata and LICENSE bundle only; ACM Digital Library requires institutional access. No paywall bypass attempted."
+  },
+  {
+    "name": "p18-prior-elsevier-search",
+    "inherited_from": "study/n2-overlap-2026-12-03/retrieval.json",
+    "checked_at": "2026-12-03T17:36:34+08:00",
+    "doi": "10.1016/j.aei.2018.08.008",
+    "open_access_fulltext_found": false,
+    "status": "metadata_and_abstract_only",
+    "note": "ScienceDirect landing page and ResearchGate listing provide abstract/metadata only; full PDF requires institutional subscription or author request. No paywall bypass attempted."
+  }
+]

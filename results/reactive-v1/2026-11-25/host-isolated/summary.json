@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "contract": "RR1 v1",
+  "versions": [
+    {
+      "alice": "4.5.15 LTS",
+      "bob": "4.5.15 LTS"
+    },
+    {
+      "alice": "5.2.3 LTS",
+      "bob": "5.2.3 LTS"
+    }
+  ],
+  "scenario_version_pairs": 14,
+  "host_checks": 28,
+  "limits": "Fixed two-proposal barrier, scripted generation capture, no automatic precedence scheduler, exact small integers"
+}

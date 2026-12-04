@@ -1,0 +1,854 @@
+=== PDF PAGE 1 ===
+Consistent * Complete * Well Documented * Easy to Reuse *  *  Evaluated * TACAS * Artifact  *  AEC
+Automatic Generation of
+Precise and Useful Commutativity Conditions
+Kshitij Bansal1∗, Eric Koskinen 2†, and Omer Tripp1‡
+1 Google, Inc.
+2 Stevens Institute of Technology
+Abstract. Reasoning about commutativity between data-structure op-
+erations is an important problem with applications including parallelizing
+compilers, optimistic parallelization and, more recently, Ethereum smart
+contracts. There have been research results on automatic generation of
+commutativity conditions, yet we are unaware of any fully automated
+technique to generate conditions that are both sound and eﬀective.
+We have designed such a technique, driven by an algorithm that iter-
+atively reﬁnes a conservative approximation of the commutativity (and
+non-commutativity) condition for a pair of methods into an increasingly
+precise version. The algorithm terminates if/when the entire state space
+has been considered, and can be aborted at any time to obtain a par-
+tial yet sound commutativity condition. We have generalized our work
+to left-/right-movers [27] and proved relative completeness. We describe
+aspects of our technique that lead to useful commutativity conditions,
+including how predicates are selected during reﬁnement and heuristics
+that impact the output shape of the condition.
+We have implemented our technique in a prototype open-source toolSer-
+vois. Our algorithm produces quantiﬁer-free queries that are dispatched
+to a back-end SMT solver. We evaluate Servois through two case stud-
+ies: (i) We synthesize commutativity conditions for a range of data struc-
+tures including Set, HashTable, Accumulator, Counter, and Stack. (ii)
+We consider an Ethereum smart contract called BlockKing, and show
+that Servois can detect serious concurrency-related vulnerabilities and
+guide developers to construct robust and eﬃcient implementations.
+1 Introduction
+Reasoning about the conditions under which data-structure operations commute
+is an important problem. The ability to derive sound yet eﬀective commutativity
+conditions unlocks the potential of multicore architectures, including paralleliz-
+ing compilers [30,34], speculative execution ( e.g. transactional memory [19]),
+∗This work was partially supported by NSF award #1228768. Author was at New
+York University when part of the work was completed.
+†Support in part by NSF CCF Award #1421126, and CCF Award #1618542. Some
+of the research was done while author was at IBM Research.
+‡Some of the research was done while author was at IBM Research.
+
+=== PDF PAGE 2 ===
+peephole partial-order reduction [37], futures, etc. Another important applica-
+tion domain that has emerged recently is Ethereum [1] smart contracts: eﬃcient
+execution of such contracts hinges on exploiting their commutativity [14] and
+block-wise concurrency can lead to vulnerabilities [31]. Intuitively, commutativ-
+ity is an important property because linearizable data-structure operations that
+commute can be executed concurrently: their eﬀects do not interfere with each
+other in an observable way. When using a linearizable HashTable, for example,
+knowledge that put(x,’a’) commutes with get(y) provided that x⁄= y enables
+signiﬁcant parallelization opportunities. Indeed, it’s important for the commu-
+tativity condition to be suﬃciently granular so that parallelism can be exploited
+eﬀectively [12]. At the same time, to make safe use of a commutativity condition,
+it must be sound [24,23]. Achieving both of these goals using manual reasoning
+is burdensome and error prone.
+In light of that, researchers have investigated ways of verifying user-provided
+commutativity conditions [22] as well as synthesizing such conditions automat-
+ically, e.g. based on random interpretation [6], proﬁling [33] or sampling [18].
+None of these approaches, however, meet the goal of computing a commutativ-
+ity condition that is both sound and granular in a fully automated manner.
+In this paper, we present a reﬁnement-based technique for synthesizing com-
+mutativity conditions. Our technique builds on well-known descriptions and rep-
+resentations of abstract data types (ADTs) in terms of logical ( Prem, Postm)
+speciﬁcations [20,16,17,10,28,26] for each method m. Our algorithm iteratively
+relaxes under-approximations of the commutativityand non-commutativity con-
+ditions of methods m and n, starting from false, into increasingly precise ver-
+sions. At each step, we conjunctively subdivide the symbolic state space into
+regions, searching for areas where m and n commute and where they don’t.
+Counterexamples to both the positive side and the negative side are used in the
+next symbolic subdivision. Throughout this recursive process, we accumulate the
+commutativity condition as a growing disjunction of these regions. The output
+of our procedure is a logical formula ϕnm which speciﬁes when method m com-
+mutes with methodn. We have proven that the algorithm is sound, and can also
+be aborted at any time to obtain a partial, yet useful [33,19], commutativity
+condition. We show that, under certain conditions, termination is guaranteed
+(relative completeness).
+We address several challenges that arise in using an iterative reﬁnement ap-
+proach to generating precise and useful commutativity conditions. First, we show
+how to pose the commutativity question in a way that does not introduce ad-
+ditional quantiﬁers. We also show how to generate the predicate vocabulary for
+expressing the conditionϕnm, as well as how to choose the predicates throughout
+the reﬁnement loop. A further question that we address is how predicate se-
+lection impacts the conciseness and readability of the generated commutativity
+conditions. Finally, we have generalized our algorithm to left-/right-movers [27],
+a more precise version of commutativity.
+We have implemented our approach as theServoistool, whose code and doc-
+umentation are available online [2]. Servois is built on top of the CVC4 SMT
+2
+
+=== PDF PAGE 3 ===
+solver [11]. We evaluate Servois through two case studies. First, we generate
+commutativity conditions for a collection of popular data structures, including
+Set, HashTable, Accumulator, Counter, and Stack. The conditions typically com-
+bine multiple theories, such as sets, integers, arrays, etc. We show the conditions
+to be comparable in granularity to manually speciﬁed conditions [22]. Second,
+we consider BlockKing [31], an Ethereum smart contract, with its known vulner-
+ability. We demonstrate how a developer can be guided by Servois to create a
+more robust implementation.
+Contributions. In summary, this paper makes the following contributions:
+– The ﬁrst sound and precise technique to automatically generate commuta-
+tivity conditions (Sec. 5).
+– Proof of soundness and relative completeness (Sec. 5).
+– An implementation that takes an abstract code speciﬁcation and automati-
+cally generates commutativity conditions using an SMT solver (Sec. 6).
+– A novel technique for selecting reﬁnement predicates that improves scalabil-
+ity and the simplicity of the generated formulae (Sec. 6).
+– Demonstrated eﬃcacy for several key data structures as well as theBlockKing
+Ethereum smart contract [31] (Sec. 7).
+An extended version of this paper can be found in [8].
+Related work. The closest to our contribution in this paper is a recent tech-
+nique by Gehr et al. [18] for learning, or inference, of commutativity conditions
+based on black-box sampling. They draw concrete arguments, extract relevant
+predicates from the sampled set of examples, and then search for a formula over
+the predicates. There are no soundness or completeness guarantees.
+Both Aleen and Clark [6] and Tripp et al. [33] identify sequences of actions
+that commute (via random interpretation and dynamic analysis, respectively).
+However, neither technique yields an explicit commutativity condition. Kulkarni
+et al. [25] point out that varying degrees of commutativity speciﬁcation precision
+are useful. Kim and Rinard [22] use Jahob to verify manually speciﬁed commu-
+tativity conditions of several diﬀerent linked data structures. Commutativity
+speciﬁcations are also found in dynamic analysis techniques [15]. More distantly
+related is work on synthesis of programs [32] and of synchronization [36,35].
+2 Example
+Specifying commutativity conditions is generally nontrivial, more importantly it
+is easy to miss subtle corner cases. Additionally, it has to be done pairwise for
+all methods. For ease of illustration, we will focus on the relatively simple Set
+ADT, whose state consists of a single setS that stores an unordered collection of
+unique elements. Let us consider one pair of operations: (i)contains(x)/bool, a
+side-eﬀect-free check whether the elementx is inS; and (ii) add(y)/bool addsy
+toS if it is not already there and returns true, or otherwise returns false. add and
+contains clearly commute if they refer to diﬀerent elements in the set. There is
+3
+
+=== PDF PAGE 4 ===
+another case that is less obvious: add and contains commute if they refer to the
+same elemente, as long as in the pre-state e∈S. In this case, under both orders
+of execution, add and contains leave the set unmodiﬁed and return false and
+true, respectively. The algorithm we describe in this paper completes within a few
+seconds, producing a precise logical formula ϕ that captures this commutativity
+condition, i.e. the disjunction of the two cases above:ϕ≡x⁄=y∨(x =y∧x∈S).
+The algorithm also generates the conditions under which the methods do not
+commute: ˜ϕ≡x =y∧x /∈S. These are precise, since ϕ is the negation of ˜ϕ.
+A more complicated commutativity condition is generated by our tool Ser-
+vois in 1.4s for Ethereum smart contractBlockKing. Method enter(val1,sendr1,bk1...)
+(Fig. 3, Sec. 7) does not commute with itself enter(val2,sendr2,bk2...) iﬀ :
+⋁
+
+
+
+val1≥ 50∧ val2≥ 50∧ sendr1⁄= sendr2
+val1≥ 50∧ val2≥ 50∧ sendr1 = sendr2∧ val1⁄= val2
+val1≥ 50∧ val2≥ 50∧ sendr1 = sendr2∧ val1 = val2∧ bk1⁄= bk2
+This disjunction enumerates the non-commutativity cases and, as discussed in
+Sec. 7, directly identiﬁes a vulnerability.
+Capturing precise conditions such as these by hand, and doing so for many
+pairs of operations, is tedious and error prone. This paper instead presents a
+way to automate this. Our algorithm recursively subdivides the state space via
+predicates until, at the base case, regions are found that are either entirely
+commutative or else entirely non-commutative. Returning to our Set example,
+the conditions we incrementally generate are denoted ϕ and ˜ϕ, respectively.
+The following diagram illustrates how our algorithm proceeds to generate the
+commutativity conditions for add and contains (abbreviated as m and n).
+H0 ≡ true H1 ≡ x = y
+χc = { x=0, y=0, S=∅}
+χnc ={ x=0, y=1, S={0}} H' 1 ≡ x ≠ y
+H2 ≡ x = y ∧ x∈S
+H' 2 ≡ x = y ∧ x∉S
+valid( H' 1⟹ m ⋈ n )
+χc = { x=0, y=0, S=∅}
+χnc  ={ x=0, y=0, S={0}} 
+valid( H2⟹  m ⋈ n )
+valid( H' 2⟹  m ⋈ n )
+φ := false  ∨ (x ≠ y) 
+      ∨ (x=y ∧ x∈S)
+φ := false  ∨ (x ≠ y)
+φ̃  := false  ∨
+   (x=y ∧ x∉S)∖
+In this diagram, each subsequent panel depicts a partitioning of the state space
+into regions of commutativity (ϕ) or non-commutativity ( ˜ϕ). The counterexam-
+ples χc,χ nc give values for the arguments x, y and the current state S.
+We denote by H the logical formula that describes the current state space
+at a given recursive call. We begin with H0 = true, ϕ = false, and ˜ϕ = false.
+There are three cases for a given H: (i)H describes a precondition for m andn
+in which they always commute; (ii) H describes a precondition for m and n in
+which they never commute; or (iii) neither of the above. The latter case drives
+the algorithm to subdivide the region by choosing a new predicate.
+We now detail the run of this reﬁnement loop on our earlier Set example.
+We elaborate on the other challenges that arise in later sections. At each step
+4
+
+=== PDF PAGE 5 ===
+of the algorithm, we determine which case we are in via carefully designed va-
+lidity queries to an SMT solver (Sec. 4). For H0, it returns the commutativity
+counterexample: χc ={x = 0,y = 0,S =∅} as well as the non-commutativity
+counterexample χnc ={x = 0,y = 1,S ={0}}. Since, therefore, H0 = true
+is neither a commutativity nor a non-commutativity condition, we must reﬁne
+H0 into regions (or stronger conditions). In particular, we would like to perform
+a useful subdivision: Divide H0 into an H1 that allows χc but disallows χnc,
+and an H′1 that allows χnc but not χc. So we must choose a predicate p (from
+a suitable set of predicates P, discussed later), such that H0∧p⇒ χc while
+H0∧¬p⇒χnc (or vice versa). The predicate x =y satisﬁes this property. The
+algorithm then makes the next two recursive calls, adding p as a conjunct to H,
+as shown in the second column of the diagram above: one withH1≡ true∧x =y
+and one with H′1≡ true∧x⁄=y. Taking the H′1 case, our algorithm makes an-
+other SMT query and ﬁnds that x⁄=y implies that add always commutes with
+contains. At this point, it can update the commutativity condition ϕ, letting
+ϕ := ϕ∨H′1, adding this H′1 region to the growing disjunction. On the other
+hand,H1 is neither a suﬃcient commutativity nor a suﬃcient non-commutativity
+condition, and so our algorithm, again, produces the respective counterexamples:
+χc ={x = 0,y = 0,S =∅} and χnc ={x = 0,y = 0,S ={0}}. In this case,
+our algorithm selects the predicate x∈S, and makes two further recursive calls:
+one with H2≡ x = y∧x∈ S and another with H′2≡ x = y∧x /∈ S. In this
+case, it ﬁnds that H2 is a suﬃciently strong precondition for commutativity,
+while H′2 is a strong enough precondition for non-commutativity. Consequently,
+H2 is added as a new conjunct to ϕ, yielding ϕ≡ x⁄= y∨ (x = y∧x∈ S).
+Similarly, ˜ϕ is updated to be: ˜ϕ≡ (x = y∧x /∈ S). No further recursive calls
+are made so the algorithm terminates and we have obtained a precise (complete)
+commutativity/non-commutativity speciﬁcation: ϕ∨ ˜ϕ is valid (Lem. 2).
+Challenges & outline. While the algorithm outlined so far is a relatively
+standard reﬁnement, the above generated conditions were not immediate. We
+now discuss challenges involved in generating sound and useful conditions.
+(Sec. 4) A ﬁrst question is how to pose the underlying commutativity queries
+for each subsequentH in a way that avoids the introduction of additional quan-
+tiﬁers, so that we can remain in fragments for which the solver has complete
+decision procedures. Thus, if the data structure can be encoded using theories
+that are decidable, then the queries we pose to the SMT solver are guaranteed
+to be decidable as well. Prem/Postm speciﬁcations that are partial would intro-
+duce quantiﬁer alternation, but we show how this can be avoided by, instead,
+transforming them into total speciﬁcations.
+(Sec. 5) We have proved that our algorithm is sound even if aborted or the
+ADT description involves undecidable theories. We further show that termina-
+tion implies completeness, and specify broad conditions that imply termination.
+(Sec. 6) Another challenge is to prioritize predicates during the reﬁnement
+loop. This choice impacts not only the algorithm’s performance, but also the
+quality/conciseness of the resulting conditions. Our choice of next predicate p
+is governed by two requirements. First, for progress, p/¬p must eliminate the
+5
+
+=== PDF PAGE 6 ===
+counterexamples to commutativity/non-commutativity due to the last iteration.
+This may still leave multiple choices, and we propose two heuristics – called
+simple and poke—with diﬀerent trade-oﬀs to break ties.
+(Sec. 7) We conclude with an evaluation on a range of popular data structures
+and a case study on boosting the security of an Ethereum smart contract.
+3 Preliminaries
+States, actions, methods. We will work with a state spaceΣ, with decidable
+equality and a set of actions A. For each α∈ A, we have a transition function
+(|α|) : Σ ⇁ Σ. We denote a single transition as σ
+α
+− →σ′. We assume that
+each such action arc completes in ﬁnite time. Let T≡ (Σ,A, (|•| )). We say
+that two actions α1 and α2 commute [15], denoted α1 ⊿◁ α2, provided that
+(|α1|)◦ (|α2|) = (|α2|)◦ (|α1|). Note that ⊿◁is with respect to T = (Σ,A, (|•| )). Our
+formalism, implementation, and evaluation all extend to a more ﬁne-grained
+notion of commutativity: an asymmetric version called left-movers and right-
+movers [27], where a method commutes in one direction and not the other.
+Details can be found in [8]. Also, in our evaluation (Sec. 7) we show left-/right-
+mover conditions that were generated by our implementation.
+An action α ∈ A is of the form m(¯x)/¯r, where m, ¯x and ¯r are called a
+method, arguments and return values respectively. As a convention, for actions
+corresponding to a method n, we use ¯y for arguments and ¯s for return values.
+The set of methods will be ﬁnite, inducing a ﬁnite partitioning of A. We refer to
+an action, saym(¯a)/¯v, as corresponding to methodm (where ¯a and ¯v are vectors
+of values). The set of actions corresponding to a method m, denoted Am, might
+be inﬁnite as arguments and return values may be from an inﬁnite domain.
+Deﬁnition 1. Methods m and n commute, denoted m ⊿◁ n provided that
+∀¯x ¯y ¯r ¯s. m(¯x)/¯r⊿◁n (¯y)/¯s.
+The quantiﬁcation∀¯x¯r above means∀m(¯x)/¯r∈Am, i.e., all vectors of arguments
+and return values that constitute an action in Am.
+Abstract speciﬁcations. We symbolically describe the actions of a method
+m as pre-condition Prem and post-condition Postm. Pre-conditions are logical
+formulae over method arguments and the initial state: [ [ Prem] ] : ¯x→ Σ→ B.
+Post-conditions are over method arguments, and return values, initial state and
+ﬁnal state: [ [Postm] ] : ¯x→ ¯r→ Σ→ Σ→ B. Given ( Prem, Postm) for every
+methodm, we deﬁne a transition system T = (Σ,A, (|•|)) such thatσ
+m(¯a)/¯v
+− −−−− →σ′
+iﬀ [ [Prem] ] ¯a σand [ [Postm] ] ¯a ¯v σ σ′.
+Since our approach works on deterministic transition systems, we have imple-
+mented an SMT-based check (Sec. 7) that ensures the input transition system is
+deterministic. Deterministic speciﬁcations were suﬃcient in our examples. This
+is unsurprising given the inherent diﬃculty of creating eﬃcient concurrent im-
+plementations of nondeterministic operations, whose eﬀects are hard to charac-
+terize. Reducing nondeterministic data-structure methods to deterministic ones
+through symbolic partial determinization [5,13] is left as future work.
+6
+
+=== PDF PAGE 7 ===
+Logical commutativity formulae. We will generate a commutativity con-
+dition for methods m and n as logical formulae over initial states and the argu-
+ments/return values of the methods. We denote a logical commutativity formula
+as ϕ and assume a decidable interpretation of formulae: [ [ϕ] ] : (σ, ¯x, ¯y, ¯r, ¯s)→ B.
+(We tuple the arguments for brevity.) The ﬁrst argument is the initial state.
+Commutativity post- and mid-conditions can also be written [22] but here, for
+simplicity, we focus on commutativity pre-conditions. We may write [ [ϕ] ] asϕ
+when it is clear from context that ϕ is meant to be interpreted.
+We say that ϕnm is a sound commutativity condition , and ˆϕnm a sound non-
+commutativity condition resp., for m and n provided that
+∀σ¯x¯y¯r¯s. [ [ϕnm] ]σ ¯x ¯y ¯r ¯s⇒m(¯x)/¯r ⊿◁ n(¯y)/¯s, and
+∀σ¯x¯y¯r¯s. [ [ ˆϕnm] ]σ ¯x ¯y ¯r ¯s⇒¬ (m(¯x)/¯r ⊿◁ n(¯y)/¯s), resp.
+4 Commutativity without quantiﬁer alternation
+Def. 1 requires showing equivalence between diﬀerent compositions of potentially
+partial functions. That is, (|α1|)◦ (|α2|) = (|α2|)◦ (|α1|) if and only if:
+∀σ0 σ1 σ12. (|α1|)σ0 =σ1∧ (|α2|)σ1 =σ12 ⇒ ∃σ3. (|α2|)σ0 =σ3∧ (|α1|)σ3 =σ12
+(and a symmetric case for the other direction )
+Even when the transition relation can be expressed in a decidable theory, be-
+cause of∀∃ quantiﬁer alternation in the above encoding (which is undecidable
+in general), any procedure requiring such a check would be incomplete. SMT
+solvers are particularly poor at handling such constraints.
+We observe that when the transition system is speciﬁed as Prem andPostm
+conditions, and the Postm condition is consistent withPrem, then it is possible
+to avoid quantiﬁer alternation. By consistent we mean that whenever Prem
+holds, there is always some state and return value for which Postm holds (i.e.
+for which the procedure does not abort).
+∀¯a σ. Prem(¯a,σ ) = true ⇒ ∃σ′ ¯r. Postm(¯a, ¯r,σ,σ′).
+That is, the procedure terminates for every Prem, which holds in particular for
+all of the speciﬁcations in the examples we considered (see Sec. 7). This allows
+us to perform a simple transformation on transition systems to a lifted domain,
+and enforce a deﬁnition of commutativity in the lifted domain m ˆ⊿◁ nthat is
+equivalent to Def. 1. This new deﬁnition (inspired by “type lifting”) requires only
+universal quantiﬁcation, and as such, is better suited to SMT-backed algorithms
+(Sec. 5).
+Deﬁnition 2 (Lifted transition function). For T = (Σ,A, (|•| )), we lift T
+to ˆT = ( ˆΣ,A, (|]• [|)) where ˆΣ =Σ∪{ err}, err /∈Σ, and (|]α[|) : ˆΣ→ ˆΣ, as:
+(|]α[|)ˆσ≡
+
+
+
+err if ˆσ = err
+(|α|)ˆσ if ˆσ∈ dom((|α|))
+err otherwise
+7
+
+=== PDF PAGE 8 ===
+Intuitively, (|]α[|) wraps (|α|) so that err loops back to err, and the (potentially
+partial) (|α|) is made to be total by mapping elements to err when they are
+undeﬁned in (|α|). It is not necessary to lift the actions (or, indeed, the methods),
+but only the states and transition function. Once lifted, for a given state ˆ σ0,
+the question of some successor state becomes equivalent to all successor states
+because there is exactly one successor state.
+Abstraction. Pre-/post-conditions ( Prem, Postm) are suitable for speciﬁca-
+tions of potentially partial transition systems. One can translate these into a new
+pair (ˆPrem, ˆPostm) that induces a corresponding lifted transition system that is
+total and remains deterministic. These lifted speciﬁcations have types over lifted
+state spaces: [ [ˆPrem] ] : ¯x→ ˆΣ → B and [ [ˆPostm] ] : ¯x→ ¯r→ ˆΣ → ˆΣ → B.
+Our implementation performs this lifting via translation denoted Lift from
+(Prem, Postm) to:
+ˆPrem(¯x, ˆσ)≡ true
+ˆPostm(¯x, ¯r, ˆσ, ˆσ′)≡ ⋁
+
+
+
+ˆσ = err∧ ˆσ′ = err
+ˆσ⁄= err∧ Prem(¯x, ˆσ)∧ ˆσ′⁄= err∧ Postm(¯x, ¯r, ˆσ, ˆσ′)
+ˆσ⁄= err∧¬ Prem(¯x, ˆσ)∧ ˆσ′ = err
+(We abuse notation, giving ˆσ as an argument to Prem, etc.) It is easy to see that
+the lifted transition system induced by this translation ( ˆΣ, (|]• [|)) is of the form
+given in Def. 2. In [8], we show how our tool transforms a counter speciﬁcation
+into an equivalent lifted version that is total.
+We use the notation ˆ⊿◁ to mean ⊿◁ but over lifted transition system ˆT. Since
+ˆ⊿◁ is over total, determinsitic transition functions, α1 ˆ⊿◁ α2 is equivalent to:
+∀ˆσ0. ˆσ0⁄= err ⇒ (|]α2[|) (|]α1[|) ˆσ0 = (|]α1[|) (|]α2[|) ˆσ0 (1)
+The equivalence above is in terms of state equality. Importantly, this is a uni-
+versally quantiﬁed formula that translates to a ground satisﬁability check in an
+SMT solver (modulo the theories used to model the data structure). In our re-
+ﬁnement algorithm (Sec. 5), we will use this format to check whether candidate
+logical formulae describe commutative subregions.
+Lemma 1. m ⊿◁ n if and only if m ˆ⊿◁ n. ( All proofs in [8]. )
+5 Iterative reﬁnement
+We now present an iterative reﬁnement strategy that, when given a lifted ab-
+stract transition system, generates the commutativity and the non-commutativity
+conditions. We then discuss soundness and relative completeness and, in Secs. 6
+and 7, challenges in generating precise and useful commutativity conditions.
+The reﬁnement algorithm symbolically searches the state space for regions
+where the operations commute (or do not commute) in a conjunctive manner,
+adding on one predicate at a time. We add each subregionH (described conjunc-
+tively) in which commutativity always holds to a growing disjunctive description
+8
+
+=== PDF PAGE 9 ===
+of the commutativity condition ϕ, and each subregion H in which commutativ-
+ity never holds to a growing disjunctive description of the non-commutativity
+condition ˜ϕ.
+1 Refinemn (H,P){
+2 if valid(H ⇒ m ˆ⊿◁ n) then
+3 ϕ := ϕ∨H;
+4 else if valid(H ⇒ m\ˆ⊿◁ n) then
+5 ˜ϕ := ˜ϕ∨H;
+6 else
+7 let (χc,χ nc) = counterexs. to ˆ⊿◁ and\ˆ⊿◁
+8 let p = Choose(H,P,χ c,χ nc) in
+9 Refinemn (H∧p,P\{ p});
+10 Refinemn (H∧¬p,P\{ p});
+11 }
+12 main{ ϕ := false; ˜ϕ := false;
+13 try{ Refinemn (true,P);}
+14 catch (InterruptedExn e) { skip;}
+15 return(ϕ, ˜ϕ);}
+Fig. 1. Algorithm for generating commutativity ϕ
+and non-commutativity ˜ϕ.
+The algorithm in Fig. 1 be-
+gins by setting ϕ = false and
+˜ϕ = false. Refine begins a
+symbolic binary search through
+the state space H, starting
+from the entire state: H =
+true. It also may use a collec-
+tion of predicates P (discussed
+later). At each iteration, Re-
+fine checks whether the cur-
+rent H represents a region of
+space for which m and n al-
+ways commute: H ⇒ m ˆ⊿◁ n
+(described below). If so, H can
+be disjunctively added to ϕ. It
+may, instead be the case that
+H represents a region of space
+for which m and n never com-
+mute: H ⇒ m\ˆ⊿◁ n. If so, H
+can be disjunctively added to
+˜ϕ. If neither of these cases hold,
+we have two counterexamples. χc is the counterexample to commutativity, re-
+turned if the validity check on Line 2 fails. χnc is the counterexample to non-
+commutativity, returned if the validity check on Line 4 fails.
+We now need to subdivide H into two regions. This is accomplished by se-
+lecting a new predicate p via the Choose method. For now, let the method
+Choose and the choice of predicate vocabulary P be parametric. Refine is
+sound regardless of the behavior of Choose. Below we give the conditions on
+Choose that ensure relative completeness, and in Sec. 7 we discuss our partic-
+ular strategy. Regardless of what p is returned by Choose, two recursive calls
+are made to Refine, one with argument H∧p, and the other with argument
+H∧¬p. The algorithm is exponential in the number of predicates. In Sec. 6 we
+discuss prioritizing predicates.
+The reﬁnement algorithm generates commutativity conditions in disjunctive
+normal form. Hence, any ﬁnite logical formula can be represented. This logical
+language is more expressive than previous commutativity logics that, because
+they were designed for run-time purposes, were restricted to conjunctions of
+inequalities [25] and boolean combinations of predicates over ﬁnite domains [15].
+Checking a candidateHnm. Our algorithm involves checking whether (Hnm⇒
+m ˆ⊿◁ n) or (Hnm ⇒ m\ˆ⊿◁ n). As shown in Sec. 4, we can check whether Hnm
+speciﬁes conditions under which m ⊿◁ n via an SMT query that does not
+9
+
+=== PDF PAGE 10 ===
+introduce quantiﬁer alternation. For brevity, we deﬁne:
+valid(Hnm ⇒ m ˆ⊿◁ n) ≡ valid
+(∀ˆσ0 ¯x ¯y ¯r ¯s. H nm(ˆσ0, ¯x, ¯y, ¯r, ¯s) ⇒
+m(¯x)/¯r n(¯y)/¯s ˆσ0 =n(¯y)/¯s m(¯x)/¯r ˆσ0
+)
+Above we assume as a black box an SMT solver providing valid. Here we have
+lifted the universal quantiﬁcation within ˆ⊿◁ outside the implication.
+We can similarly check whether Hnm is a condition under which m and n do
+not commute. First, we deﬁne negative analogs of commutativity:
+α1\ˆ⊿◁ α2 ≡∀ ˆσ0. ˆσ0⁄= err ⇒ (|]α2[|) (|]α1[|) ˆσ0⁄= (|]α1[|) (|]α2[|) ˆσ0
+m\ˆ⊿◁ n≡∀ ¯x ¯y ¯r ¯s.m (¯x)/¯r\ˆ⊿◁ n(¯y)/¯s
+We thus deﬁne a check for when ϕnm is a non-commutativity condition with:
+valid(Hnm ⇒ m\ˆ⊿◁ n) ≡ valid
+(∀ˆσ0 ¯x ¯y ¯r ¯s.H nm(ˆσ0, ¯x, ¯y, ¯r, ¯s) ⇒ ˆσ0⁄= err ⇒
+m(¯x)/¯r n(¯y)/¯s ˆσ0⁄=n(¯y)/¯s m(¯x)/¯r ˆσ0
+)
+Theorem 1 (Soundness). For each Refinemn iteration: ϕ ⇒ m ˆ⊿◁ n, and
+˜ϕ⇒m\ˆ⊿◁ n.
+All proofs available in [8]. Soundness holds regardless of what Choose returns
+and even when the theories used to model the underlying data-structure are
+incomplete. Next we show termination implies completeness:
+Lemma 2. If Refinemn terminates, then ϕ∨ ˜ϕ.
+Theorem 2 (Conditions for Termination). Refinemn terminates if 1. (ex-
+pressiveness) the state space Σ is partitionable into a ﬁnite set of regions
+Σ1,...,Σ N, each described by a ﬁnite conjunction of predicates ψi, such that ei-
+ther ψi⇒m ˆ⊿◁ nor ψi⇒m\ˆ⊿◁ n; and 2. (fairness) for every p∈P , Choose
+eventually picks p (note that this does not imply that P is ﬁnite),
+Note that while these conditions ensure termination, the bound on the number
+of iterations depends on the predicate language and behavior of Choose.
+6 The Servois tool and practical considerations
+Input. We use an input speciﬁcation language building on YAML (which
+has parser and printer support for all common programming languages) with
+SMTLIB as the logical language. This can be automatically generated relatively
+easily, thus enabling the integration with other tools [20,16,17,10,28,26]. In [8],
+we show the Counter ADT speciﬁcation, which was derived from the Pre and
+Post conditions used in earlier work [22]. The states of a transition system de-
+scribing an ADT are encoded as list of variables (each as a name/type pair),
+and each method speciﬁcation requires a list of argument types, return type,
+and Pre/Post conditions. Again, the Counter example can be seen in [8]. .
+10
+
+=== PDF PAGE 11 ===
+Implementation. We have developed the open-sourceServois tool [3], which
+implements Refine, Lift, predicate generation, and a method for selecting pred-
+icates ( Choose) discussed below. Servois uses CVC4 [11] as a backend SMT
+solver. Servois begins by performing some pre-processing on the input tran-
+sition system. It checks that the transition system is deterministic. Next, in
+case the transition system is partial, Servois performs the Lift transformation
+(Sec. 4). An example of Lift applied to Counter is in [8].
+Next, Servois automatically generates the predicate language ( PGen) in
+addition to user-provided hints. If the predicate vocabulary is not suﬃciently
+expressive, then the algorithm would not be able to converge on precise com-
+mutativity and non-commutativity conditions (Sec. 5). We generate predicates
+by using terms and operators that appear in the speciﬁcation, and generating
+well-typed atoms not trivially true or false. As we demonstrate in Sec. 7, this
+strategy works well in practice. Intuitively, Pre and Post formulas suﬃce to
+express the footprint of an operation. So, the atoms comprising them are an
+eﬀective vocabulary to express when operations do or do not interfere.
+Predicate selection (Choose). Even though the number of computed pred-
+icates is relatively small, since our algorithm is exponential in number of predi-
+cates it is essential to be able to identify relevant predicates for the algorithm.
+To this end, in addition to ﬁltering trivial predicates, we prioritize predicates
+based on the two counterexamples generated by the validity checks in Refine.
+Predicates that distinguish between the given counter examples are tried ﬁrst
+(call these distinguishing predicates). Choose must return a predicate such that
+χc⇒ H∧p and χnc⇒ H∧¬p. This guarantees progress on both recursive
+calls. When combined with a heuristic to favor less complex atoms, this ensured
+timely termination on our examples. We refer to this as the simple heuristic.
+Though this produced precise conditions, they were not always very concise,
+which is desirable for human understanding, and inspection purposes. We thus
+introduced a new heuristic which signiﬁcantly improves the qualitative aspect
+of our algorithm. We found that doing a lookahead (recurse on each predicate
+one level deep, or poke) and computing the number of distinguishing predicates
+for the two branches as a good indicator of importance of the predicate. More
+precisely, we pick the predicate with lowest sum of remaining number of distin-
+guishing predicates by the two calls. As an aside, those familiar with decision tree
+learning, might see a connection with the notion of entropy gain. This requires
+more calls to the SMT solver at each call, but it cuts down the total number
+of branches to be explored. Also, all individual queries were relatively simple
+for CVC4. The heuristic converges much faster to the relevant predicates, and
+produces smaller, concise conditions.
+7 Case studies
+Common Data-Structures. We applied Servois to Set, HashTable, Accu-
+mulator, Counter, and Stack. The generated commutativity conditions for these
+data structures typically combine multiple theories, such as sets, integers and
+11
+
+=== PDF PAGE 12 ===
+m(¯x) n(¯y) Simple Poke ϕmn (Poke)
+Qs (time) Qs (time)
+Counter
+decrement ⊿ ◁decrement 3 (0.1) 3 (0.1) true
+increment ⊿ decrement 10 (0.3) 34 (0.9)¬(0 = c)
+decrement ⊿ increment 3 (0.1) 3 (0.1) true
+decrement ⊿ ◁reset 2 (0.1) 2 (0.1) false
+decrement ⊿ ◁zero 6 (0.1) 26 (0.6)¬(1 = c)
+increment ⊿ ◁increment 3 (0.1) 3 (0.1) true
+increment ⊿ ◁reset 2 (0.0) 2 (0.1) false
+increment ⊿ ◁zero 10 (0.3) 34 (0.8)¬(0 = c)
+reset ⊿ ◁reset 3 (0.1) 3 (0.1) true
+reset ⊿ ◁zero 9 (0.2) 30 (0.6) 0 = c
+zero ⊿ ◁zero 3 (0.1) 3 (0.1) true
+Acum.
+increase ⊿ ◁increase 3 (0.1) 3 (0.1) true
+increase ⊿ ◁read 13 (0.3) 28 (0.6) c + x1 = c
+read ⊿ ◁read 3 (0.0) 3 (0.0) true
+Set
+add ⊿ ◁add 10 (0.4) 140 (4.4) (y1 = x1∧ y1∈ S)∨¬ (y1 = x1)
+add ⊿ ◁contains 10 (0.4) 122 (3.6) x1∈ S∨ (¬(x1∈ S)∧¬ (y1 = x1))
+add ⊿ ◁getsize 6 (0.2) 31 (0.9) x1∈ S
+add ⊿ ◁remove 6 (0.2) 66 (2.2)¬(y1 = x1)
+contains ⊿ ◁contains 3 (0.1) 3 (0.1) true
+contains ⊿ ◁getsize 3 (0.1) 3 (0.1) true
+contains ⊿ ◁remove 17 (0.5) 160 (4.8) S\{ x1} ={y1}∨ (...∧ y1∈{ x1})∨ ...
+getsize ⊿ ◁getsize 3 (0.1) 3 (0.1) true
+getsize ⊿ ◁remove 13 (0.3) 37 (1.0)¬(y1∈ S)
+remove ⊿ ◁remove 21 (0.7) 192 (6.4) S\{ y1} ={x1}∨ (...∧ y1∈{ x1})∨ ...
+HashT able
+get ⊿ ◁get 3 (0.1) 3 (0.1) true
+get ⊿ ◁haskey 3 (0.1) 3 (0.1) true
+put ⊿ get 13 (0.4) 74 (2.3) (H[x1← x2] = H∧ y1∈ keys)
+∨(¬(H[x1← x2] = H)∧¬ (y1 = x1))
+get ⊿ put 10 (0.3) 48 (1.5) [H[y1] = y2]∨ [¬(H[y1] = y2)∧¬ (y1 = x1)]
+remove ⊿ get 3 (0.1) 3 (0.1) true
+get ⊿ remove 13 (0.4) 40 (1.2)¬(y1 = x1)
+get ⊿ ◁size 3 (0.1) 3 (0.1) true
+haskey ⊿ ◁haskey 3 (0.1) 3 (0.1) true
+haskey ⊿ ◁put 10 (0.3) 52 (1.6) [y1∈ keys]∨ [¬(y1∈ keys)∧¬ (y1 = x1)]
+haskey ⊿ ◁remove 17 (0.5) 44 (1.3) [x1∈ keys∧¬ (y1 = x1)]∨ [¬(x1∈ keys)]
+haskey ⊿ ◁size 3 (0.1) 3 (0.1) true
+put ⊿ ◁put 24 (0.9) 357 (13.5) ...∨ (¬(H[y1] = y2)∧¬ (y1 = x1))
+put ⊿ ◁remove 6 (0.3) 33 (1.2)¬(y1 = x1)
+put ⊿ ◁size 6 (0.2) 23 (0.8) x1∈ keys
+remove ⊿ ◁remove 21 (0.8) 192 (6.9) [keys\{ x1} ={y1}]∨ [...]
+remove ⊿ ◁size 13 (0.4) 37 (1.1)¬(x1∈ keys)
+size ⊿ ◁size 3 (0.1) 3 (0.1) true
+Stack
+clear ⊿ ◁clear 3 (0.1) 3 (0.1) true
+clear ⊿ ◁pop 2 (0.1) 2 (0.1) false
+clear ⊿ ◁push 2 (0.1) 2 (0.1) false
+pop ⊿ ◁pop 6 (0.2) 20 (0.6) nextT oT op = top
+push ⊿ pop 72 (2.1) 115 (3.5)¬(0 = size)∧ top = x1
+pop ⊿ push 34 (0.9) 76 (2.2) y1 = top
+push ⊿ ◁push 13 (0.5) 20 (0.7) y1 = x1
+Fig. 2. Automatically generated commutativity conditions (ϕmn ). Right-moverness (⊿)
+conditions identical for a pair of methods denoted by ⊿ ◁. Qs denotes number of SMT
+queries. Running time in seconds. Longer conditions have been truncated, see [7].
+12
+
+=== PDF PAGE 13 ===
+1 int warrior, warriorGold, warriorBlock, callback result, king, kingBlock;
+2 void enter(int val, int sendr, int bk, int rnd) {
+3 if (val < 50){ send(sendr,val); return; }
+4 warrior = sendr; warriorGold = val; warriorBlock = bk // write global variables
+5 rpc call(”random number generator”, callback,res);
+6 // Another call to enter() can execute while waiting for RPC
+7 function callback(int res RN){
+8 // Most recent writer to warrior now reaps beneﬁt of every callback
+9 if (modFun(warriorBlock) == res RN){
+10 king = warrior; kingBlock = warriorBlock; // winner }}}
+Fig. 3. Simpliﬁed code for BlockKing in a C-like language.
+arrays. We used the quantiﬁer-free integer theory in SMTLIB to encode the ab-
+stract state and contracts for the Counter and Accumulator ADTs. For Set, the
+theory of ﬁnite sets [9] for tracking elements along with integers to track size;
+for HashTable, ﬁnite sets to track keys, and arrays for the HashMap itself. For
+Stack, we observed that for the purpose of pairwise commutativity it is suﬃcient
+to track the behavior of boundedly many top elements. Since two operations can
+at most either pop the top two elements or push two elements, tracking four
+elements is suﬃcient. All evaluation data is available on our website [2].
+Depending on the pair of methods, the number of predicates generated by
+PGen were (count after ﬁltering in parentheses): Counter: 25-25 (12-12), Accu-
+mulator: 1-20 (0-20), Set: 17-55 (17-34), HashTable: 18-36 (6-36), Stack: 41-61
+(41-42). We did not provide any hints to the algorithm for this case study. On
+all our examples, the simple heuristic terminated with precise commutativity
+conditions. In Fig. 2, we give the number of solver queries and total time (in
+paren.) consumed by this heuristic. The experiments were run on a 2.53 GHz
+Intel Core 2 Duo machine with 8 GB RAM. The conditions in Fig.2 are those
+generated by the poke heuristic, and interested reader may compare them with
+the simple heuristic in [7]. On the theoretical side, our Choose implementation
+is fair (satisﬁes condition 2 of Thm. 2, as Lines 9-10 of the algorithm remove
+fromP the predicate being tried). From our experiments we conclude that our
+choice of predicates satisﬁes condition 1 of Thm. 2.
+Although our algorithm is sound, we manually validated the implementation
+of Servois by examining its output and comparing the generated commutativity
+conditions with those reported by prior studies. In the case of Accumulator and
+Counter, our commutativity conditions were identical to those given in [22]. For
+the Set data structure, the work of [22] used a less precise Set abstraction, so we
+instead validated against the conditions of [25]. As for HashTable, we validated
+that our conditions match those by Dimitrov et al. [15].
+The BlockKing Ethereum smart contract. We further validated our ap-
+proach by examining a real-world situation in which non-commutativity opens
+the door for attacks that exploit interleavings. We examined “smart contracts”,
+which are programs written in the Solidity programming language [4] and exe-
+13
+
+=== PDF PAGE 14 ===
+cuted on the Ethereum blockchain [1]. Eliding many details, smart contracts are
+like objects, and blockchain participants can invoke methods on these objects.
+Although the initial intuition is that smart contracts are executed sequentially,
+practitioners and academics [31] are increasingly realizing that the blockchain
+is a concurrent environment due to the fact the execution of one actor’s smart
+contract can be split across multiple blocks, with other actors’ smart contracts
+interleaved. Therefore, the execution model of the blockchain has been compared
+to that of concurrent objects [31]. Unfortunately, many smart contracts are not
+written with this in mind, and attackers can exploit interleavings to their beneﬁt.
+As an example, we study the BlockKing smart contract. Fig. 3 provides a
+simpliﬁcation of its description, as discussed in [31]. This is a simple game in
+which the players—each identiﬁed by an address sendr—participate by making
+calls to BlockKing.enter(), sending money val to the contract. (The grey variables
+are external input that we have lifted to be parameters. bk reﬂects the caller’s
+current block number and rnd is the outcome of a random number generation,
+described shortly.) The variables on Line 1 are globals, writable in any call to
+enter. On Line 3 there is a trivial case when the caller hasn’t put enough value
+into the game, and the money is simply returned. Otherwise, the caller stores
+their address and value into the shared state. A random number is then generated
+and, since this requires complex algorithms, it is done via a remote procedure
+call to a third-party on Line 5, with a callback method provided on Line 7. If the
+randomly generated number is equal to a modulus of the current block number,
+then the caller is the winner, and warrior’s (caller’s) details are stored to king
+and kingBlock on Line 10.
+Since random number generation is done via an RPC, players’ invocations
+of enter can be interleaved. Moreover, these calls all write sendr and val to
+shared variables, so the RPC callback will always roll the dice for whomever
+most recently wrote to warriorBlock. An attacker can use this to leverage other
+players’ investments to increase his/her own chance to win.
+We now explore how Servois can aid a programmer in developing a more
+secure implementation. We observe that, as in traditional parallel programming
+contexts, if smart contracts are commutative then these interleavings are not
+problematic. Otherwise, there is cause for concern. To this end, we translated
+the BlockKing game into Servoisformat (see [8]). Servoistook 1.4s (on machine
+with 2.4 GHz Intel Core i5 processor and 8 GB RAM) and yielded the following
+non-commutativity condition for two calls to enter:
+enter(val1, sendr1, bk1, rnd1)\ˆ⊿◁ enter(val2, sendr2, bk2, rnd2) ⇔
+⋁
+
+
+
+val1≥ 50∧ val2≥ 50∧ sendr1⁄= sendr2
+val1≥ 50∧ val2≥ 50∧ sendr1 = sendr2∧ val1⁄= val2
+val1≥ 50∧ val2≥ 50∧ sendr1 = sendr2∧ val1 = val2∧ bk1⁄= bk2
+This disjunction eﬀectively enumerates cases under which they contract calls do
+not commute. Of particular note is the ﬁrst disjunct. From this ﬁrst disjunct,
+whenever sendr1⁄= sendr2, the calls will not commute. Since in practice sendr1
+will always be diﬀerent from sendr2 (two diﬀerent callers) and val1≥ 50∧ val2≥
+14
+
+=== PDF PAGE 15 ===
+50 is the non-trivial case, the operations will almost never commute. This should
+be immediate cause for concern to the developer.
+A commutative version of BlockKing would mean that there are no interleav-
+ings to be concerned about. Indeed, a simple way to improve commutativity is
+for each player to write their respective sendr and val to distinct shared state,
+perhaps via a hashtable keyed onsendr. To this end, we created a new versionen-
+ter ﬁxed (see [8]). Servois generated the following non-commutativity condition
+after 3.5s.
+enter fixed(val1, sendr1, bk1, rnd1)\ˆ⊿◁ enter fixed(val2, sendr2, bk2, rnd2) iﬀ
+⋁
+
+
+
+val1≥ 50∧ val2≥ 50∧ val1 = val2∧ bk1⁄= bk2∧ sendr1 = sendr2
+val1≥ 50∧ val2≥ 50∧ val1⁄= val2∧ sendr1 = sendr2
+val1≥ 50∧ val2≥ 50∧ md(bk2) = rnd2∧ md(bk1) = rnd1∧ sendr1⁄= sendr2
+In the above non-commutativity condition, md is shorthand for modFun. In the
+ﬁrst two disjuncts above, sendr1 = sendr2 which is, again, a case that will not
+occur in practice. All that remains is the third disjunct wheremd(bk2) = rnd2 and
+md(bk1) = rnd1. This corresponds to the case where both players have won. In
+this case, it is acceptable for the operations to not commute, because whomever
+won more recently will store their address/block to the shared king/kingBlock.
+In summary, if we assume that sendr1⁄= sendr2, the non-commutativity of
+the original version is val1 ≥ 50∨ val2 ≥ 50 (very strong). By contrast, the
+non-commutativity of the ﬁxed version is val1≥ 50∧ val2≥ 50∧ md(bk2) =
+rnd2∧ md(bk1) = rnd1. We have thus demonstrated that the commutativity
+(and non-commutativity) conditions generated by Servois can help developers
+understand the model of interference between two concurrent calls.
+8 Conclusions and future work
+This paper demonstrates that it is possible to automatically generate sound and
+eﬀective commutativity conditions, a task that has so far been done manually
+or without soundness. Our commutativity conditions are applicable in a variety
+of contexts including transactional boosting [19], open nested transactions [29],
+and other non-transactional concurrency paradigms such as race detection [15],
+parallelizing compilers [30,34], and, as we show, robustness of Ethereum smart
+contracts [31]. It has been shown that understanding the commutativity of data-
+structure operations provides a key avenue to improved performance [12] or ease
+of veriﬁcation [24,23].
+This work opens several avenues of future research. For instance, leveraging
+the internal state of the SMT solver (beyond counterexamples) in order to gener-
+ate new predicates [21]; automatically building abstract representation or making
+inferences such as one we made for the stack example; and exploring strategies
+to compute commutativity conditions directly from the program’s code, without
+the need for an intermediate abstract representation [34].
+15
+
+=== PDF PAGE 16 ===
+References
+1. Ethereum. https://ethereum.org/.
+2. Servois homepage. http://cs.nyu.edu/~kshitij/projects/servois.
+3. Servois source code. https://github.com/kbansal/servois.
+4. Solidity programming language. https://solidity.readthedocs.io/en/
+develop/.
+5. M. Abadi and L. Lamport. The existence of reﬁnement mappings. Theoretical
+Computer Science, 82:253–284, May 1991.
+6. F. Aleen and N. Clark. Commutativity analysis for software parallelization: letting
+program transformations see the big picture. In Proceedings of the 14th interna-
+tional conference on Architectural support for programming languages and operating
+systems (ASPLOS-XII), pages 241–252. ACM, 2009.
+7. K. Bansal. Decision Procedures for Finite Sets with Cardinality and Local Theory
+Extensions. PhD thesis, New York University, Jan. 2016.
+8. K. Bansal, E. Koskinen, and O. Tripp. Automatic generation of precise and use-
+ful commutativity conditions (extended version). CoRR, abs/1802.08748, 2018.
+https://arxiv.org/abs/1802.08748.
+9. K. Bansal, A. Reynolds, C. Barrett, and C. Tinelli. A new decision procedure for
+ﬁnite sets and cardinality constraints in SMT. In Proceedings of the 8th Inter-
+national Joint Conference on Automated Reasoning - Volume 9706 , pages 82–98.
+Springer, 2016.
+10. M. Barnett, K. R. M. Leino, and W. Schulte. The spec# programming system:
+An overview. In Proceedings of the 2004 International Conference on Construction
+and Analysis of Safe, Secure, and Interoperable Smart Devices , CASSIS’04, pages
+49–69, 2005.
+11. C. Barrett, C. L. Conway, M. Deters, L. Hadarean, D. Jovanovi´ c, T. King,
+A. Reynolds, and C. Tinelli. CVC4. In G. Gopalakrishnan and S. Qadeer, editors,
+Proceedings of the 23rd International Conference on Computer Aided Veriﬁcation
+(CAV ’11), volume 6806, pages 171–177. Springer, July 2011.
+12. A. T. Clements, M. F. Kaashoek, N. Zeldovich, R. T. Morris, and E. Kohler. The
+scalable commutativity rule: Designing scalable software for multicore processors.
+ACM Trans. Comput. Syst. , 32(4):10, 2015.
+13. B. Cook and E. Koskinen. Making prophecies with decision predicates. In Pro-
+ceedings of the 38th ACM SIGPLAN-SIGACT Symposium on Principles of Pro-
+gramming Languages, POPL 2011, Austin, TX, USA, January 26-28, 2011 , pages
+399–410, 2011.
+14. T. Dickerson, P. Gazzillo, M. Herlihy, and E. Koskinen. Adding concurrency to
+smart contracts. In Proceedings of the ACM Symposium on Principles of Dis-
+tributed Computing, PODC ’17, pages 303–312, New York, NY, USA, 2017. ACM.
+15. D. Dimitrov, V. Raychev, M. T. Vechev, and E. Koskinen. Commutativity race
+detection. In M. F. P. O’Boyle and K. Pingali, editors, ACM SIGPLAN Confer-
+ence on Programming Language Design and Implementation, PLDI ’14, Edinburgh,
+United Kingdom - June 09 - 11, 2014 , page 33. ACM, 2014.
+16. G. W. Ernst and W. F. Ogden. Speciﬁcation of abstract data types in modula.
+ACM Trans. Program. Lang. Syst., 2(4):522–543, Oct. 1980.
+17. L. Flon and J. Misra. A uniﬁed approach to the speciﬁcation and veriﬁcation
+of abstract data types. In Proc. Speciﬁcations of Reliable Software Conf., IEEE
+Computer Society, 1979.
+18. T. Gehr, D. Dimitrov, and M. T. Vechev. Learning commutativity speciﬁcations.
+In Computer Aided Veriﬁcation - 27th International Conference, CAV 2015, San
+Francisco, CA, USA, July 18-24, 2015, Proceedings, Part I , pages 307–323, 2015.
+19. M. Herlihy and E. Koskinen. Transactional boosting: A methodology for highly
+concurrent transactional objects. In Proceedings of the 13th ACM SIGPLAN sym-
+posium on Principles and practice of parallel programming (PPoPP’08) , 2008.
+16
+
+=== PDF PAGE 17 ===
+20. C. A. R. Hoare. Software pioneers. In M. Broy and E. Denert, editors, Software
+Pioneers, chapter Proof of Correctness of Data Representations, pages 385–396.
+Springer-Verlag New York, Inc., New York, NY, USA, 2002.
+21. Y. Hu, C. Barrett, and B. Goldberg. Theory and algorithms for the generation
+and validation of speculative loop optimizations. In Proceedings of the 2nd IEEE
+International Conference on Software Engineering and Formal Methods (SEFM
+’04), pages 281–289. IEEE Computer Society, Sept. 2004.
+22. D. Kim and M. C. Rinard. Veriﬁcation of semantic commutativity conditions and
+inverse operations on linked data structures. In Proceedings of the 32nd ACM SIG-
+PLAN Conference on Programming Language Design and Implementation, PLDI
+2011, pages 528–541. ACM, 2011.
+23. E. Koskinen and M. J. Parkinson. The push/pull model of transactions. In
+ACM SIGPLAN Conference on Programming Language Design and Implemen-
+tation, PLDI ’15, Portland, OR, USA, June, 2015 , 2015.
+24. E. Koskinen, M. J. Parkinson, and M. Herlihy. Coarse-grained transactions.
+In M. V. Hermenegildo and J. Palsberg, editors, Proceedings of the 37th ACM
+SIGPLAN-SIGACT Symposium on Principles of Programming Languages, POPL
+2010, pages 19–30. ACM, 2010.
+25. M. Kulkarni, D. Nguyen, D. Prountzos, X. Sui, and K. Pingali. Exploiting the
+commutativity lattice. In Proceedings of the 32nd ACM SIGPLAN Conference on
+Programming Language Design and Implementation, PLDI 2011 , pages 542–555.
+ACM, 2011.
+26. K. R. M. Leino. Specifying and verifying programs in spec#. In Proceedings of the
+6th International Perspectives of Systems Informatics, Andrei Ershov Memorial
+Conference, PSI 2006, page 20, 2006.
+27. R. J. Lipton. Reduction: a method of proving properties of parallel programs.
+Commun. ACM, 18(12):717–721, 1975.
+28. B. Meyer. Applying ”design by contract”. IEEE Computer, 25(10):40–51, 1992.
+29. Y. Ni, V. Menon, A. Adl-Tabatabai, A. L. Hosking, R. L. Hudson, J. E. B. Moss,
+B. Saha, and T. Shpeisman. Open nesting in software transactional memory. In
+Proceedings of the 12th ACM SIGPLAN Symposium on Principles and Practice of
+Parallel Programming, PPOPP 2007 , pages 68–78. ACM, 2007.
+30. M. C. Rinard and P. C. Diniz. Commutativity analysis: A new analysis technique
+for parallelizing compilers. ACM Transactions on Programming Languages and
+Systems (TOPLAS), 19(6):942–991, November 1997.
+31. I. Sergey and A. Hobor. A concurrent perspective on smart contracts. In 1st
+Workshop on Trusted Smart Contracts , 2017.
+32. A. Solar-Lezama, C. G. Jones, and R. Bod´ ık. Sketching concurrent data structures.
+In Proceedings of the ACM SIGPLAN 2008 Conference on Programming Language
+Design and Implementation PLDI 2008 , pages 136–148, 2008.
+33. O. Tripp, R. Manevich, J. Field, and M. Sagiv. Janus: Exploiting parallelism via
+hindsight. In Proceedings of the 33rd ACM SIGPLAN Conference on Programming
+Language Design and Implementation , PLDI ’12, pages 145–156, New York, NY,
+USA, 2012. ACM.
+34. O. Tripp, G. Yorsh, J. Field, and M. Sagiv. HAWKEYE: eﬀective discovery of
+dataﬂow impediments to parallelization. In Proceedings of the 26th Annual ACM
+SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and
+Applications, OOPSLA 2011 , pages 207–224, 2011.
+35. M. T. Vechev and E. Yahav. Deriving linearizable ﬁne-grained concurrent objects.
+In Proceedings of the ACM SIGPLAN 2008 Conference on Programming Language
+Design and Implementation , pages 125–135, 2008.
+36. M. T. Vechev, E. Yahav, and G. Yorsh. Abstraction-guided synthesis of syn-
+chronization. In Proceedings of the 37th ACM SIGPLAN-SIGACT Symposium on
+Principles of Programming Languages, POPL 2010 , pages 327–338, 2010.
+37. C. Wang, Z. Yang, V. Kahlon, and A. Gupta. Peephole partial order reduction.
+Tools and Algorithms for the Construction and Analysis of Systems, pages 382–396,
+2008.
+17

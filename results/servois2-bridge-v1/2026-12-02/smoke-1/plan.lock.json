@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-12-02T14:54:39.499336+08:00",
+  "scope": "SV1 restricted two-event bridge, not full HC2 or paper reproduction",
+  "versions": {
+    "ocamlc": "4.14.1",
+    "dune": "3.14.0",
+    "menhir": "menhir, version 20231231",
+    "z3": "Z3 version 4.8.12 - 64 bit"
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "executable_sha256": "409258923b45ea6c8384c98770451c591ad013a1a6505582599873082204d462",
+  "seed": 2026120201,
+  "dependency_lock_sha256": "e8b48f08f725cd06cba53fe251ba92d84e6b6132bb81cdab48496eadc1481a90",
+  "compatibility": {
+    "path": "src/provers.ml",
+    "before": "5ca0a326dae5dce8e8e3b4be2c3386c0f12922ef6f6b6d53a08c7751684c12a9",
+    "after": "405138e15ebe1132363be070b6110b81620c60fb5e148bc1d5ce8a804771e1cc",
+    "change": "Only first Z3 executable path points to workspace sysroot"
+  },
+  "timing": "process-inclusive wall time; excludes offline references; no cross-environment speed ratio"
+}

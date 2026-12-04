@@ -1,0 +1,1 @@
+{"traceback":"Traceback (most recent call last):\n  File \"C:\\Users\\control\\Desktop\\Blender-Plugin-project\\experiments\\float-boundary-v1\\run.py\", line 87, in main\n    assert proc.returncode == 0, (version, mode, proc.returncode)\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('5.2.3', 'run', 7)\n"}

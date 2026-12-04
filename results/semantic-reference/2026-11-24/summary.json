@@ -1,0 +1,45 @@
+{
+  "experiment": "SR1-v1",
+  "run_at": "2026-11-24T16:17:07.940613+08:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cases": 2806,
+  "manual_labels_passed": 26,
+  "corpora": {
+    "manual": 26,
+    "finite": 2780
+  },
+  "reference_statuses": {
+    "SAFE": 1513,
+    "CONFLICT": 1289,
+    "INVALID": 2,
+    "UNKNOWN": 2
+  },
+  "candidate_order_outcomes": {
+    "accepted_safe": 2284,
+    "rejected_conflict": 2614,
+    "over_coordination": 746
+  },
+  "generator": {
+    "initial_states": 12,
+    "valid_operations": 248,
+    "individually_invalid_operations": 64
+  },
+  "records_sha256": "e4f8dac117d4a4de529f4a0bef323b18a7aba29f4b67c608bed3a34b565cd2e7",
+  "input_hashes": {
+    "experiments/semantic-reference/CONTRACT.md": "3a478f744c3f38f2120205849e0053fe833b22207815813638c307c8f0177f67",
+    "experiments/semantic-reference/reference.py": "f053d60a31f28357e4c565d5860c6833ecdc67fc0a7d44e94efbcb62a166b5c4",
+    "experiments/semantic-reference/cases.py": "298e7caaa7ccf7074dec7fe366c7f6a533edc7df60101fd983ac84b8c07572c3",
+    "experiments/semantic-reference/run.py": "d8fb626740dd806940282330c9a5fb24c9a3731711b9d644ee3fece9e1d49079",
+    "experiments/semantic-reference/test_reference.py": "c4ba61f87ab924d5e164eec7efecba8ee0c00003109bcb285dce949ce2e84702",
+    "plugin/co_design/core.py": "7f4fd181543c836d5305fce6ca6b59148b5669bc56e35bc009e3dce8623cf76d"
+  },
+  "limits": [
+    "SR1 snapshot-effect contract only",
+    "shared-base groups only",
+    "finite corpus, no proof",
+    "no Blender/network execution",
+    "exact small-integer comparison, no floating-point generalization"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "verified_at": "2026-11-18T16:49:51+08:00",
+  "status": "pass",
+  "document_pages": 7,
+  "contents": {
+    "main_pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "compressed_pages": [
+      5,
+      6
+    ],
+    "rehearsal_page": 7,
+    "main_slides": 13,
+    "spoken_adjacent_transitions": 12
+  },
+  "checks": {
+    "docx_pdf_markdown_match": true,
+    "all_final_pages_visually_reviewed": true,
+    "source_docx_and_pptx_unchanged": true,
+    "preserved_package_parts": true,
+    "final_pages_unchanged_after_title_border_fix": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "timing": {
+    "main": {
+      "han_characters": 1576,
+      "latin_number_tokens": 36,
+      "weighted_units": 1640,
+      "assumed_units_per_minute": 250,
+      "pause_seconds": 20,
+      "estimated_seconds": 413.6,
+      "planned_seconds": 400
+    },
+    "short": {
+      "han_characters": 963,
+      "latin_number_tokens": 27,
+      "weighted_units": 1012,
+      "assumed_units_per_minute": 215,
+      "pause_seconds": 20,
+      "estimated_seconds": 302.4,
+      "planned_seconds": 300
+    }
+  },
+  "files": {
+    "README.md": {
+      "sha256": "edb52dd2736d4cfb659d057d14bf1419e834fde8baac70dd3666de29d10dca96",
+      "bytes": 1327
+    },
+    "杨念-开题答辩讲稿-连贯口述版-v4.docx": {
+      "sha256": "96a5983ac817fd97fc4fdd2ca72c7e816f73a6b04bd77713e014cc9f3b812688",
+      "bytes": 45923
+    },
+    "讲稿正文-v4.md": {
+      "sha256": "0a024733322629c66b9885b8f72aa21ae030ff7ffe9a619e58871a847c29c2dd",
+      "bytes": 11157
+    }
+  },
+  "scope": "Companion script rewrite only. Existing v3 slide design and PowerPoint notes were not edited.",
+  "review_method": "Whole-script and adjacent-slide reading, factual comparison with v3 material, local Office-compatible COM PDF export and final seven-page visual inspection.",
+  "limits": [
+    "Timing is estimated, not measured from the user.",
+    "No independent audience comprehension study was performed.",
+    "No new research experiment or novelty verification was performed."
+  ]
+}

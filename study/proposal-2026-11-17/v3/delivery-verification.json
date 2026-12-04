@@ -1,0 +1,192 @@
+{
+  "verified_at": "2026-11-17T18:10:36+08:00",
+  "status": "pass",
+  "files": {
+    "README.md": {
+      "bytes": 2938,
+      "sha256": "5094aabe209b56e1bc2f32518961d929b69fbe7b247cebf8902e8e9d812ff30b"
+    },
+    "报告新增内容与源码定位.md": {
+      "bytes": 8613,
+      "sha256": "d76ae6c6e2c52ffa0550faa768d8fa62618dbecbfc5ee4a20b6a4bf0f7f93eab"
+    },
+    "杨念-专业学位硕士开题报告-导师要求修订版-v3.docx": {
+      "bytes": 196189,
+      "sha256": "0697b3bec6357f96c873648ab3a1543a9ac66888b3cac16e12ba7702dbab3ca0"
+    },
+    "杨念-开题答辩-导师要求修订版-v3.pptx": {
+      "bytes": 4556773,
+      "sha256": "e167d3099c0d037c4a421e061fc1076ebc5a491739ab35f7941503f06fe4532a"
+    },
+    "杨念-开题答辩配套讲稿-导师要求修订版-v3.docx": {
+      "bytes": 48205,
+      "sha256": "47645fb5ad178d2960966dc32e7aa2cda146396a42b350846b5cc4408738f997"
+    },
+    "答辩逐页讲稿-v3.md": {
+      "bytes": 14806,
+      "sha256": "7b4d710fae62dd61d96e7e5969da9458afaa34bbc4ae7c41f42a62d060f0dc95"
+    }
+  },
+  "presentation": {
+    "slides": 20,
+    "main_slides": 13,
+    "hidden_slides": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "notes_matched_slides": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "native_tables": 13,
+    "suggested_seconds": 390,
+    "compressed_seconds": 300,
+    "original_screenshots_embedded_unchanged": true,
+    "artifact_validation": ".research\\proposal-v3-build\\pptx-validation.json"
+  },
+  "documents": {
+    "report_pages": 22,
+    "script_pages": 9,
+    "new_report_paragraphs": 15,
+    "report_changed_parts": [
+      "word/document.xml"
+    ],
+    "school_cover_review_and_section_geometry_preserved": true,
+    "main_and_compressed_script_matched": true,
+    "questions": 11
+  },
+  "visual_review": {
+    "report_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "script_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "slides_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "native_slide_exports": 20,
+    "slide_export_size": [
+      1280,
+      720
+    ],
+    "observed_layout_blockers": 0,
+    "renderer": "Artifact Session plus local Office-compatible COM; documents via local Office-compatible COM and Poppler"
+  },
+  "source_verification": {
+    "multi_user_head": "74c20b5cbc7a89b80fc55fcc28dbc4b78745a169",
+    "worktree_clean": true,
+    "wheel_sha256": "4a4097920c199d7a81b97839e92bf77f1407f83cf45871bbb58ed66f5b01dd81",
+    "wheel_member_hashes_equal_to_unpacked": {
+      "replication/__init__.py": "49192e438a4df587aff877d2733f5dd7c569c4db3e2fe645b813e5ef15b35bdb",
+      "replication/constants.py": "843e4af13e9310d3c32eb800c365f58ecb208938a934dad057466b82112d394d",
+      "replication/exception.py": "53e146e36442a34431cfd4222a0ec264ea04bb489e41b10a80c9c9b9bbb0633b",
+      "replication/interface.py": "2c57231e4be203a665bef7db9383b08faf9b89eec9d61299023dd66a6d47c557",
+      "replication/net.py": "105015c364ee2749be86f8f43575439061e8eb6ff47f2f35a88c66588fc02bc7",
+      "replication/objects.py": "aaa25181fda07d1cd0cede60536574493fa0bc7f52f7f3186bdaaa9ffab29d65",
+      "replication/porcelain.py": "64c8af0e0b8f48c15ab5f89680aab85d13eec39f06798f140f76d5f8d2d74775",
+      "replication/protocol.py": "ea590bca8129b3c6b7f25cb3f1c7f3c8d1c538bcd8a966742e596e4420f3e0a1",
+      "replication/repository.py": "160a0951b394b5cc88c21d767764e576d4f2af6e5c59fa90093217fce96bb159",
+      "replication/server.py": "689c0431d6a1a9a6f42e312694c42a303b912cb6a92b3bf3f5bc3bc8c0c4ef36",
+      "replication/ttl.py": "c9bd68c2c3e4f55b46a4cda8a0d21c97a6134997d3b7b6c66ea4478241f2c274",
+      "replication/utils.py": "861a0ac6bacdf707518eaac289b1eff889b7b6abe51cf056f2e597dd53fc54dc",
+      "replication/net/__init__.py": "8ec8de8cd78e3e9e992300c60b15c4c163cccda2e59d4a4d9ca3e2603023a430"
+    },
+    "referenced_source_hashes": {
+      "references/dependencies/replication-0.10.3/replication/interface.py": "2c57231e4be203a665bef7db9383b08faf9b89eec9d61299023dd66a6d47c557",
+      "references/dependencies/replication-0.10.3/replication/net/__init__.py": "8ec8de8cd78e3e9e992300c60b15c4c163cccda2e59d4a4d9ca3e2603023a430",
+      "references/dependencies/replication-0.10.3/replication/objects.py": "aaa25181fda07d1cd0cede60536574493fa0bc7f52f7f3186bdaaa9ffab29d65",
+      "references/dependencies/replication-0.10.3/replication/porcelain.py": "64c8af0e0b8f48c15ab5f89680aab85d13eec39f06798f140f76d5f8d2d74775",
+      "references/dependencies/replication-0.10.3/replication/protocol.py": "ea590bca8129b3c6b7f25cb3f1c7f3c8d1c538bcd8a966742e596e4420f3e0a1",
+      "references/dependencies/replication-0.10.3/replication/repository.py": "160a0951b394b5cc88c21d767764e576d4f2af6e5c59fa90093217fce96bb159",
+      "references/dependencies/replication-0.10.3/replication/server.py": "689c0431d6a1a9a6f42e312694c42a303b912cb6a92b3bf3f5bc3bc8c0c4ef36",
+      "references/plugins/multi-user/multi_user/bl_types/__init__.py": "4d7aea54e086b19a42291c72fe9cf3574cc5715e902b4d94100c33798a16faf8",
+      "references/plugins/multi-user/multi_user/bl_types/bl_object.py": "a30c45e92a248ba9c2f4ba50c10c26a6118542305912d7bfe2dc6ff8502dab40",
+      "references/plugins/multi-user/multi_user/handlers.py": "741a28d12cc1714cfa900024ae0dfc77b1fb8b281c9954f9b38f4d26cecf056c",
+      "references/plugins/multi-user/multi_user/operators.py": "e944d1c8e29e8a5fd7ac06861d27b85fc6e0362213e67c390961ac5adab9d4e2",
+      "references/plugins/multi-user/multi_user/timers.py": "652a798f7288ca5cd859174698487e73de4f1f47ceaf28fd8f2a7357a36c2522"
+    }
+  },
+  "original_files_unchanged": {
+    "study\\proposal-2026-11-17\\杨念-专业学位硕士开题报告.docx": "837854cbd121c3aa102545be79a088ed22e056a5469d5f690bff2987d31bdc0a",
+    "study\\proposal-2026-11-17\\v2\\杨念-开题答辩-优化版-v2.pptx": "f67d258c071e90b332b21d240f3f17f7c5661c5e112eb22f0b0512923ada5692",
+    "study\\proposal-2026-11-17\\v2\\杨念-开题答辩配套讲稿-v2.docx": "b1dfc0254bf31a491b0b639e3f010a93d51064ace8915b1fcf64473595b6b69a"
+  },
+  "limits": [
+    "No plugin code changed or new research experiments executed.",
+    "COM application vendor not independently established; no claim of native Microsoft PowerPoint acceptance.",
+    "No personal timed rehearsal or presentation-room projector check.",
+    "Standard document renderer lacked LibreOffice; local COM export and rendered page review used instead."
+  ]
+}

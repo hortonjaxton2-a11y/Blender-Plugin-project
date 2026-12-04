@@ -1,0 +1,1 @@
+{"aborted_scenario_version_pairs":4,"client_checks":48,"committed_scenario_version_pairs":12,"native_committed_steps":78,"scenario_version_pairs":16,"status":"pass","versions":[{"alice":"4.5.15 LTS","bob":"4.5.15 LTS","charlie":"4.5.15 LTS"},{"alice":"5.2.3 LTS","bob":"5.2.3 LTS","charlie":"5.2.3 LTS"}]}

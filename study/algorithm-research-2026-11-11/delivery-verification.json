@@ -1,0 +1,101 @@
+{
+  "checked_at_utc": "2026-11-11T10:12:32.679659+00:00",
+  "report_revision": "v2 functional Maya scope correction",
+  "pdf": {
+    "pages": 19,
+    "bookmarks": 12,
+    "link_annotations": 42,
+    "nonempty_pages": true,
+    "replacement_character_absent": true,
+    "rendered_pages": 19,
+    "render_directory": "C:\\Users\\control\\Desktop\\Blender-Plugin-project\\tmp\\algorithm-research-20261111-v2"
+  },
+  "evidence": {
+    "repositories_clean": 9,
+    "original_source_hashes_matched": 38,
+    "new_source_hashes_matched": 7,
+    "original_manifest_unchanged": true,
+    "fixed_commit_source_links_checked": 24,
+    "prior_test_artifacts_unchanged": true,
+    "upstream_tests_passed_in_v1": 7,
+    "controlled_probes_passed_in_v1": 3,
+    "new_runtime_tests": 0
+  },
+  "visual_review": {
+    "contact_sheet_pages": "1-19",
+    "full_page_samples": [
+      8,
+      9,
+      11,
+      17
+    ],
+    "result": "Chinese text, tables, source citations and footers readable; no clipping observed."
+  },
+  "scope_limits": [
+    "No Maya host execution",
+    "No Omniverse Maya Connector or BeeHive product installed",
+    "Omniverse code is a historical generic SDK sample, not Maya Connector source",
+    "No newly executed concurrent network test",
+    "No closed-source conflict algorithm inferred",
+    "CoMaya lineage is not an inclusion requirement",
+    "Candidate algorithm not implemented or proved"
+  ],
+  "deliverable_files": {
+    "aesel-repos.json": {
+      "sha256": "4cb05e832cef117e2cbb2502e1b4b554c38235c544825d8a01117f053d566347",
+      "bytes": 7434
+    },
+    "crosscoop-upstream-tests.txt": {
+      "sha256": "3c2fbfd4362c391fbdd967a30236367bb0841ba8874be149352fdf4af24be39f",
+      "bytes": 789
+    },
+    "filmakademie-repos.json": {
+      "sha256": "185b55fd8075e2512a8d61f2a2a676403e7582d32a1f48773991b1020249024c",
+      "bytes": 4144
+    },
+    "github-search-extra.json": {
+      "sha256": "0f567b91fe5eb097f72eaaf73a15ef0bc5ce4dd678ee74219087d2b15d581bc1",
+      "bytes": 13324
+    },
+    "github-search-maya-functional-extra.json": {
+      "sha256": "9216ddcc8b49881d45ef692a7aabc1d7c66df8d6dd91637c2cef6a4c93248453",
+      "bytes": 117152
+    },
+    "github-search-maya-functional.json": {
+      "sha256": "c2dd176134421af674bb2f12dbeb86d5c8caef42422ab3ed9ef8d8273ea7625b",
+      "bytes": 20834
+    },
+    "github-search.json": {
+      "sha256": "2a644a5070b5e4301668ec088c186e541a9e1bb653fd113c3789ecfb68444f74",
+      "bytes": 34411
+    },
+    "maya-functional-sources.json": {
+      "sha256": "e1e4d558fd137b7ede4ef6b2261f934d125503edf7fae5226901d86b98fde87f",
+      "bytes": 7108
+    },
+    "mechanism-probes.json": {
+      "sha256": "39536f7a27c37caab40fd4ba69c18257a027747fe2e80be9c4764858848eaa40",
+      "bytes": 1901
+    },
+    "probe_mechanisms.py": {
+      "sha256": "f9ca461575b47fbe5d5e83bdf6d068068ccd68926d9f58a7ca0fd8ae72615d82",
+      "bytes": 3966
+    },
+    "README.md": {
+      "sha256": "795cf1a8c5ff2b50c8ee4d0b4777dae05280ccd9965fb6258b3b02d986b7c31a",
+      "bytes": 3456
+    },
+    "source-manifest.json": {
+      "sha256": "2c0d10511a299536eaab3ea31d19ada07ae580d2842cb517a55099a797006db5",
+      "bytes": 9523
+    },
+    "算法研究报告.md": {
+      "sha256": "58534c88e3d5005c22db7eb34a60eb8ffb899fca063392b5c4c7ebdd7988200e",
+      "bytes": 60877
+    },
+    "算法研究报告.pdf": {
+      "sha256": "7f6a998215580ef46714ba4f149a6e6d4417233b01bfbbc9000724857e143f64",
+      "bytes": 354377
+    }
+  }
+}

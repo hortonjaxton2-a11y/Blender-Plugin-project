@@ -1,0 +1,3 @@
+# Optional: only for drawing SDG/DG figures and P08 timing charts.
+# Install with: python -m pip install -r study/env/requirements-plot.txt
+matplotlib>=3.9,<4

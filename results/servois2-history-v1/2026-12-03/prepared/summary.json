@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "unique_inputs": 116,
+  "origins": {
+    "nh1_order": 75,
+    "manual": 18,
+    "generated": 23
+  },
+  "statuses": {
+    "SAFE": 71,
+    "CONFLICT": 45
+  },
+  "guarded": 11,
+  "root_queries": 9,
+  "supported_root_queries": 8,
+  "catalog_attempts": 272,
+  "catalog_representatives": 75,
+  "prefixes": 725,
+  "generations": 365,
+  "expected_author_calls": 715,
+  "ablation_cases": 4,
+  "scope": "Independent local symbolic preflight; zero author calls"
+}

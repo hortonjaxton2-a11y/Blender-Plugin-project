@@ -1,0 +1,418 @@
+{
+  "status": "pass",
+  "binary": "D:\\Blender\\blender-4.5.15-windows-x64\\blender.exe",
+  "binary_sha256": "935e4bed28e51d08b8e1fbcc31dcccc000cc1c3dd065d82dcb1da813e75db795",
+  "versions": {
+    "bob": "4.5.15 LTS",
+    "alice": "4.5.15 LTS"
+  },
+  "cases": [
+    {
+      "case": "cancel_unbind",
+      "status": "SAFE",
+      "schedule": "fragment",
+      "method": "R2_invariant_unbind",
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 1,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 2.0,
+            "b": 4.0,
+            "d": 0.0,
+            "t": 0.0,
+            "z": 0.0
+          },
+          "applied": [
+            1
+          ],
+          "case": "cancel_unbind",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 4.0,
+            "d": 0.0,
+            "t": 0.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "d": [
+              "t"
+            ],
+            "t": [],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 1,
+          "status": "SAFE",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 2.0,
+            "b": 4.0,
+            "d": 0.0,
+            "t": 0.0,
+            "z": 0.0
+          },
+          "applied": [
+            1
+          ],
+          "case": "cancel_unbind",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 4.0,
+            "d": 0.0,
+            "t": 0.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "d": [
+              "t"
+            ],
+            "t": [],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 1,
+          "status": "SAFE",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "control_conflict",
+      "status": "CONFLICT",
+      "schedule": "normal",
+      "method": "R3_joint_values",
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 0,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 2.0,
+            "b": 3.0,
+            "c": -1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "control_conflict",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 3.0,
+            "c": -1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [
+              "c",
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "CONFLICT",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 2.0,
+            "b": 3.0,
+            "c": -1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "control_conflict",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 3.0,
+            "c": -1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [
+              "c",
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "CONFLICT",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "inactive_parallel",
+      "status": "SAFE",
+      "schedule": "reorder",
+      "method": "R3_joint_values",
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 2,
+      "clients": {
+        "alice": {
+          "actual": {
+            "a": 8.0,
+            "b": 9.0,
+            "c": -1.0,
+            "t": 8.0,
+            "z": 9.0
+          },
+          "applied": [
+            1,
+            2
+          ],
+          "case": "inactive_parallel",
+          "duplicate_commits": 1,
+          "event": "checked",
+          "expected": {
+            "a": 8.0,
+            "b": 9.0,
+            "c": -1.0,
+            "t": 8.0,
+            "z": 9.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [
+              "c",
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 2,
+          "status": "SAFE",
+          "type": "checked"
+        },
+        "bob": {
+          "actual": {
+            "a": 8.0,
+            "b": 9.0,
+            "c": -1.0,
+            "t": 8.0,
+            "z": 9.0
+          },
+          "applied": [
+            1,
+            2
+          ],
+          "case": "inactive_parallel",
+          "duplicate_commits": 1,
+          "event": "checked",
+          "expected": {
+            "a": 8.0,
+            "b": 9.0,
+            "c": -1.0,
+            "t": 8.0,
+            "z": 9.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [
+              "c",
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 2,
+          "status": "SAFE",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "reconnect_after_commit",
+      "status": "SAFE",
+      "schedule": "reconnect",
+      "method": "R2_invariant_unbind",
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 2,
+      "clients": {
+        "bob": {
+          "actual": {
+            "a": 2.0,
+            "b": 2.0,
+            "c": 1.0,
+            "t": 2.0,
+            "z": 9.0
+          },
+          "applied": [
+            "snapshot:2"
+          ],
+          "case": "reconnect_after_commit",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 2.0,
+            "c": 1.0,
+            "t": 2.0,
+            "z": 9.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 2,
+          "status": "SAFE",
+          "type": "checked"
+        },
+        "alice": {
+          "actual": {
+            "a": 2.0,
+            "b": 2.0,
+            "c": 1.0,
+            "t": 2.0,
+            "z": 9.0
+          },
+          "applied": [
+            "snapshot:2"
+          ],
+          "case": "reconnect_after_commit",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 2.0,
+            "c": 1.0,
+            "t": 2.0,
+            "z": 9.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [],
+            "z": []
+          },
+          "retained_proposal": false,
+          "revision": 2,
+          "status": "SAFE",
+          "type": "checked"
+        }
+      }
+    },
+    {
+      "case": "stale_context",
+      "status": "UNKNOWN",
+      "schedule": "normal",
+      "method": null,
+      "duplicate_proposals_ignored": 1,
+      "final_revision": 0,
+      "clients": {
+        "bob": {
+          "actual": {
+            "a": 2.0,
+            "b": 3.0,
+            "c": -1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "stale_context",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 3.0,
+            "c": -1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [
+              "c",
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "UNKNOWN",
+          "type": "checked"
+        },
+        "alice": {
+          "actual": {
+            "a": 2.0,
+            "b": 3.0,
+            "c": -1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "applied": [],
+          "case": "stale_context",
+          "duplicate_commits": 0,
+          "event": "checked",
+          "expected": {
+            "a": 2.0,
+            "b": 3.0,
+            "c": -1.0,
+            "t": 2.0,
+            "z": 0.0
+          },
+          "native_driver_sources": {
+            "a": [],
+            "b": [],
+            "c": [],
+            "t": [
+              "c",
+              "a",
+              "b"
+            ],
+            "z": []
+          },
+          "retained_proposal": true,
+          "revision": 0,
+          "status": "UNKNOWN",
+          "type": "checked"
+        }
+      }
+    }
+  ],
+  "exit_codes": {
+    "alice": 0,
+    "bob": 0
+  },
+  "transport": "localhost TCP; application-level injected schedules"
+}

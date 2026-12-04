@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "stage": "before author invocation",
+  "error": "KeyError: 'tools/servois2-runtime-v1/build/servois2/src/_build/default/run.exe'",
+  "cause": "Executable hash is in the frozen runtime-verification.json, not directly in artifacts.",
+  "author_calls": 0
+}

@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "stage": "post-comparison attribution assertion",
+  "assertion": "control_flags['different_live_values']['c10_exclusion']",
+  "observed_certificate": "different_free_assignments_before_binding",
+  "meaning": "The existing OC1 rule handled the control before C10. Expecting a new-rule hit was incorrect; decision/reference comparisons had already completed.",
+  "saved_plan_inputs": 36,
+  "saved_plan_uses": 120,
+  "correction": "Preserve input cases, algorithms and observed traces; correct only attribution assertion and revalidate in validated-final."
+}

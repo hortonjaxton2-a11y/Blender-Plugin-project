@@ -1,0 +1,47 @@
+{
+  "verified_at_utc": "2026-11-13T06:09:15.071118+00:00",
+  "package_sha256": "46fefc5c7f871b02036dec9b532c5707a95d0c685830fb7448fc93c601baef78",
+  "source_files": {
+    "__init__.py": "811c33839b010c86b2ce4af95dcd6866555d67ca355adf414dd533f0b42f63d4",
+    "core.py": "7f4fd181543c836d5305fce6ca6b59148b5669bc56e35bc009e3dce8623cf76d",
+    "session.py": "3b1ebd75e780f9783e01687ddf545f9e3768e5950e21e1fc2aa5aec035cda605",
+    "transport.py": "4c53ddc03399bcc009359f74acf2df8c359a265f96be5ecc53a9e69b9e5d2f22"
+  },
+  "matches": [
+    "source",
+    "zip",
+    "two integration installations",
+    "two GUI installations"
+  ],
+  "core_test_count": 17,
+  "integration": {
+    "ok": true,
+    "checks": [
+      "two_real_hosts_connected",
+      "create_and_preserve_unshared_scene",
+      "concurrent_independent_axes_merge",
+      "same_field_conflict_preserved_and_explicit_retry",
+      "whole_mesh_edit_propagates",
+      "affine_dependency_evaluates_in_both_hosts",
+      "float32_dependency_has_no_feedback_loop",
+      "zero_weight_preserves_independent_edits",
+      "historical_dependency_conflict_and_accept_remote",
+      "delete_propagates",
+      "reconnect_snapshot_with_local_blend_backup",
+      "packaged_addon_disable_and_clean_host_exit"
+    ],
+    "versions": [
+      {
+        "version": "4.5.15 LTS",
+        "pid": 24016
+      },
+      {
+        "version": "5.2.3 LTS",
+        "pid": 25640
+      }
+    ],
+    "final_revision": 19,
+    "scope": "real TCP + two Blender hosts; not a formal proof or benchmark"
+  },
+  "scope": "Checks existing execution records and identical bytes; does not rerun tests."
+}

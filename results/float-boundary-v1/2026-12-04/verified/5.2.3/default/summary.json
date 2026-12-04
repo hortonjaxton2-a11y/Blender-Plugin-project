@@ -1,0 +1,1 @@
+{"accepted":0,"affine_max_output_error":{"$q":[373,56448]},"all_bounds_cover":false,"all_f32_equal":true,"all_simple":true,"bounds_failures":13,"branch_mismatch":48,"cases":363,"max_object_error":{"$q":[114644307,58720256]},"max_output_error":{"$q":[114644307,58720256]},"numeric_guard":0,"objects":4476,"output_over_epsilon":60,"reopened":8,"unsupported_mapping":363}

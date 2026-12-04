@@ -1,0 +1,864 @@
+=== PDF PAGE 1 ===
+Better Predicates and Heuristics
+for Improved Commutativity Synthesis
+Adam Chen 1(B) ,P a r i s aF a t h o l o l u m i1 ,M i h a iN i c o l a1 ,J a r e dP i n c u s2 ,
+Tegan Brennan1 ,a n dE r i cK o s k i n e n1
+1 Stevens Institute of Technology, Hoboken, NJ, USA
+{achen19,pfathol1,lnicola,tbrenna5,ekoskine}@stevens.edu
+2 Boston University, Boston, MA, USA
+pincus@bu.edu
+Abstract. Code commutativity has increasingly many applications
+including proof methodologies for concurrency, reductions, automated
+parallelization, distributed systems and blockchain smart contracts.
+While there has been some work on automatically generating commu-
+tativity conditions through abstraction reﬁnement, the performance of
+such reﬁnement algorithms critically depends on (i) the universe of pred-
+icates and (ii) the choice of the next predicate during search, and thus
+far this has not been examined in detail.
+In this paper, we improve commutativity synthesis by addressing
+these under-explored requirements. We prune the universe of predicates
+through a combination of better predicate generation, new ap r i o r isyn-
+tactic ﬁltering, and through dynamic reduction of the search space. We
+also present new predicate selection heuristics: one based on look-ahead,
+and one that utilizes model counting to greedily cover the search space.
+Our work is embodied in the new commutativity synthesis tool Ser-
+vois2,ag e n e r a t i o n a li m p r o v e m e n to v e rt h es t a t e - o f - t h e - a r tt o o lServois.
+Servois2 is implemented in a faster language and has support for CVC5
+and Z3. We contribute new, non-trivial commutativity benchmarks. All
+of the new features in Servois2 are shown to either increase performance
+(geomean 3 .58× speedup) or simplify the conditions generated, when
+compared against Servois. We also show that our look-ahead heuristic
+leads to better scaling with respect to the number of predicates.
+1I n t r o d u c t i o n
+Commutativity of data structure methods and program code applies to a
+wide variety of contexts, ranging from proof methodologies for concurrency
+(e.g. Siever [1], CIVL [ 2], Anchor [ 3]) to exploiting multicore ( e.g. parallelizing
+compilers [ 4], transactional memory [ 5] declarative programming [ 6,7], scalable
+systems [ 8]) to distributed systems ( e.g. CRDTs [ 9]a n db l o c k c h a i n[10,11]).
+Accordingly, there have been a variety of techniques and tools for reason-
+ing about commutativity, including program analysis [ 4], sampling [ 12], random
+interpretation [ 13], and abstract interpretation [ 11]. A recent workshop 1 exem-
+pliﬁes the rising interest in commutativity.
+1 https://pldi22.sigplan.org/home/cora-2022.
+c© The Author(s), under exclusive license to Springer Nature Switzerland AG 2023
+´E. Andr´ea n dJ .S u n( E d s . ) :A T V A2 0 2 3 ,L N C S1 4 2 1 6 ,p p .9 3 – 1 1 3 ,2 0 2 3 .
+https://doi.org/10.1007/978-3-031-45332-8_5
+
+=== PDF PAGE 2 ===
+94 A. Chen et al.
+In many contexts program code does not always commute, and it is therefore
+helpful to specify the conditions under which code commutes. In a hashtable,
+for example, inserting key k commutes with removing key k′ only when k ⁄= k′.
+Bansal et al. [14,15]i n t r o d u c e da na b s t r a c t i o n - r e ﬁ n e m e n tm e t h o df o ra u t o m a t -
+ically synthesizing such commutativity conditions. The idea is to recursively
+test the logical space using an SMT solver, accumulating conditions that imply
+commutativity or non-commutativity in disjunctive normal form. While the
+authors provided a proof-of-concept abstraction-reﬁnement algorithm, they did
+not explore deeper performance considerations including more aggressive search
+heuristics, semantic predicate treatment, model counting optimizations, scala-
+bility, etc.
+This paper focuses on how commutativity condition reﬁnement can be
+improved by addressing the key search parameters. By addressing these per-
+formance considerations, we improve speed and scalability, as well as quality of
+outputted conditions. We encapsulate our results in a new tool that is a gener-
+ation improvement in synthesizing commutativity conditions.
+Contributions. Our work improves the state-of-the-art in the following ways:
+1. Predicate semantics (Sect. 3). In the state of the art, predicates must be
+built by manually writing terms, and are then mildly ﬁltered and used with-
+out any information as to how one predicate relates to another. Reﬁnement is
+exponential in the number of predicates so it is important to focus on impor-
+tant predicates. To that end, we improve the treatment of predicates by both
+syntactically and then semantically ﬁltering redundant predicates. We next
+show how the information from ﬁltering can be used to construct a lattice of
+predicates, ordered by implication, and use this lattice to better ﬁlter predi-
+cates and prune the state space during search. We also automatically extract
+terms from the input problem’s pre/post relations.
+2. Search heuristics (Sect. 4). A key step in the algorithm is choosing the
+next predicate to divide the search space. We implement two new heuristics:
+– poke2:An e wp r e d i c a t es e l e c t i o nh e u r i s t i cw h i c ha v o i d sr e d u n d a n tS M T
+work, while also using the information obtained more directly. Conse-
+quently, it performs at most half as many SMT queries, if not fewer, than
+Servois’s original implementation.
+– mcMax: A heuristic that employs model counting to more quickly cover
+the search space. Model counting is the problem of computing the num-
+ber of models ( i.e. distinct assignments to variables) that satisfy a given
+predicate [16]. As many predicates have inﬁnitely many solutions, model-
+counting constraint solvers return the number of solutions for a given
+predicate within a given bound [ 17,18]. The mcMax heuristic takes a quan-
+titative approach to predicate selection by leveraging model-counting
+to greedily pick predicates based on the largest covering of the state
+space, making choices based on approximate ﬁnite-domain information,
+yet maintaining soundness of the overall inﬁnite-domain algorithm.
+3. New implementation and pragmatic concerns (Sect. 5). We implemented
+Servois2 in OCaml, exploiting the expected performance beneﬁts of OCaml
+
+=== PDF PAGE 3 ===
+Better Predicates and Heuristics 95
+over Python. Our implementation is parametric on SMT solver, now support-
+ing CVC4, CVC5 and Z3. We therefore inherit the expanded theory support,
+expanding the domains in which commute conditions can be synthesized.
+Servois2 can now, for example, synthesize commute conditions for Strings
+operations like hasChar and concat. We also support interruption, emitting
+as o u n db u ti n c o m p l e t ec o n d i t i o n ,a l l o w i n gServois2 to be used in a larger
+variety of new settings. Finally, Servois2 has a more well-deﬁned API (as
+an OCaml type), allowing one to use it as a library. Servois2 is publicly
+available at: github.com/veracity-lang/servois2. The artifact, which con-
+tains a copy of the code, is available at: https://www.doi.org/10.5281/zenodo.
+7935263.
+4. Evaluation (Sect. 6). In order to show that our approaches improve per-
+formance in practice, we introduced new, non-trivial benchmarks that Bansal
+et al. [14]’s tool Servois struggles to solve. We evaluated all of Servois2’s
+new approaches, including the poke2 and mcMax heuristics, in comparison to a
+faithful re-implementation of the poke heuristic in our new OCaml implemen-
+tation on both the original benchmarks and our new ones. We also compared
+the performance improvements between heuristics with additional options
+for tuning the synthesis (see Sect. 6). Our experiments demonstrate that our
+approaches do give a substantial speedup—3.58 × (geometric mean) faster.
+In cases that involve theories where model counting can be done eﬃciently
+(strings, linear integer arithmetic, integer arrays), mcMax is often able to oﬀer
+better performance. Furthermore, poke2 scales approximately linearly with
+the number of state variables, while the other heuristics (including all those
+in the prior work) diverge after only a few variables. Finally, given this wide
+variety of options, we used a portfolio approach, running each case with all
+options (solvers, heuristics, approaches to terms, etc.) and reporting back the
+ﬁrst one to ﬁnish.
+2B a c k g r o u n d : C o m m u t a t i v i t y S y n t h e s i s
+We begin with a brief review of abstraction-reﬁnement commutativity condition
+synthesis, emphasizing key steps.
+Suppose we have an abstract data type (ADT) method call m(¯a)/rm,w i t h
+method name m,t a k i n ga r g u m e n tv e c t o r¯a and returning value rm. Similarly,
+consider a second method call n(¯b)/rn. We say these method calls commute
+from an initial ADT state σ, provided that when methods are applied in either
+order, they lead to the same ﬁnal ADT state, and will have observed the same
+return values along the way. We notate this m⊿ ◁σ,¯a,¯b,rm,rn n,w i t hs u b s c r i p t s
+omitted when the context is clear. A commutativity condition is a logical formula
+ϕnm(σ, ¯a, ¯b)d e s c r i b i n gt h ec o n d i t i o n so nt h ei n i t i a lA D Ts t a t eσ (and parameters
+¯a and ¯b)u n d e rw h i c hm and n always commute. (A non-commutativity condition
+˜ϕ describes conditions when they always do not commute.) As an example, a
+Set ADT with methods insert(x) and remove(y), a suﬃcient commutativity
+condition would be ϕremoveinsert ≡ x ⁄= y.
+
+=== PDF PAGE 4 ===
+96 A. Chen et al.
+Fig. 1. The commutativity condition Refine algorithm [ 14].
+We synthesize a commutativity condition ϕ via the Refine algorithm [ 14],
+which takes as input, an ADT speciﬁcation, with methods’ pre/post conditions
+written in SMTLIB. The algorithm uses the binary operator ˆ⊿◁,w h i c hi sd e ﬁ n e d
+as ⊿◁on a lifted (total) version of the ADT; we omit the full details as they are not
+relevant to our improvements on the work. When run on a given pair of methods
+m and n,t h eo u t p u to ft h ea l g o r i t h mi sap a i r(ϕnm, ˜ϕnm) of commutativity/non-
+commutativity conditions. Consider as an example input, an ADT for a hashtable
+that has three variables representing the state: a size integer, a Set over sort E
+of keys, and a ﬁnite array H mapping elements of sort E to sort F . Then, for each
+method, e.g., put(k, v), the input ADT speciﬁcation includes a pre-condition (in
+this case true) and a post-condition relating the pre-state with input vector
+(size, keys, H, k, v)t oat u p l eo fn e wv a l u e sw i t hr e t u r nv a l u e( i nt h i sc a s e ,
+true or false representing success) ( size new, keys new, H new, r). The Refine
+algorithm as output synthesizes commutativity conditions for the input method
+pair. In the case of the hashtable example, the solution for the commutativity
+synthesis of two calls of the same method put(k1,v 1) and put(k2,v 2)g e n e r a t e d
+by the algorithm is ϕ ≡ (v1 = v2 ∧ H[k1]= v2 ∧ k1 ∈ H) ∨ ... (truncated). Other
+cases (disjuncts) omitted for brevity.
+The Refine algorithm is presented in Fig. 1. The algorithm recursively par-
+titions the logical space along conjunctions of predicates, which are selected
+from a set of predicates P.W h e nt h ea l g o r i t h mﬁ n d sar e g i o no ft h es t a t e
+space H that is a suﬃcient condition for commutativity (or mutatis mutandis
+non-commutativity), it adds it to an accumulated DNF logical commutativity
+condition. Otherwise, the recursive calls use counterexamples to select a predi-
+cate p that diﬀerentiates the two counterexamples χc and χnc. This predicate is
+conjunctively added to H and used in the children recursive calls, and similarly
+for its negation. Figure 2 illustrates this process of partitioning the logical space
+through the use of diﬀerentiating counterexamples.
+This process continues until a necessary and suﬃcient commutativity condi-
+tion is found, or all combinations of predicates are exhausted. Typically, exhaus-
+tion of predicates is unlikely as there are exponentially many combinations of
+
+=== PDF PAGE 5 ===
+Better Predicates and Heuristics 97
+them. Furthermore, the algorithm can theoretically be interrupted ( e.g. after a
+timeout) to yield a sound commutativity condition.
+While the Refine algorithm is a somewhat straightforward form of
+abstraction-reﬁnement, the eﬀectiveness of the technique and implementation
+thereof critically depends on how predicates are handled, selected, pruned, etc.
+We now discuss these details and how Servois2 improves on each of them.
+3S e m a n t i c T r e a t m e n t o f P r e d i c a t e s
+Refine has worst-case exponential runtime in the number of predicates. While a
+Choose function that picks good predicates helps, it is still important to gener-
+ate a small set P of relevant predicates and be selective during each recursive call.
+At the very least, reducing the number of predicates gives linear improvements
+on runtime, as SMT solvers, as well as Choose, must handle every predicate in
+P.I nt h i ss e c t i o n ,w ed e s c r i b eb e t t e rm e t h o d so fr e d u c i n gt h es i z eo ft h i ss e tP.
+(a) Improved predicate ﬁltering. In Servois, after the initial list of predicates
+was built from manually provided terms, the SMT solver was queried twice
+for each predicate, and any predicate that was tautologically true or false was
+discarded. We retain this functionality, but ﬁrst perform an additional syntactic
+layer of ﬁltering by dropping any predicate that is:
+1. A reﬂexive operation on two identical terms,
+2. An operation between two constants, or
+3. A symmetric case of another predicate already included.
+Since all of these ﬁlters are done purely syntactically, we save SMT work.
+(b) Pruning by exploiting implication. We next determine which predicates imply
+other predicates. This can be done via syntactic implication rules such as x>
+y ⇒ x + n>y + n.A sab e n e ﬁ t ,w ea r ea b l et oc o m p u t et h ec l o s u r eo ft h el o g i c a l
+implication relation, and are able to sort predicates into equivalence classes.
+Thus by removing redundant predicates, the size of the set of predicates can be
+reduced.
+Given logical implication relations, we can build a lattice out of the partially
+ordered set of predicates, ordered by the ⇒ relation. This lattice information can
+Fig. 2. Refine recursively divides the logical search space using P.
+
+=== PDF PAGE 6 ===
+98 A. Chen et al.
+be used to dynamically prune predicates that become redundant during runtime
+due to selection of other, related predicates. For example, consider the following
+LIA benchmark multiVarA ⊿◁multiVarB.( T e c h n i c a l l yServois/Servois2 inputs
+are given as ADT pre/post speciﬁcations, but we write this example as code
+illustration purposes).
+int x, y;
+bool multiVarA() {if(x>0) { x=2 * x+y ; };r e t u r nt r u e}
+bool multiVarB() {if(x>y) { x=x-2 * y ; } else { x=x-y ; };r e t u r nt r u e}
+Here, the lattice identiﬁes implication chains such as 0 > (2x + y) ⇒ (2x + y) ≤
+0 ⇒ 2 > (2x + y) ⇒ (2x + y) ≤ 2, or 0 > (2x + y) ⇒ 0 ⁄=( 2 x + y). During
+search, we are able to use these chains to eﬃciently pruning the predicate lattice,
+eﬀectively reducing the height of the lattice and thus width of the search tree.
+Figure 3 illustrates our modiﬁcations to the original algorithm in Fig. 1. Start-
+ing from main, we perform automated predicate generation PredGen, which
+we will discuss below. From this set P, we construct the lattice L with MkLat.
+Within Refine, we parameterize Choose by L,a l l o w i n gt h eChoose heuristics
+discussed in Sect. 4 to make choices based on L. Finally, we prune the search
+space by using RmUpper to remove all predicates that are weaker, i.e. higher
+in the lattice, than the selected predicate pair ( p, ¬p). We may do similarly with
+the predicates stronger than the negation ( RmLower). As a result, recursive
+calls will not have to consider any predicates that are already entailed by H.
+Constructing the lattice can be costly as the size of the relation is quadratic
+in the number of predicates. Furthermore, syntactic rules cannot discover all
+implications, so an SMT solver must be invoked if more precision is desired. As
+we will see, it is not always worth this overhead. We have thus kept our lattice
+treatment as an optional feature. When disabled, the lattice simply behaves as
+as e to fp r e d i c a t e s(i.e. any predicate is only related to itself), ` al aF i g . 1, and
+assume that the set of predicates is closed under negation 2.
+(c) Automatic predicate generation via term extraction. Servois requires the
+programmer to manually provide terms with each method in the ADT speciﬁca-
+tion, which can be error-prone and tedious. These terms are then used to build
+predicates by using boolean relations such as = , >, etc. We are able to auto-
+matically generate the terms for synthesizing the predicates by traversing the
+method speciﬁcation (state variables, method arguments, pre/post-condition),
+and extracting basic expressions (categorized by type). The expressions are then
+combined with predeﬁned operations for each type ( e.g. in-/equality for Integers,
+membership/subset/etc. for Sets, contains/preﬁx/etc. for Strings, . . . ) to gener-
+ate the predicates. With this approach, we generate enough predicates to estab-
+lish a suﬃciently granular search space across all of our benchmarks and we are
+not limited in how exhaustively terms are provided. Manual-vs-automatic term
+2 To satisfy closure, we include negations of all predicates. This comes at no perfor-
+mance loss, as such additions can be skipped over by Choose.T h i si sv a l i db e c a u s e
+Refine recurses upon the negation of the chosen predicate.
+
+=== PDF PAGE 7 ===
+Better Predicates and Heuristics 99
+Fig. 3. Our modiﬁed algorithm. Figure 1 is recovered when taking L to be the trivial
+lattice over negation completion.
+extraction leads to diﬀerent sets and quantities of predicates, which may aﬀect
+how conditions are expressed. In Sect. 6 we discuss the performance impact.
+(d) Syntax-based generation of predicates. Once predicates are automatically
+generated, it is natural to consider whether more complex predicates can be gen-
+erated. While the original tool only considered predicates on two given terms,
+we found that often, compound terms that may not be provided or directly
+in the speciﬁcation’s syntax would be present in commutativity conditions. We
+added the expansion of terms with known and provided functions to allow for
+the automated generation of compound terms and predicates. Thus more com-
+plex commutativity conditions could be expressed, and the user does not have to
+already have speciﬁc predicates in mind when listing terms. Due to the exponen-
+tial nature of syntax expansion, we get a greatly increased number of predicates.
+We found that this increase was too detrimental to performance to be practical—
+two or more iterations often times out. However there were still some test cases
+that beneﬁted from performing one or two iterations, and the approach would
+likely be beneﬁcial with improved pruning.
+4S e a r c h H e u r i s t i c s
+At each step, the Refine algorithm must Choose a predicate that diﬀerentiates
+the commutative and non-commutative examples. While any implementation of
+Choose maintains the soundness of Refine, due to the exponential nature of
+the number of subsets of predicates, choosing a “good” predicate is important
+both to eﬃciency and quality of the form of the emitted condition. We refer to a
+Choose strategy as a “heuristic”. Bansal et al. [14] describe a heuristic—referred
+to as poke—which performs a greedy one-step look-ahead.
+
+=== PDF PAGE 8 ===
+100 A. Chen et al.
+Fig. 4. Pseudocode for our poke2 heuristic for choosing which predicate to recurse
+upon. Here, P may be obtained from L by taking the underlying set of predicates.
+list min(f, P) returns the element of P that minimizes f .
+In this section we introduce two new predicate selection heuristics called
+Choosepoke2 and ChoosemcMax (or simply, poke2 and mcMax)t h a t ,a sw es h o wi n
+Sect. 6, perform better than the Choosepoke of Bansal et al. [14], with trade-oﬀs
+to consider between the two of them.
+4.1 The poke2 Heuristic
+We begin by formalizing the poke2 heuristic, and compare it to the previous
+poke heuristic. When the SMT solver is invoked with the “valid()” queries in
+Refine,w eo b t a i nt w os a t i s f y i n gc o u n t e r e x a m p l e s :χc for commutativity and
+χnc for non-commutativity. poke and poke2 share the common behavior to then
+proceed with two steps: (1) Test each predicate to see which hold in which
+counterexample (if either); this can be done in the same SMT query that was
+used for valid. This testing lets one ﬁnd predicates that diﬀer between the
+commutative counterexample and the non-commutative counterexample. This
+is summarized in DiﬃngPreds;t h ep s e u d o c o d ef o rt h i ss u b r o u t i n ei sg i v e na t
+the bottom of Fig. 4. (2) Next, perform a partial look-ahead on each of these
+predicates—however, the way this is done diﬀers between the heuristics.
+– The poke2 heuristic. The full pseudocode for poke2 is given in Fig. 4. The
+partial look-ahead is encapsulated in the weight function. If a predicate was
+true in the commutative case then we can tentatively conjoin it with the
+commutativity condition and its inverse with the non-commutativity condi-
+tion (mutatis mutandis for false—keeping track of which case is done on Line
+4), then query the solver (Lines 5 and 7) to see how many predicates still
+
+=== PDF PAGE 9 ===
+Better Predicates and Heuristics 101
+Fig. 5. Pseudocode for mcMax heuristics. As before, P is obtained by taking the under-
+lying set of L.
+diﬀerentiate the two cases. We deﬁne the number of remaining diﬀerentiating
+predicates to be the weight of the predicate (Lines 9–11). Finally we pick
+the diﬀerentiating predicate that results in the fewest remaining diﬀerentiat-
+ing predicates in the look-ahead (Line 12). In the case that two predicates
+have the same number of new diﬀerentiating predicates, we prefer the simpler
+(measured in number of atoms) one (not shown).
+– The poke heuristic. By contrast, in poke the predicate and its inverse were
+tested with both the commutative case and the non-commutative case, irre-
+spective of whether it was true or false in the commutative case. This resulted
+in many degenerate return values, which not only increased SMT time, but
+also could pick less beneﬁcial predicates.
+There is no need to prove correctness of poke2, as the Refine algorithm is correct
+for any implementation of Choose that picks a diﬀerentiating predicate. Our
+evaluation of poke2 is thus based on runtime (more detail in Sect. 6.1).
+4.2 The mcMax Heuristic
+For theories where model counting is eﬃciently supported by existing tools, we
+introduce an additional heuristic called mcMax. mcMax uses model counting to
+determine the number of satisfying solutions for each constraint on the state
+space. It then uses this count to quantify how well each predicate covers the
+state space and picks the predicate with the best coverage.
+Model counting requires a ﬁnite domain, so we treat state variables as ﬁnite
+on a bounded domain, e.g., treating integers as ﬁxed-length bit vectors. Recall
+that any implementation of Choose is sound, so bounding the domain (tem-
+porarily as a heuristic hint) does not threaten soundness. For such ﬁxed-length
+bit representations, we ideally require a bit width bound that is large enough
+to properly diﬀerentiate between coverage ratios. Experimentally, we found that
+a bound as low as 4-bit representation of integers was suﬃcient for LIA con-
+straints with relatively small coeﬃcients and a length of 4 was suﬃcient for
+string constraints.
+We now describe how mcMax proceeds using the pseudocode given in Fig. 5.
+The mcMax heuristic starts oﬀ on Line 2 in a similar manner as poke heuristic by
+
+=== PDF PAGE 10 ===
+102 A. Chen et al.
+constructing the subset of diﬀerentiating predicates P′ from the two satisfying
+counterexamples. In the next step (Lines 3–4), we calculate the coverage ratio
+for both p and its complement ¬p as the fraction of their corresponding models’
+count. Finally, the predicate found to represent the largest state region is chosen
+(Line 5). Recall that Refine traverses both the given predicate and its negation
+(shown in the recursive calls in Fig. 1). In the case that execution is interrupted,
+we observe the ﬁrst recursive call may be explored, while the second is not.
+In these cases mcMax often leads to a better (higher coverage ratio) predicate
+compared to a non-model-counting heuristic, since we greedily pick the larger
+conjuncts.
+To overcome the arbitrary ﬁrst choice among equally covering predicates at
+line 6 in Fig. 5a, the variant mcMax-poke2 equips mcMax with the weight-based
+ranking of predicates from poke2. Whenever the list of maximal coverage pred-
+icates returned by mcMax has at least two candidates, the predicate selection is
+turned over to poke2 applied to the candidate list.
+5I m p l e m e n t a t i o n
+Servois2 is implemented in OCaml and is publicly released under the MIT
+License3. The tool has an underlying representation for SMT expressions, and
+parses input YAML ﬁles and the SMTLIB2 expressions within them. Examples
+of the Servois/Servois2 input format are available in the repository. The out-
+put commutativity condition is also an SMTLIB2 expression, but may be further
+constrained: since it is always in disjunctive normal form, and we add one con-
+junct at a time, we may model disjunctive normal form as a list of conjuncts,
+which are in turn lists of atoms. The lattice is implemented as a module param-
+eterized by any module exposing an ordering relation, and is encoded as a graph
+with vertices stored in a map and two edge sets: that of covering elements and
+that of elements covered by it.
+Model Counting. For counting the solutions satisﬁed by each predicate, we use
+the state-of-the-art model-counting constraint solver ABC [ 18]t h a t ,a m o n g
+other strengths, allows for passing the speciﬁc domain bound along with the
+model-counting query. ABC supports precise solving of model-counting queries
+over strings, booleans, and linear integer arithmetic. We memorize the counting
+results in an association list to reuse them in subsequent calls of ChoosemcMax.
+Model Counting for Integer Arrays . We expand the applicability of mcMax heuris-
+tics to predicates over array terms by adopting a method similar to the state-
+of-the-art model counter for bounded array constraints MCBAT [ 19]. This app-
+roach involves applying a sequence of model-count preserving reductions from
+the theory of arrays to the theory of uninterpreted functions and linear integer
+arithmetic before dispatching the query to ABC. While MCBAT focuses on for-
+mulas that are universally quantiﬁed over index variables, our procedure below
+3 https://github.com/veracity-lang/servois2.
+
+=== PDF PAGE 11 ===
+Better Predicates and Heuristics 103
+addresses quantiﬁer-free array constraints with terms a[i]r e p r e s e n t i n gt h ev a l u e
+stored in the array a at index i.
+Consider for example, the problem of counting the solutions ⟨x, i, j⟩ satisfying
+the predicate ( x[i] ≥ x[j] − 1), where i, j are integer variables and x represents
+arrays of size 4. We accomplish the task in three stages. First, we translate the
+predicate into a list of linear integer arithmetic constraints that are conjoined
+into a formula. Then we count the number of satisfying solutions ⟨xi,x j ,i ,j ⟩ by
+running ABC on this query:
+(i ≥ 0) ∧ (i< 4) ∧ (j ≥ 0) ∧ (j< 4) ∧ (i = j ⇒ xi = xj ) ∧ (xi ≥ xj − 1)
+Finally, we obtain the total model count by multiplying the translated query
+result with the value domain size twice, once for each of the unaccounted and
+implicitly unconstrained array values.
+The reductions below summarize the steps of our model counting procedure
+for formulas with integer array constraints:
+1. Replace all compound array index expressions e with fresh variables i and add
+corresponding constraints of the form e = i. Perform the replacement from the
+outermost expression inwardly. Consider, for example, the term x[k+j−2] > 3
+occuring in the query. We ﬁrst replace the access term k + j − 2b yaf r e s h
+variable i,a n dt h e ni n t r o d u c ea na d d i t i o n a lc o n s t r a i n ti = k + j − 2 which
+captures this replacement.
+2. Add array bounds constraints for each array index variable i.
+3. Perform Ackermann’s reduction:
+–R e p l a c e a l l o c c u r r e n c e s o f a r r a y i n d e x t e r m sa[i]w i t hf r e s hv a r i a b l e sai,
+keeping track of the replaced mappings for each array variable a.
+– Add functional consistency constraints for each array variable and each
+pair of array index terms occurring in the query, i.e. ( i = j) ⇒ (ai = aj ).
+4. Dispatch the set of constraints to ABC and obtain the model-count # mctr .
+Thus far, there are only minimal diﬀerences to the approach in [ 19].
+5. Identify the unaccounted mappings for each array variable and compute the
+partial model-count by considering their summation and the unconstrained
+value domain: # mcunacc = |Z|unacc.
+6. Obtain ﬁnal model count as # mc =( #mctr ∗ #mcunacc).
+Additional Solvers & Theories. Servois was hardcoded to work with CVC4
+[20]. We have parameterized Servois2 by SMT solver via OCaml modules and
+extended support for CVC5 [ 21] and for Z3 [ 22]. While mostly an implementa-
+tion detail, this does allow us to leverage the additional strength of the other
+solvers. For example, CVC4 (as of version 1.8) did not have good support for
+modulus and division. Both CVC5 and Z3 are able to support such operations,
+and Servois2 is able to generate commutativity/non-commutativity conditions
+for modular arithmetic examples.
+With expanded solver support, Servois2 can tackle more theories, includ-
+ing ones for which specialized solvers are useful. Neither bit-vectors nor strings
+
+=== PDF PAGE 12 ===
+104 A. Chen et al.
+were supported in the original release of Servois, but Servois2 can synthe-
+size commutativity conditions for both theories. As an example, we showed that
+Servois2 is capable of inferring that bit-vector negation always commutes with
+itself. We also benchmarked a few string examples, such as substr ⊿◁ hasChar,
+as they also demonstrate the usefulness of model counting.
+Early Termination. The following theorem is presented in Bansal et al. [14]:
+Theorem 1. For each Refinemn iteration: ϕ ⇒ m ˆ⊿◁ n,a n d ˜ϕ ⇒ m \ˆ⊿◁ n.
+Thus, if updates to ϕ and ˜ϕ are atomic, then terminating the algorithm at
+any point will yield valid conditions. We take advantage of this in Servois2 by
+allowing timeouts: the algorithm gracefully terminates after a designated time
+by outputting the incomplete (yet valid) conditions ϕ, ˜ϕ.
+This proves useful in practice, as not all commutativity conditions may be
+expressible in terms of the predicates available; a necessary and suﬃcient condi-
+tion for synthesis of a complete commutativity condition via the Refine algo-
+rithm is given in Bansal et al. [14]. In such cases, the algorithm must ﬁnish its
+exponential run-time, only to determine that no complete commutativity condi-
+tion is expressible. Even if the algorithm does terminate, after a certain point, the
+commutativity condition may be more complex than is useful. Thus it is usually
+more useful to cut the execution short and report only the most important few
+disjuncts of the commutativity conditions. In Sect. 6.2 we describe an instance
+of both a case where the algorithm does not terminate and a case where the
+algorithm terminates, but we still may obtain a reasonable condition by limiting
+the execution time.
+6E v a l u a t i o n
+We evaluated whether Servois2 improved over the state-of-the-art Servois in
+terms of performance (speed) and expressivity. All experiments below were run
+on a machine with an AMD EPYC 7452 32-Core CPU, 128 GB RAM, Ubuntu
+20.04, and OCaml 4.14.0.
+Benchmarks. Our suite of 68 benchmarks begins with those used to evaluate
+Servois in the prior work [ 14]. Since the core goal of our work is to improve per-
+formance, we have pruned down this set, removing those benchmarks for which
+all tested heuristics can synthesize a condition after zero or one iteration(s). For
+example, we omitted the counter and accumulator examples because the con-
+ditions generated were either true/false or a single atom. We also removed all
+similar method pairs with simple commutativity conditions from the remaining
+data structures: sets, hashtables (HT), and stacks (Sta).
+In addition to these benchmarks, we contribute new benchmarks for strings
+(Str) and linear integer arithmetic calculations (LIA), and a benchmark based
+on rigid motions on hexagons (DiH, for “dihedral”). These serve to show the
+application of model counting, which works best on these domains. The model
+counter is not applicable to the other data sets due to presence of custom data
+
+=== PDF PAGE 13 ===
+Better Predicates and Heuristics 105
+declarations. It could also be run on the counter and accumulator benchmarks,
+but we do not expect that to be illustrative due to triviality.
+Moreover, we used Veracity 4 project [ 6]b e n c h m a r k sa sa d d i t i o n a ln o n t r i v i a l
+benchmarks. There are 26 reported benchmarks in Veracity that use commuta-
+tivity synthesis. We have also implemented some new benchmarks, e.g. Solidity
+examples translated to Veracity, to demonstrate various aspects of our improve-
+ments in addition to more speedup. We elaborate on the usage of Veracity bench-
+marks in Sect. 6.2.
+6.1 Performance Results
+We would ideally compare the performance of Servois2 versus Servois, but
+since Servois2 is written in OCaml, and Servois is written in Python, there is
+an obvious speedup from compilation, and indeed we found Servois2 to be at
+least twice as fast even using the same heuristics and on the same inputs. (As an
+example: the Hashtable put/put example was the slowest running benchmark—
+it took 5.31 s with Servois using poke,a n d2 . 6 1 sw i t hServois2 using the same
+heuristic.)
+However, our work is not aimed at comparing Python vs OCaml, so we
+instead benchmark across our new heuristics ( poke2 and mcMax)a n df e a t u r e s
+in comparison to a faithful re-implementation of Servois’s poke in OCaml.
+The re-implementation was created by manually translating the source code of
+Servois.
+Comparison to poke Baseline. To test the variety of features we have added,
+we ran each benchmark with all combinations of features:
+– The heuristics poke, poke2, and mcMax/mcMax-poke2 (when applicable).
+–W i t h e a c h o f t h e C V C 4 , C V C 5 , a n d Z 3 s o l v e r s .
+–W i t h a n d w i t h o u t a u t o m a t i c t e r m e x t r a c t i o n ( S e c t .3).
+We report the conﬁguration with the best performance in Table 15, using
+poke with CVC4 and no lattice, no term extraction as a reference point for
+comparison. The heuristic and solver is given, then whether term extraction was
+performed (notated TG). The geometric mean of the speedup ratio of the best
+conﬁguration over poke was 3 .58×.N o t et h a tt h i ss p e e d u pi sc o n s e r v a t i v e ,a s
+the several benchmarks that timed out with poke (and did not with Servois2)
+are excluded. We also report the change in the complexity of the synthesized
+commutativity condition in ∆A, indicating the change in the number of atoms
+in the synthesized condition. The full generated conditions are omitted; note
+that if synthesis terminates with a complete condition, the generated conditions
+will be logically equivalent, but sometimes the order of the terms changed. ( †)
+indicates the cases where the tool terminated with an incomplete condition. We
+terminated the benchmarks at 120 s, and indicate the ones that still did not ﬁnish
+4 http://www.veracity-lang.org.
+5 mVarA and mVarB are short for multiVarA and multiVarB.
+
+=== PDF PAGE 14 ===
+106 A. Chen et al.
+Ta b l e 1 .Total number of benchmarks: 68 (33 trivial ones omitted)
+Benchmarks that previously timed out: 3
+Benchmarks that previously crashed: 2
+† means condition generated was incomplete. ∆A is change in atom count.
+T indicates time out (set at 120 s). j indicates cannot be run.
+Benchmark poke (s) Srv2 (s) Spdup ∆A Best Conﬁguration
+DiH: motion ⊿◁ motion j 4.71 n/a n/a mcmax, Z3,
+HT: put ⊿◁ put 2.22 1.28 1.73× 0 poke2, CVC4,
+LIA: mVarA ⊿◁ mVarB 16.23 3.48 4.66× 0 poke2, CVC5,
+LIA: sum ⊿◁ multiVarSum 8.45† 8.36† 1.01× 0 poke, CVC4,
+LIA: sum ⊿◁ posSum 4.38 0.71 6.21× 0 poke2, CVC4,
+Str2: set ⊿◁ concat 9.89† 6.66† 1.48× −1 poke2, Z3, TG
+Str3: read ⊿◁ write 5.31† 0.86† 6.21× 43 poke, CVC5,
+Str: hasChar ⊿◁ concat 2.93 0.57 5.14× 0 mcmax, CVC5, TG
+Str: substr ⊿◁ hasChar 1.75 0.74 2.35× 0 mcmaxpoke2, CVC4,
+Vcy: array-disjoint 1.16 0.46 2.52× 0 poke2, CVC4, TG
+Vcy: array1 1.51 0.51 2.96× −2 mcmax, CVC4,
+Vcy: array2 2.91 0.98 2.97× 0 poke2, CVC4,
+Vcy: array3 1.92 0.53 3.62× 0 poke2, Z3,
+Vcy: auction3 76.66 23.17 3.31× 8 poke2, CVC4,
+Vcy: auction4 1.79 0.34 5.26× 0 poke2, Z3, TG
+Vcy: dict 13.37 2.82 4.74× 0 poke2, CVC5,
+Vcy: even-odd j 1.02† n/a n/a poke2, CVC5,
+Vcy: ht-add-put 7.63 3.37 2.26× 0 poke2, CVC4,
+Vcy: ht-cond-mem-get 1.28† 1.19† 1.08× −2 poke2, CVC5,
+Vcy: ht-cond-size-get 1.66 0.71 2.34× 0 poke2, CVC4,
+Vcy: ht-simple 38.84 18.78 2.07× 4 poke2, CVC4,
+Vcy: linear-bool 3.15 0.90 3.50× −2 mcmax, CVC4,
+Vcy: linear-cond 2.09 1.30 1.61× −1 poke2, Z3,
+Vcy: loop-amt 11.35† 0.30† 37.83× 10 mcmax, Z3,
+Vcy: loop-inter 7.83 2.40 3.26× −21 mcmax, CVC5,
+Vcy: matrix 3.17 0.24 13.21× 0 poke2, Z3,
+Vcy: nested-counter 1 1.12 0.51 2.20× 0 poke2, CVC4,
+Vcy: nested-counter 2 4.74† 1.42† 3.34× −19 mcmax, CVC5,
+Vcy: nonlinear 7.44 0.59 12.61× 0 poke2, Z3,
+Vcy: pullPayment 7.69 1.59 4.84× 0 poke2, Z3,
+Vcy: simple 7.69† 2.29† 3.36× 26 poke2, CVC4,
+Vcy: standardToken2 T 11.31 n/a n/a poke2, Z3, TG
+Vcy: standardToken3 T 1.45 n/a n/a poke2, Z3, TG
+Vcy: standardToken4 2.34 0.35 6.69× 0 poke2, Z3,
+Vcy: standardToken5 T 13.25 n/a n/a poke2, Z3,
+within this time with T. A few benchmarks could not be run under CVC4, and
+those are marked with j.A l lb e n c h m a r k sw h o s epoke baseline took less than
+1s t o e x e c u t e w e r e o m i t t e d f r o m t h e t a b l e d u e t o t r i v i a l i t y .
+
+=== PDF PAGE 15 ===
+Better Predicates and Heuristics 107
+Ta b l e 2 . Comparison of runtimes for cases where lattice construction and model
+counting is applicable. Note that in many cases, lattice construction always times out
+or errors. Lattice timeout was deﬁned at 300 s for Veracity benches and 30 s for other
+benches. Those rows are marked with n/a. mVarA is short for multiVarA.
+Best Best Latt
+Benchmark Non-Latt. Latt. Spdup ∆A Best Conﬁg. Cnstr.
+DiH: motion ⊿◁ motion 4.71 n/a n/a n/a n/a T
+HT: put ⊿◁ put 1.28 1.16 1.11× 0 poke2,C V C 4 0.31
+LIA: mVarA ⊿◁ mVarB 3.48 1.14 3.07× 0 poke2,C V C 4 10.39
+LIA: sum ⊿◁ multiVarSum 8.36† 3.69† 2.27× -53 mcmax,C V C 4 1.87
+Str2: set ⊿◁ concat 6.66† n/a n/a n/a n/a T
+Vcy: auction3 23.17 n/a n/a n/a n/a T
+Vcy: dict 2.82 2.59 1.09× 0 poke2,C V C 5 34.09
+Vcy: even-odd 1.02† 0.98† 1.04× 0 poke2,C V C 5 1.46
+Vcy: ht-add-put 3.37 3.14 1.07× 0 poke2,C V C 4 7.50
+Vcy: ht-cond-mem-get 1.19† n/a n/a n/a n/a T
+Vcy: ht-simple 18.78 18.06 1.04× 0 poke2,C V C 4 100.86
+Vcy: linear-cond 1.30 1.06 1.23× 0 poke2,Z 3 1.44
+Vcy: loop-inter 2.40 n/a n/a n/a n/a T
+Vcy: nested-counter 2 1.42† n/a n/a n/a n/a T
+Vcy: pullPayment 1.59 n/a n/a n/a n/a T
+Vcy: simple 2.29† 2.11† 1.09× 0 poke2,C V C 4 5.51
+Vcy: standardToken2 11.31 10.31 1.10× 0 poke2, Z3, TG 113.51
+Vcy: standardToken3 1.45 n/a n/a n/a n/a T
+Vcy: standardToken5 13.25 n/a n/a n/a n/a T
+The mcMax heuristic only applies to ADTs with theories supported by the
+model counter ABC [ 23] extended with our procedure in Sect. 5,h e n c eo u r
+results using that heuristic are limited to the String, LIA, and Dihedral ADTs,
+as well as the Veracity benchmarks. Our extension for integer arrays allowed for
+the use of mcMax on the majority of the Veracity benchmarks. In some cases,
+mcMax provides a signiﬁcant speedup over poke and even poke2.F o re x a m p l e ,i n
+the hasChar ⊿◁ concat benchmark, mcMax is 2.89 × as fast as poke2 (not shown)
+and over 5.41 × as fast as poke,w i t ht h es a m ec o n ﬁ g u r a t i o na s i d ef r o mh e u r i s t i c .
+In other cases, such as in the sum ⊿◁multiVarSum analysis, mcMax underperforms
+compared to poke2 and poke.
+The performance of mcMax seems to depend on the methods considered, but
+there are cases where it can signiﬁcantly improve run time. In future work, we
+hope to explore additional model-counting heuristics such as bisecting the search
+space rather than greedily covering it.
+Extraction of T erms. The original Servois tool required users to provide
+terms,s a c r i ﬁ c i n gs o m ed e g r e eo fa u t o m a t i o nw h i c hi si n c o n v e n i e n ta n de r r o r -
+prone. As described in Sect. 3, Servois2 now can automatically extract terms
+from the method speciﬁcations. As shown in Table 1,d e n o t e db yT G ,t h ea u t o -
+mated term extraction can even outperform manually provided terms.
+
+=== PDF PAGE 16 ===
+108 A. Chen et al.
+Fig. 6. Experimental results on the scalability of general-purpose heuristics
+In addition, by automatically extracting terms, our approach is another step
+closer to a fully automated commutativity synthesizer—the user does not have
+to do the manual work of providing terms. We believe that in conjunction with
+comparable performance, this makes automated term extraction preferable.
+Predicate Lattice. We also evaluated the performance using the predicate
+lattice approach outlined in Sect. 3. In practice, we found that the overhead
+of lattice construction using SMT queries was typically too high, and it did
+not substantially improve synthesis time in most cases. When using syntactic
+rules (using a preliminary set of inference rules and axioms), we did not dis-
+cover enough implications to be useful in any cases, with still substantial, albeit
+greatly reduced overhead. However, we did ﬁnd that some LIA examples were
+improved by using the SMT implication lattice. sum ⊿◁multiVarSum in particular
+saw a 2.27 × speedup from 8.36 s to 3.69 s, which is a substantial speedup even
+accounting for the lattice construction time of 1.87 s. In multiVarA ⊿◁multiVarB,
+the discovery of logically equivalent predicates ﬁltered more than half of the ini-
+tial list of predicates—from 280 (including negations of predicates) to 106. For
+the complete results, see Table 2. While it remains unclear whether the predicate
+lattice can be used for performance gains in most cases, the preliminary results
+suggest that further work may yield larger gains in diﬃcult cases.
+Scalability .Consider the toy example below, where we have a possibly ordered
+set described by x variables and we want to compute another element a that
+can potentially be added to the set after applying a marginal decrement. In this
+(somewhat artiﬁcial) example, the number of predicates increases (Fig. 6b) with
+the number of variables, while the commutativity problem has a straightforward
+solution: ( b =0 ) ∨ ((b ⁄=0 ) ∧ (a ≥ 0) ∧ (a − b ≥ 0) ⋀n−1i=1 (xi <x i+1)).
+
+=== PDF PAGE 17 ===
+Better Predicates and Heuristics 109
+Although mcMax shows promising results, due to reduced applicability to cases
+where eﬃcient model counting is supported, we did not consider it for this par-
+ticular experiment. Our focus here is on general-purpose heuristics. Figure 6a
+reports the results of our experiments running the heuristics simple (presented
+in [ 14]), poke, and poke2 on the above example, with increasingly many vari-
+ables (up to 30) and, consequently, increasingly many predicates. For the precise
+ADT speciﬁcation, refer to the “ lia scale var template”ﬁ l ei nt h ea r t i f a c to r
+Github provided in Sect. 1. We observe an impressive performance beneﬁt from
+the poke2 heuristic. Firstly, observe that starting from only a small number of
+predicates, poke2 proved to be one order of magnitude faster than poke which
+timed out early in our experiment. Secondly, the increase in the number of state
+variables x is roughly linear with the increase of poke2 synthesis time. And lastly,
+the poke2 heuristic led to synthesizing the utmost simple condition, namely the
+one humanly inferred.
+6.2 Case Study: commute Blocks in V eracity
+To show Servois2’s applicability, we present the case study of its use in
+the Veracity6 project [ 6], recalled below. The original Servois lacked features
+(e.g. solvers, theories, early termination) and performance to be used in such a
+setting. Despite the use of Servois2 in Veracity, the improvements described in
+the current paper are orthogonal.
+Veracity is a parallelizing compiler for a language in which programmers
+directly express conditions under which sequential blocks of code commute [ 6].
+Expanding programs with such commutativity annotations enables paralleliza-
+tion of sequential code that has dataﬂow dependencies, which previously could
+not be parallelized. We omit the ﬁner details as it is outside the scope of com-
+mutativity synthesis. Consider for example, the following Veracity benchmark
+even-odd includes a commute statement, with a blank commutativity condition
+to be synthesized (or provided by the user):
+commute ( ) {{ if(x%2==0) x:=x+y; } (1)
+{ x:=x+y; }} (2)
+Veracity needs Servois2 in order to synthesize the following commutativity con-
+dition for these program fragments labeled (1) and (2): y =0 ∨ (y ⁄=0 ∧ x%2 =
+6 http://www.veracity-lang.org.
+
+=== PDF PAGE 18 ===
+110 A. Chen et al.
+Ta b l e 3 .A selected subset of Veracity benchmarks. (Times are in seconds.)
+Program Time Inferred Conditions
+dict 3.82 i! =r& &c+x! =y || c+x= =y
+ht-simple 30.64 x+a! =z& &3= =t b l [ z ]& &y! =z
+loop-amt > 120 0= =i& &a m t= =i pre && ctr - 1 > i pre && i pre <= amt && 0
+!= i pre && i pre <= ctr && amt != amt pre && ctr - 1 > amt pre
+&& amt pre <= amt && 0 != amt pre && amt pre <= ctr && ctr - 1
+!= 1 && 1 != ctr && 1 != amt && 1 == ctr + amt || ... || amt ==
+i& &1= =c t r& &1! =a m t& &1= =c t r+a m t
+x + y). In more detail, Servois2 is used by ﬁrst having the Veracity compiler
+translate the program code into methods, say block1() and block2() on an ADT
+whose state are the program variables x and y.T h e n ,t h es y n t h e s i z e dc o m m u -
+tativity conditions are translated back and inserted in place of the “ ” in the
+Veracity commute block. Unfortunately the original Servois’s limited support
+for solvers/theories (as well as limited performance) prevents it from synthesiz-
+ing a commutativity condition for this benchmark. The divergent behavior of
+Servois on some benchmarks was a further impediment to its use in Veracity.
+Af e ws e l e c t e db e n c h m a r k sa r es h o w ni nT a b l e3.T h e s eb e n c h m a r k sa r ei l l u s -
+trative of the diﬀerent kinds of typical output from Servois2. Most cases were
+similar to the dict example, terminating in a few seconds with a sensible result.
+The ht-simple case takes more time. The condition is complete, but due to the
+longer time, it may be worth terminating the algorithm early and only receiving
+one or two of the disjuncts, especially if they cover the most common cases.
+Finally, loop-amt is a case that is not amenable to commutativity inference and
+it would be better to terminate sooner and allow the user to attempt a diﬀerent
+approach.
+Unlike direct ADT benchmarks, those derived from Veracity programs
+involve the composition of numerous eﬀects and thus involve complex com-
+mutativity conditions. Consequently, most of the Veracity benchmarks make
+substantially more complex queries to Servois2 than the handwritten ADT
+speciﬁcations. We thus used all of the Veracity benchmarks to test the diﬀerent
+conﬁgurations, as mentioned before and shown in Table 1.
+New non-trivial benchmarks were manually translated into the Veracity
+programming language. These were various combinations of functions from
+the SmartContract/Auction, Solidity/StandardToken, and Solidity/PullPay-
+ment source codes. Most of these new benchmarks perform better on the new
+heuristic poke2 compared to the previously presented approach poke.A l s o ,f o r
+several of them, poke did not terminate, so we had to use the early termination
+feature to synthesize the commutativity condition within a speciﬁc time frame.
+For StandardToken, for example, after executing TransferForm ⊿◁ Approve with
+using poke and 120 s timeout, we get an incomplete condition; however, with
+poke2,w ec a ng e tac o m p l e t ec o n d i t i o ni na b o u t1 0 sw i t har e a s o n a b l en u m b e r
+of atoms.
+
+=== PDF PAGE 19 ===
+Better Predicates and Heuristics 111
+7C o n c l u s i o n a n d F u t u r e W o r k
+We have shown a more mature and p erformant metho d of automatically syn-
+thesizing commutativity conditions in the Servois2 synthesizer. Our results
+conﬁrm what one might expect: that more advanced heuristics and better treat-
+ment of predicates leads to overall performance improvement. Furthermore, we
+have released a far more usable tool that has already been used in recent work [ 6]
+and is ready to be integrated into other commutativity settings such as proof
+methodologies [ 1–3] or distributed systems [ 9,11]. There are several directions
+for future work in this space, discussed below.
+Algorithmic Improvements. We saw great improvements in the performance of
+the heuristic in keeping track of which predicates aligned with the commutative
+(resp. non-commutative) case. The algorithm is currently agnostic to which con-
+dition is being pursued, and it may be possible to tag such information in the
+recursive calls, leading to similar improvements in performance. Furthermore, the
+disjunctive nature of the algorithm may be amenable to parallelization. However,
+it is unclear whether the actual reasoning is amenable to parallelization or if it
+is not worth the overhead.
+Extended Use of Model Counting. mcMax uses the model-counting solver
+ABC [ 23], which targets string, LIA, and boolean constraints, but we could also
+use other model counters with support for other theories. Approximate model
+counters [24] are a promising avenue for handling model-counting queries across
+additional theories, and the integration of such a model counter might lead to
+further applicability of mcMax.
+The mcMax heuristic provides one model counting heuristic to inform predicate
+selection, but we hypothesize that additional heuristics might provide advan-
+tages on diﬀerent benchmarks, for example, by maximizing partitioning rather
+than covering. Given the promising results of mcMax, we plan to pursue a more
+extensive evaluation of model-counting heuristics.
+Model counting might ﬁnd an additional use in cases where our commuta-
+tivity analysis terminates early. Using model counting, we can determine what
+portion of the input domain is covered by the resulting commutativity and non-
+commutativity conditions, augmenting our analysis with additional reliability
+information in cases of early termination. It also may be possible to use this
+information to determine when to terminate.
+Improving the Use of the Predicate Lattice. Our experiments indicate that the
+overhead of lattice construction is signiﬁcant. Thus for the lattice to be practi-
+cal, one would need to both increase its performance beneﬁt and decrease the
+overhead from construction. Although Refine prunes predicates based on the
+lattice, none of the current heuristics use information about implication chains,
+and there may be even more gains to be had by using lattices. There are also
+more sophisticated approaches to building the lattice data structure of logical
+implications, such as by using the framework GreenTrie [ 25]. The number of
+queries can be greatly reduced through semantic reasoning and caching of sub-
+formulas. This could greatly reduce the overhead of lattice construction, thus
+making their use more appealing.
+
+=== PDF PAGE 20 ===
+112 A. Chen et al.
+Acknowledgements. This work is supported in part by NSF Award #2008633 and
+#2107169.
+References
+1. Farzan, A., Vandikas, A.: Reductions for safety proofs. In: Proceedings of the ACM
+on Programming Languages, vol. 4, no. POPL, pp. 1–28 (2019)
+2. Kragl, B., Qadeer, S.: The civl veriﬁer. In: 2021 Formal Methods in Computer
+Aided Design (FMCAD), pp. 143–152. IEEE (2021)
+3. Flanagan, C., Freund, S.N.: The anchor veriﬁer for blocking and non-blocking
+concurrent software. In: Proceedings of the ACM on Programming Languages, vol.
+4, no. OOPSLA, pp. 1–29 (2020)
+4. Rinard, M.C., Diniz, P.C.: Commutativity analysis: a new analysis technique for
+parallelizing compilers. ACM Trans. Program. Lang. Syst. (TOPLAS) 19(6), 942–
+991 (1997). https://citeseer.ist.psu.edu/rinard97commutativity.html
+5. Spiegelman, A., Golan-Gueta, G., Keidar, I.: Transactional data structure libraries.
+ACM SIGPLAN Not. 51(6), 682–696 (2016)
+6. Chen, A., Fathololumi, P., Koskinen, E., Pincus, J.: Veracity: declarative multicore
+programming with commutativity). In: Proceedings of the ACM Programming
+Language, vol. 6, no. OOPSLA2, pp. 186:1–186:31 (2022). https://doi.org/10.1145/
+3563349
+7. Prabhu, P., Ghosh, S., Zhang, Y., Johnson, N.P., August, D.I.: Commutative set: a
+language extension for implicit parallel programming. In: Proceedings of the 32nd
+ACM SIGPLAN Conference on Programming Language Design and Implementa-
+tion, pp. 1–11 (2011)
+8. Clements, A.T., Kaashoek, M.F., Zeldovich, N., Morris, R.T., Kohler, E.: The
+scalable commutativity rule: designing scalable software for multicore processors.
+ACM Trans. Comput. Syst. (TOCS) 32(4), 1–47 (2015)
+9. Shapiro, M., Pregui¸ ca, N., Baquero, C., Zawirski, M.: A comprehensive study
+of convergent and commutative replicated data types. Ph.D. dissertation, Inria-
+Centre Paris-Rocquencourt; INRIA (2011)
+10. Dickerson, T., Gazzillo, P., Herlihy, M., Koskinen, E.: Adding concurrency to
+smart contracts. In: Proceedings of the ACM Symposium on Principles of Dis-
+tributed Computing, Series PODC 2017, pp. 303–312. ACM, New York (2017).
+https://doi.acm.org/10.1145/3087801.3087835
+11. P ˆırlea, G., Kumar, A., Sergey, I.: Practical smart contract sharding with ownership
+and commutativity analysis. In: Freund, S.N., Yahav, E. (eds.) PLDI 2021: 42nd
+ACM SIGPLAN International Conference on Programming Language Design and
+Implementation, Virtual Event, Canada, 20–25 June 2021, pp. 1327–1341. ACM
+(2021). https://doi.org/10.1145/3453483.3454112
+12. Gehr, T., Dimitrov, D., Vechev, M.: Learning commutativity speciﬁcations. In:
+Kroening, D., P˘as˘areanu, C.S. (eds.) CA V 2015, Part I. LNCS, vol. 9206, pp. 307–
+323. Springer, Cham (2015). https://doi.org/10.1007/978-3-319-21690-4 18
+13. Aleen, F., Clark, N.: Commutativity analysis for software parallelization: letting
+program transformations see the big picture. In: Soﬀa, M.L., Irwin, M.J. (eds.)
+Proceedings of the 14th International Conference on Architectural Support for Pro-
+gramming Languages and Operating Systems (ASPLOS-XII), pp. 241–252. ACM
+(2009)
+
+=== PDF PAGE 21 ===
+Better Predicates and Heuristics 113
+14. Bansal, K., Koskinen, E., Tripp, O.: Automatic generation of precise and useful
+commutativity conditions. In: Beyer, D., Huisman, M. (eds.) TACAS 2018. LNCS,
+vol. 10805, pp. 115–132. Springer, Cham (2018). https://doi.org/10.1007/978-3-
+319-89960-2 7
+15. Bansal, K., Koskinen, E., Tripp, O.: Synthesizing precise and useful commutativity
+conditions. J. Autom. Reason. 64(7), 1333–1359 (2020)
+16. Gomes, C.P., Sabharwal, A., Selman, B.: Model counting. In: Handbook of Satis-
+ﬁability, pp. 993–1014. IOS Press (2021)
+17. De Loera, J.A., Hemmecke, R., Tauzer, J., Yoshida, R.: Eﬀective lattice point
+counting in rational convex polytopes. J. Symb. Comput. 38(4), 1273–1302 (2004)
+18. Aydin, A., Bang, L., Bultan, T.: Automata-based model counting for string con-
+straints. In: Kroening, D., P˘as˘areanu, C.S. (eds.) CA V 2015. LNCS, vol. 9206, pp.
+255–272. Springer, Cham (2015). https://doi.org/10.1007/978-3-319-21690-4 15
+19. Molavi, A., Schneider, T., Downing, M., Bang, L.: MCBAT: model counting for
+constraints over bounded integer arrays. In: Christakis, M., Polikarpova, N., Dug-
+girala, P.S., Schrammel, P. (eds.) NSV/VSTTE -2020. LNCS, vol. 12549, pp. 124–
+143. Springer, Cham (2020). https://doi.org/10.1007/978-3-030-63618-0 8
+20. Barrett, C., et al.: CVC4. In: Gopalakrishnan, G., Qadeer, S. (eds.) CA V 2011.
+LNCS, vol. 6806, pp. 171–177. Springer, Heidelberg (2011). https://doi.org/10.
+1007/978-3-642-22110-1 14
+21. Barbosa, H., et al.: cvc5: a versatile and industrial-strength SMT solver. In: Fisman,
+D., Rosu, G. (eds.) TACAS 2022, Part I. LNCS, vol. 13243, pp. 415–442. Springer,
+Cham (2022). https://doi.org/10.1007/978-3-030-99524-9 24
+22. de Moura, L., Bjørner, N.: Z3: an eﬃcient SMT solver. In: Ramakrishnan, C.R.,
+Rehof, J. (eds.) TACAS 2008. LNCS, vol. 4963, pp. 337–340. Springer, Heidelberg
+(2008). https://doi.org/10.1007/978-3-540-78800-3 24
+23. Aydin, A., Bang, L., Bultan, T.: Automata-based model counting for string con-
+straints. In: Kroening, D., P˘as˘areanu, C.S. (eds.) CA V 2015. LNCS, vol. 9206, pp.
+255–272. Springer, Cham (2015). https://doi.org/10.1007/978-3-319-21690-4 15
+24. Chakraborty, S., Meel, K.S., Vardi, M.Y.: Approximate model counting. In: Hand-
+book of Satisﬁability, pp. 1015–1045. IOS Press (2021)
+25. Jia, X., Ghezzi, C., Ying, S.: Enhancing reuse of constraint solutions to improve
+symbolic execution. In: Proceedings of the 2015 International Symposium on Soft-
+ware Testing and Analysis, ISSTA 2015, pp. 177–187. Association for Computing
+Machinery, New York (2015). https://doi.org/10.1145/2771783.2771806

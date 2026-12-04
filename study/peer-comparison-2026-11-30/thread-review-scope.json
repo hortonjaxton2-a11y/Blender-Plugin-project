@@ -1,0 +1,61 @@
+{
+  "threads": [
+    {
+      "id": "01a17df9-4813-76a3-824e-f536b69fba59",
+      "title": "论文学习",
+      "status_at_first_read": {
+        "type": "notLoaded"
+      },
+      "read_turn_ids": [
+        "01a18c3e-6133-79d3-a9bb-8562d1dce3ce",
+        "01a18c3e-337d-7ba0-a3b4-7f192cf031fe",
+        "01a18c39-ada5-7603-b26c-f591066dce0e"
+      ],
+      "scope": "Relevant recent records; not a complete audit of all historical tool outputs"
+    },
+    {
+      "id": "01a19b73-4212-7280-a79c-a3cb060eb993",
+      "title": "MCP 接入 Blender",
+      "status_at_first_read": {
+        "type": "notLoaded"
+      },
+      "read_turn_ids": [
+        "01a19ba3-badd-7963-bb62-66cd418f24f3",
+        "01a19b8e-fd8e-7731-8d50-ecf783b179a2",
+        "01a19b8c-be6b-77e0-9f28-94a060a90364",
+        "01a19b73-5608-7d02-8e46-0ea1e5ae4ac0"
+      ],
+      "scope": "Relevant recent records; not a complete audit of all historical tool outputs"
+    },
+    {
+      "id": "01a1e847-452c-7822-a311-1cee118fc655",
+      "title": "算法推进",
+      "status_at_first_read": {
+        "type": "notLoaded"
+      },
+      "read_turn_ids": [
+        "01a1e847-4970-7082-90ba-f559ae0b34f0"
+      ],
+      "scope": "Relevant recent records; not a complete audit of all historical tool outputs"
+    },
+    {
+      "id": "01a1aaf5-475e-7cb3-a550-3b567533be57",
+      "title": "插件学习",
+      "status_at_first_read": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "read_turn_ids": [
+        "01a22cd2-8ae0-78f3-b370-59e37bea0bde",
+        "01a22be9-4329-71c2-8912-1b8a2913be12",
+        "01a22bde-f2a6-7e00-98d5-efbac4ef8c1a"
+      ],
+      "scope": "Relevant recent records; not a complete audit of all historical tool outputs",
+      "status_at_closeout": {
+        "type": "idle"
+      },
+      "closeout_completed_turn": "01a22cd2-8ae0-78f3-b370-59e37bea0bde"
+    }
+  ],
+  "comparison_baseline": "CoDesign 0.1 + completed HC2/HS1; revision 38 OS1 report and completion reply additionally read at closeout."
+}

@@ -1,0 +1,1 @@
+{"classifier_calls":4680,"measurement_sessions":1,"modes":["original","full","fresh_partition","regional","prefix","exact_memo"],"repeats":5,"scope":"Paired whole-trace descriptive timing; no independent-user distribution or significance claim","status":"pass","trace_executions":1080,"traces":36}

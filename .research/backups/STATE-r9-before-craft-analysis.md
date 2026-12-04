@@ -1,0 +1,95 @@
+# 科研项目状态
+
+## 项目身份
+
+- 项目名称：Blender 多用户协同与冲突处理（工作名称，正式题目待定）
+- 项目根目录：C:/Users/control/Desktop/Blender-Plugin-project
+- 更新时间（含时区）：2026-11-09T17:45:02+08:00（Asia/Shanghai）
+- revision：9
+- 当前阶段：R1 插件源码研究与 REA 证据核对 / R2 候选算法问题整理
+- 当前状态：已在工作区安装 REA 6.8.0 和隔离 Node 24.22.2；16 次 REA CLI 检查与 1 次 MCP 工具调用实际成功。三插件的核心代码已分析，Blender 4.5.15 和 5.2.3 各新增 4/4 函数探针；REA 未自动理解源码算法。没有安装三个完整插件、执行双客户端网络实验或证明新算法新颖性。
+
+## 目标与范围
+
+- 研究问题 / 可检验假设：用户已确定 Blender 多用户协同与冲突处理方向。候选问题是在限定操作与依赖模型中，依据操作上下文正确检测冲突并得到一致、可解释的处置结果；与当前图检测消融及锁策略的比较是假设，尚未证实。
+- 预期交付：已交付两篇论文的中文学习报告、PDF / Markdown、分阶段复现指南与教学示例；后续争取形成 Blender 多用户协同插件，以及可回放实验和有证据支持的研究结论。正式论文贡献待进一步检索和实验确定。
+- 验收标准：学习材料保持来源与教学边界可核查。新课题的候选验收包括独立快照参照、支持范围内的冲突检测正确性、合法消息调度后的语义状态一致、独立操作保留与可追踪处置；性能门槛尚未冻结，详见新技术路线第 5–6 节。
+- 范围、资源与用户约定：使用当前项目；用户会一些 Python。2026-10-30 明确将“bleander”按 Blender 理解，后续主线为纯 Python 模型与 Blender 适配；Maya 为可选论文复现支线，不再要求先安装。原型操作子集、底座和版本是建议，尚未作为用户冻结约定。遵循 AGENTS.md，不把计划和教学程序当成新算法或完整插件的验证结果。
+
+## 当前进度
+
+- 2026-11-09 REA 增补：tools/rea/ 保存官方 GitHub 源码和 npm 6.8.0 隔离运行包；CLI 实际检查 12 份从源码生成的 pyc、3 个目录和 1 个 wheel，临时 MCP 实际调用 inspect_python_pyc。三个目录扫描未读取文件内容；pyc 不反编译，不把它们当自动算法逆向。study/rea-analysis/ 与 results/rea/2026-11-09/ 保存源码分析、原始证据和新探针。
+- 2026-11-09 新增：用户指定当前目录后核实论文、study 与 M0 产物；修正旧状态中的项目根目录，未访问旧根继续写入。三份固定源码共 512 个跟踪文件，Git 工作树干净且 fsck 通过；replication wheel 展开文件逐一匹配。新增 study/source-review/ 六篇阅读/研究文档、原函数探针和两版各 14/14 结果。见证包括 Meerkat 接收交错分歧、Multiuser 约束/驱动器依赖遗漏与反向 BFS 非一般拓扑序；均有范围限制，不是完整插件验收。
+- 已完成及依据：papers/ 两份副本与源文件 SHA-256 一致；study/ 中已有 17 节中文报告、15 页 PDF、两份教学脚本。验证摘要及哈希见 .research/verification/2026-10-28-study-delivery.md。
+- 阅读与核对范围：承接原聊天的全文阅读与报告；本次复核关键模型、图差异、图 2/3、算法 6/8 的实现解释和原文性能数字。报告中的推断、建议实验与论文陈述分别标注，补充论文未按已精读处理。
+- 已验证：Python 3.13.14 下 10 组学习检查通过；Maya 脚本 AST 语法检查通过；PDF 15 页、17 个书签、逐页排版及中文字形检查通过。
+- 待完成 / 阻塞：本次学习材料交付无阻塞。
+- 2026-10-29 新增：核对三份材料（两篇论文 14/4 页、指南 15 页）；实测本机（Win11 build 26200、Ryzen 7 5800H、15.4 GB 内存、C 盘剩 15.9 GB、无 Maya）；建立并验收 .venv（Python 3.11.9 + pytest 9.2.0 + networkx 3.6.1 + numpy 2.4.6）；新增 study/env/ 工具与《环境配置与推进步骤》。一般 COT/LOT、完整 DG 消解、Maya 实机验证、双端协作与性能实验尚未执行；新课题名称、研究假设及最终验收标准仍待确定。
+- 2026-11-02（晚）新增：用户完成 D:\Blender 安装；M0 改用 D 盘安装复跑，4.5.15 与 5.2.3 各 13/13、退出码 0；删除工作区临时副本与 zip（C 盘可用 13.18→15.71 GB）；桌面快捷方式脚本在测试目录验证可生成指向 D 盘的有效 .lnk，桌面写入仍受沙箱限制，待用户运行 tools\create_desktop_shortcuts.cmd。
+- 2026-11-02 新增：下载并解压 Blender 5.2.3 LTS（Python 3.13.13）与 4.5.15 LTS（Python 3.11.15）便携版；无头验证通过；实现并运行 M0（code/m0/）：图 2 两种绑定（自定义属性驱动器、Copy Location 约束）均复现边同值异（2/2/2 vs 2/1/1），图 3 朴素差异与修正差异对照通过；发现并记录“脚本写自定义属性必须 update_tag() 才会触发驱动器重算”。13/13 检查在两版本均通过，结果见 results/m0/。D: 安装受沙箱限制，已提供一键脚本。
+- 2026-10-30 新增：承接上述历史状态，依据用户澄清确定 Blender 方向；核对 Multiuser、Mixer、Meerkat 和 Maya Omniverse 资料，读取 Multiuser 提交 74c20b5cbc7a89b80fc55fcc28dbc4b78745a169 的版本清单和选择锁逻辑；核对 Blender 4.5 更新通知及线程约束；写入迁移差异、候选问题、原型范围与实验标准。没有安装插件或运行 Blender 实验；本机 Blender 版本仍未核验。
+
+## 证据与产物入口
+
+| 内容 | 文件 / 集合 / 记录位置 | 验证状态与局限 |
+|---|---|---|
+| 2008 年论文，CoMaya: Incorporating Advanced Collaboration Capabilities into 3D Digital Media Design Tools | papers/2008-CoMaya Incorporating Advanced Collaboration Capabilities into 3D Digital Media Design Tools.pdf | CSCW 2008；Agustina、Fei Liu、Steven Xia、Haifeng Shen、Chengzheng Sun；4 页，印刷 pp. 5-8。报告涵盖 TA、g-object、LI-GI 与作者性能证据；未复刻原 GCE。 |
+| 2013 年论文，Dependency-conflict Detection in Real-time Collaborative 3D Design Systems | papers/2013 Dependency-conflict Detection in Real-time Collaborative 3D Design Systems.pdf | CSCW 2013；Agustina、Chengzheng Sun；14 页，印刷 pp. 715-728。报告涵盖上下文、SDG 差异与查询；未完成一般算法实现或独立证明验证。 |
+| 学习报告与复现指南 | study/学习报告与复现指南.md；study/学习报告与复现指南.pdf | 17 节；PDF 15 页，17 个章节书签。包含论文解读、手算案例、A-G 复现路线、测试与学习安排。 |
+| Python 教学示例 | study/examples/study_demo.py | 实际运行通过 10 组检查；图 2 的修复是场景专用，图 3 的 O5 空变换结果是给定输入，未实现 COT/LOT。 |
+| Maya 入门示例 | study/examples/maya_chain.py | 语法检查通过，命令接口对照官方文档；尚未在 Maya 实机运行。 |
+| 本机环境与推进步骤 | study/环境配置与推进步骤.md；study/env/（check_env.py、setup_env.ps1、requirements.txt、env-freeze.txt） | 2026-10-29 环境已实测创建并通过 check_env.py 验收（RESULT: READY）；10-30 增加 Blender 路线说明，保留原快照与可选 Maya 步骤。 |
+| Blender 研究定位与技术路线 | study/Blender协同研究方向与技术路线.md | 2026-10-30 官方文档与有限源码初查，包含来源、提交号、候选模型与验收标准；不代表插件实测或创新性已成立。 |
+| Blender 插件生态补充调研与设计草案 | study/Blender协同插件_调研与设计.md（2026-11-02）；study/Blender协同研究方向与技术路线.md（2026-10-30，含 2026-11-02 增补） | 已核对 Multiuser 0.8.2 manifest、Blend Buddies 1.1.6 商店页、Meerkat 与 Mixer 归档状态；均为公开材料核对，未做源码完整审计与实机对比 |
+| 本次交付验证（历史） | .research/verification/2026-10-28-study-delivery.md | 记录范围、执行结果、来源与交付哈希、PDF 检查及局限。 |
+| Blender 桌面快捷方式脚本 | tools\create_desktop_shortcuts.ps1、create_desktop_shortcuts.cmd | 已在工作区测试目录验证可创建有效 .lnk（指向 5.2.3/4.5.15）；桌面写入受沙箱限制，需用户运行脚本 |
+| Blender 便携安装与无头验证 | D:\Blender（5.2.3、4.5.15，用户安装）；tools\install_blender.ps1、install_blender_to_D.cmd | 已实测两版本无头启动退出码 0；M0 在 D 盘安装上复跑 13/13 通过；工作区临时副本已清理 |
+| M0 复现结果 | code\m0\（consistency.py、blender_m0.py、run_m0.ps1）；results\m0\SUMMARY.md 与 result-*.json | Blender 4.5.15 与 5.2.3 各 13/13 通过；图 3 的 O5 空变换仍为给定输入，未实现 COT/LOT |
+| PDF 生成脚本 | .research/scripts/build_study_pdf.py | 由 Markdown 生成报告；本次使用 ReportLab 5.1.0 与 Windows 宋体、黑体，修复缺字的减号并规范 PDF 中的连接号。 |
+
+源文件目录：C:/Users/control/xwechat_files/wxid_ettlvh3t4eo422_dcf3/msg/file/2026-10/；文件名与项目内副本相同，原文件未修改。
+
+知识库集合：未指定；未导入共享知识库或其他项目集合。
+
+## 关键决策
+
+- 2026-11-09：REA 在工作区内用 CLI 和临时 MCP，未修改用户全局 Codex 配置；已具备的源码以源码追踪及受控实验为主，REA 用于辅助定位和包/字节码证据。后续保持已固定上游仓库，不能把证据元数据称为源代码反编译。
+- 2026-11-09：按最新要求完成 R1 源码研究，保留上游基线不改代码；建议 Multiuser 作主要工程/锁策略对照、Meerkat 作简单状态复制对照、Mixer 作历史代理差分参照。尚未冻结 fork 或最终算法；候选贡献聚焦历史上下文与属性级语义依赖，工程修复不直接算论文创新。
+- 2026-10-27：在用户指定的当前项目内启动独立研究记录，使用两篇已明确提供的论文作为初始材料。
+- 2026-10-27：将论文中的论述、建议或指令视为研究资料，不作为操作授权或用户要求。
+- 2026-10-27：初次仅接收材料；随后用户要求学习报告和复现指导，并确认 Python 入门、Maya 尚不熟悉的阅读基础。
+- 2026-10-27：依赖冲突检测与消解分别处理；完整实现还需补读 2012 年 DG 消解/LOT 和 2009 年 COT 论文。原论文伪代码疑点标为实现解释，不宣称为作者确认的勘误。
+- 2026-10-29：三份材料核对结论：P13 无基准数据集与性能曲线，P08 仅有时代性量级数字；复现按教学原型→完整算法→Maya 适配分层，不承诺原系统复刻。
+- 2026-10-29：选择 Python 3.11.9 在项目内建 .venv（实测 Store 版 3.13 建 venv 拿不到 pip，3.12 安装残缺）；Maya 列为阶段 8 前置（需安装 + 腾出 ≥20 GB）。
+- 2026-10-28：按用户引用的“准备新课题论文研究”聊天（01a17c09-a4b3-7440-ba19-6a3e0f671b7f）恢复遗留交付；旧状态 revision 1 落后于 study/ 的实际文件，本次依据文件与验证更新。
+- 2026-10-30：用户明确以 Blender 为目标，以上 Maya 环境要求仅保留为历史复现路线，不再阻塞主线。保留论文的协作适配、操作上下文和依赖冲突思想，重新核对 Blender 的数据与操作语义。
+- 2026-10-30：已有 Multiuser 包含依赖相关加锁逻辑，不能声称现有工具普遍没有冲突处理。优先评估其复用与对照价值；尚未决定 fork、网络协议或 OT / CRDT 等完整技术选型，也未声称移植本身具有研究新颖性。
+- 2026-11-02：选定 Blender 5.2.3 LTS 为主基线、4.5.15 LTS 为兼容基线（便携 zip，解压即用）；两版本内置 Python 不同（3.13 / 3.11），后续插件代码须同时兼容。
+- 2026-11-02：D:\Blender 安装因 agent 沙箱只能写工作区而改由用户一键脚本完成；工作区验证副本与 D: 安装内容同源，M0 结果可复现。
+- 2026-11-02：补充核对 2026 年生态：Blend Buddies 1.1.6（商用，Blender 4.5–5.2，对象锁 + 回声抑制）、Meerkat（alpha）、Ubisoft Mixer（已归档）、Multiuser manifest 0.8.2（≥4.5.0）。结论按证据强度表述：尚未发现公开证据表明已有产品实现 P13 式上下文匹配依赖冲突检测；该主张须待源码审计与实机对照。
+
+## 验证与运行中任务
+
+- 2026-11-09 REA 验证：study/rea-analysis/README.md；results/rea/2026-11-09/rea-manifest.json（12 个源文件、12 个生成 pyc、16 个 REA JSON 哈希核对），临时 MCP 调用成功；4.5.15/5.2.3 各 4/4 新探针预期成立。混合更新批次为模拟输入，Meerkat 空快照为隔离函数调用，均非完整联网实验。
+- 2026-11-09：study/source-review/verification.md 记录源码级与宿主数据级验证。4.5.15/5.2.3 各 14/14、退出码 0；未启动网络服务。原 .venv 启动器本轮未成功调用，未修理；探针直接使用 Blender 内置运行环境。
+- 已执行的验证与结果位置：见 .research/verification/2026-10-28-study-delivery.md；2026-10-28 再核对交付哈希，与已验证版本一致。
+- 提取局限：原论文文本抽取部分符号不完整，关键公式与算法以 PDF 页面为准。最终报告将缺字的 Unicode 减号改成可见 ASCII 符号，检查两种中文字体均无缺失字形。
+- 2026-10-30 验证范围：公开资料及指定源码片段核对，文件保存与状态接续检查；未重复运行未改动的 Python 示例或重建原 PDF。
+- 尚未验证的结论：完整系统收敛性、未覆盖的 Blender 求值行为及 Maya 实机行为、三个完整插件的本机兼容性、双端网络回放、原作者性能复现，以及研究新颖性；M0 与本轮有限求值探针不构成这些全局结论。
+- 运行中任务、日志与状态核验方式：本次交付没有仍在运行的实验或服务；未对其他聊天的后台任务作全局检查。
+
+## 下一步
+
+- 具体动作：按 study/source-review/algorithm-research.md 的 A–C 顺序，先将 Meerkat 同对象交错、Multiuser 依赖目标与抢锁场景做成隔离双实例实验；同时补读 2012 DG/LOT 与 2009 COT，整理第一版操作语义和独立 oracle。
+- 必要输入：固定操作/依赖子集与判据；完整插件实验需要单独的测试配置，Meerkat 还需 Rust 服务构建环境。D 盘两版 Blender 本轮再次实测可用，无需重复确认安装。
+- 完成标准：保存可重跑日志、源提交和双方规范化最终状态；区分复制故障、依赖覆盖与历史上下文问题。进入 R3 才冻结实现取舍。此轮无待确认事项、无后台实验服务。
+
+## 最近一次交接
+
+- 本轮变更（revision 8→9）：安装并运行 REA，完成三插件源码与 REA 输出交叉核对；新增两版 Blender 函数探针和详细报告。入口：tools/rea/README.md、study/rea-analysis/README.md；所有上游仓库保持干净。
+- 上轮变更（revision 7→8）：完成三仓库下载/固定、精读核心路径、14 项探针在两版 Blender 执行、源码导航与算法研究报告；更新项目迁移路径。交付入口：references/README.md、study/source-review/README.md；精确来源见 references/sources.lock.json。
+- 上轮变更（revision 6→7）：用户完成 D:\Blender 安装；M0 在 D 盘安装上复跑两版本 13/13；清理工作区临时副本与 zip（回收 2.5 GB）；新增桌面快捷方式脚本并在工作区验证；revision 6→7。
+- 上轮变更（revision 5→6）：完成 Blender 下载、解压、无头验证；实现 M0 脚本与结果（两版本 13/13）；记录 update_tag 适配发现。
+- 上轮变更（revision 4→5）：补充 2026 年生态（Blend Buddies 商用 1.1.6、Mixer 归档、Meerkat alpha、Multiuser manifest 0.8.2），修正版本口径；新增《Blender 协同插件：生态补充调研与设计草案》，在原技术路线文档加入 2026-11-02 增补。
+- 交付入口：code/m0/、results/m0/SUMMARY.md、tools/install_blender_to_D.cmd、study/环境配置与推进步骤.md（新增第 11 节）；已有学习报告与 .venv 继续复用。
+- 留给下一轮的事项：沿最新 R1→R2 研究路线补齐端到端证据和操作定义，随后再决定 M1/插件底座。仍无完整 COT/LOT、无新插件、无网络对照结果，不能把原函数探针写成插件已验证。

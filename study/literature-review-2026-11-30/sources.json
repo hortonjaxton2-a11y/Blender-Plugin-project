@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-30",
+  "source_id": "PL24",
+  "title": "LoRe: A Programming Model for Verifiably Safe Local-First Software",
+  "authors": [
+    "Julian Haas",
+    "Ragnar Mogk",
+    "Elena Yanakieva",
+    "Annette Bieniusa",
+    "Mira Mezini"
+  ],
+  "journal_doi": "10.1145/3633769",
+  "read_version": "arXiv:2304.07133v2, revised 2023-10-19",
+  "url": "https://arxiv.org/abs/2304.07133",
+  "download_url": "https://arxiv.org/pdf/2304.07133v2",
+  "pdf_pages": 26,
+  "reviewed_pdf_pages": [
+    7,
+    8,
+    9,
+    13,
+    14,
+    15
+  ],
+  "visually_checked_pages": [
+    7,
+    14,
+    15
+  ],
+  "repository": {
+    "url": "https://github.com/stg-tud/LoRe",
+    "path": "references/research-baselines/LoRe",
+    "commit": "fc0ed772b631dc7ebc35b3e7fe91c0b90c2cd064",
+    "execution": "not run"
+  },
+  "local_evidence": [
+    {
+      "path": "papers/related-work-2026-11-30/LoRe-2304.07133v2.pdf",
+      "sha256": "3097edc92ede82a1a06f6137b75ab0e08907ff9aecbfc7f943dd6bcfc7474160"
+    },
+    {
+      "path": ".research/verification/2026-11-30-literature/LoRe-07.png",
+      "sha256": "a8e77562a01e90cac934394886a97af2232f2acffe3942b9d830bb740e6034f9"
+    },
+    {
+      "path": ".research/verification/2026-11-30-literature/LoRe-14.png",
+      "sha256": "d49276d3240c06b209fe92f80b943bc73acaf5b701fcdc047ddb63d88ac062f4"
+    },
+    {
+      "path": ".research/verification/2026-11-30-literature/LoRe-15.png",
+      "sha256": "422cbc6ab6e4b0ac1cb84049a9df0ef383dfae3ff01f20d9fb3fdac6dc3079db"
+    },
+    {
+      "path": "study/literature-review-2026-11-30/P12-ntu-bundles.json",
+      "sha256": "846c2a9e97b2d02a5174825aff66f4e5e68f89c2b333209ec2a5e9fa7fa9fb49"
+    },
+    {
+      "path": "references/research-baselines/LoRe/src/main/scala/lore/backends/OverlapAnalysis.scala",
+      "sha256": "e15b68b50758320e741d2795001c4397231330bf57b9825c919476044186cb5f"
+    },
+    {
+      "path": "references/research-baselines/LoRe/src/main/scala/lore/backends/Util.scala",
+      "sha256": "b974477dd0bea3a52fde917f611f08e79a7cf66c11e8c36dbbea6fcaba82c36a"
+    },
+    {
+      "path": "references/research-baselines/LoRe/src/main/scala/lore/backends/ViperBackend.scala",
+      "sha256": "a50ccda35a554b33ab0326dbcf3e0921b945472c139bd71b696abd68a53138a3"
+    }
+  ],
+  "remaining_fulltext_gaps": [
+    "P12",
+    "P18"
+  ],
+  "claim_status": "comparison only; novelty unconfirmed"
+}

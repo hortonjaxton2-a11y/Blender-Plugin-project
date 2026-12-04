@@ -1,0 +1,1014 @@
+{
+  "source": "C:\\Users\\control\\xwechat_files\\wxid_ettlvh3t4eo422_dcf3\\msg\\file\\2026-11\\blender_collab_research_20261128(1).zip",
+  "sha256": "8678d67336aa1bdb6cea8a680ca1708f7b41824ab6c978b8a7ed219d7b378a50",
+  "bytes": 7581472,
+  "extracted_files": 201,
+  "files": [
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/01_progress_summary_20261128.pdf",
+      "bytes": 512707,
+      "sha256": "9ce74d7253caa534b28e87f044bb77d5423cb01ee9195b4dec083abcc9383c1b"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/MANIFEST.txt",
+      "bytes": 11128,
+      "sha256": "1474b24d85d12588b2f0a93180bd77e89bca3916ad995497fd5207c9ad6b90fa"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/START_HERE.md",
+      "bytes": 9420,
+      "sha256": "31d5425b7c6b917d8cc6cd2dfc1e20a45f96a52368c7bbfa9990c7e81dda0b92"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261121_c2-proof/scripts/c2_degenerate_check.py",
+      "bytes": 862,
+      "sha256": "5ac26d122fed94ce39ee61f1d826baa0f37ed2ba715d13ba98052c552454e42b"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261121_c2-proof/scripts/c2_mincut_check.py",
+      "bytes": 7842,
+      "sha256": "bc32a5cf70f1ba9a668bdf469a71c7a2bcadbc578d1db68e922002b6c471d1e6"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/c1_capture.py",
+      "bytes": 22260,
+      "sha256": "536fe7b33022d05adb909da950cc00032721769efdaa20a807047cb66f753188"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/c1_client.py",
+      "bytes": 34480,
+      "sha256": "40c7fc1c19033a7c74f5edbb44cf6938c52fb00cd946a56ec79f56358e52c567"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/c1_net.py",
+      "bytes": 2518,
+      "sha256": "c08b12a107a28e827939801c256d1cdeacc69361c946031fc4f91ef3051efa69"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/c1_recover.py",
+      "bytes": 8355,
+      "sha256": "b30394620244b2ff4e8ca9da20da55110ccf1c65b4b2951c83ec73ad67f8af97"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/c1_replica.py",
+      "bytes": 11118,
+      "sha256": "3e1b1fca8094284c53827fd607d1d6fb81abc47b32eeb5126a2fd81487d44991"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/c1_round.py",
+      "bytes": 5078,
+      "sha256": "d0a2871a410bbbb3e2559fbcbaabbcbae4f001b5ad8889d8a83fe574099010ab"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/c1_server.py",
+      "bytes": 8860,
+      "sha256": "a60f5b67bb8b7b6066e6126471801cf4c4d410bd764a90b1b9fcb97f74ced5c7"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/trace_to_ops.py",
+      "bytes": 4719,
+      "sha256": "6ca07da83ad48f676af78375b64833c8f4bdcf1d40ce253b77dc26fae0d9f444"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/dist/c1_collab_20261127-2332.zip",
+      "bytes": 57945,
+      "sha256": "8b224f77bb3435cc6c4003399e6e701b5a6457ce93fc469331cebfd5d77c0ae2"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/study/analyze_logs.py",
+      "bytes": 5721,
+      "sha256": "2a0f8f6bf1f54077f32eca7112b3770813c12f363a474b3b0c5596cf0b3023cd"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/study/make_schedule.py",
+      "bytes": 1313,
+      "sha256": "274eecbaca653b49fd8f231ddad866fbc8169c31750b232b5a0392682a4239e1"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/study/run_condition.py",
+      "bytes": 3471,
+      "sha256": "78455a6e95c2eed012bfeb29c47e78de8ce900a06429013f3f0b9d98fcee70a4"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/bench_bot.py",
+      "bytes": 8305,
+      "sha256": "b83adc87ea8268391a505c7b93b04d594ceeaedff5726c7e8f43976885c8cfce"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/e2e_client.py",
+      "bytes": 11764,
+      "sha256": "b6d853629fde290140d26ae0d32b6a96e3853ad367a3163447b624029e9d5f91"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/gui_fidelity.py",
+      "bytes": 13281,
+      "sha256": "111a9608bbc775885dac3296dd384f273a0dc5ed48d16ff18813d02cce99cb7f"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/run_bench.py",
+      "bytes": 4890,
+      "sha256": "efd0afcefae4dca5b4b1ccd4413ffd45e354bf0159237fc64f614aced3aca672"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/run_e2e.py",
+      "bytes": 8474,
+      "sha256": "1d2590e8c43e8918ab3c68429a84a0cb2737fe183f169f99aad654d670e0cf76"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/run_strategies.py",
+      "bytes": 6090,
+      "sha256": "c67072984b6eb72e290396c6c9512992b13a41378dce94bea8a24a3b217e7982"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/test_inplace.py",
+      "bytes": 13164,
+      "sha256": "d2d7d93eaf202aeef48997d9668a5b25e39bba1b479741cc35ab2c64a8ac3526"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/test_raw_delta.py",
+      "bytes": 1227,
+      "sha256": "6ce23d865a23292cf6eda9c2de462c8adaf58a75c799f10407ce1751368790df"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/test_recover.py",
+      "bytes": 5241,
+      "sha256": "d8539bd120c936fd30673c0924a1792646a6f284ed6af27779a0853690ea7444"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/test_undo.py",
+      "bytes": 17765,
+      "sha256": "c4ebe8c2a5ff1ceb1a38911de51c81d37b4fa14754a7cf4d221a9eaca0ba88d9"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tests/trace_replay.py",
+      "bytes": 13956,
+      "sha256": "127a8b59b5bd3b7ff87abe9b9317966b18d906321e578d294eddb05fbd80d671"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tmp/recover_check.json",
+      "bytes": 655,
+      "sha256": "3f19fbf2390dc0a9efb8770020047c7121d9bd2618af2cc51044baa4edb82f3a"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/tools/make_addon.py",
+      "bytes": 1332,
+      "sha256": "9ad765e28754676ce892529616f2d316b80922b69d94508ce764ecc8b421a8df"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/__pycache__/c1_capture.cpython-311.pyc",
+      "bytes": 46639,
+      "sha256": "a2c6d05a0fb484f053849b8847b345bdf578f9344e6aa5f7e251246e03404b6c"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/__pycache__/c1_net.cpython-311.pyc",
+      "bytes": 5690,
+      "sha256": "2e68f7d3154cd4e390d4e32a0f469b4e74a0fd25e27b844e07ab6632f53b6e81"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/__pycache__/c1_recover.cpython-311.pyc",
+      "bytes": 18979,
+      "sha256": "defb8bcbb87e6d262b558088a81ee0bb31304d16697ebd643379a8635887da38"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/__pycache__/c1_replica.cpython-311.pyc",
+      "bytes": 16726,
+      "sha256": "5146e39ef172bf8345fd081c8ffd9f8591eac2f18107ec4f26cc34869d9035be"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_c1-prototype/__pycache__/c1_round.cpython-311.pyc",
+      "bytes": 9837,
+      "sha256": "5383a3db750e75ebb30cb7693cde9f50d485502319f0612d232628f24ba791a6"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_trace-recorder/blender_trace_recorder.py",
+      "bytes": 22702,
+      "sha256": "881e20b5aa64eed4978ff77532aeb1195eef9c1b1e325b0f66ebe771aecec535"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_trace-recorder/RECORDING_GUIDE.md",
+      "bytes": 4120,
+      "sha256": "57bf3e028b9057c100c576e81924ec4503420a3b63a66cb8409d9ad732c66cc1"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_trace-recorder/recording_manual_20261124.pdf",
+      "bytes": 345480,
+      "sha256": "c8a1c7d0c9a2b44dc1aa543a66a0893c399402cef7f950e9a8b68f8202e3b00f"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_trace-recorder/recording_script_20261124_20261124-0601.pdf",
+      "bytes": 293490,
+      "sha256": "19742ab09b541488211f940d67655bf90b81f23ad0c385fe4c91fed0a8b7817c"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_trace-recorder/trace_analyze.py",
+      "bytes": 14359,
+      "sha256": "a270c08d9c77cdc9ee205a171d254e39264388c6e77d045cb6268a8727109ff8"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_trace-recorder/dist/trace_recorder_20261124-0600.zip",
+      "bytes": 36142,
+      "sha256": "d1a3cc92ddf3f648a6c8ea7bf3a9c42633d9978ba00e9b412e0ce7383efe5128"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_trace-recorder/tests/gui_test_recorder.py",
+      "bytes": 10723,
+      "sha256": "e8a502ec96b5be443ffab1b82756d47b22543078b9b48cb62aaf081f12e1c34f"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_trace-recorder/tools/make_recorder_addon.py",
+      "bytes": 1037,
+      "sha256": "1658ca57f32dd9dfc6ac3de41fc507b3d7354d1e1a849b1b05d59f6338f402c0"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_trace-recorder/tools/normalize_traces.py",
+      "bytes": 1947,
+      "sha256": "159f1bdde11f84ce495d6352043dd3767ce7d5d6eaf8fad6cf49498d7d261237"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/results/smoke.jsonl",
+      "bytes": 1635,
+      "sha256": "fe2e8be29f04ee7cd05501ede3deb3cd0cb65c315e04592353cd896953e10048"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/aggregate.py",
+      "bytes": 7879,
+      "sha256": "495ecde2e3b1f353cbbcc9a9f2787709b582d7fca6559f4181bfc79fa9fef7de"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/drd_check.py",
+      "bytes": 5290,
+      "sha256": "b153c9b6242f9b01d74ca780da44c9a19db0e7ffa4c36bcd45f06c03bb5cd913"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/drd_own_check.py",
+      "bytes": 6577,
+      "sha256": "f99f387b657f15e1ec9083b418b8012e2f39c15b57e4c290c0ba910634db00b3"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/fig_tradeoff.py",
+      "bytes": 5189,
+      "sha256": "0b4111893a750b9ee91b775ad65fd7ec8b0707eab73595e44fe1967b34b71995"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/pair_compare.py",
+      "bytes": 3250,
+      "sha256": "0fe4e68d6e67b95a30fcd1fa34d5bd052854aad60df81de6d272250e0bef7c6f"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/pair_matrix.py",
+      "bytes": 6218,
+      "sha256": "4c1beb208bf3263c7244c6a890401c4edf40161b892231eda010c3d49f10bd3d"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/plan_exact.py",
+      "bytes": 4083,
+      "sha256": "9d1f02b0b86714305124ddf525f43002a9f065adbc65c25f642b9924e0563a24"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/plan_gap_dump.py",
+      "bytes": 2717,
+      "sha256": "1013a9120502e11ae288603922304a66bd1ace6606543b55c1cec7007dca9e63"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/plan_gap_solve.py",
+      "bytes": 4378,
+      "sha256": "ed5b69faa63e6977a9e5e0c40a0a17d91bad7440a0ffd297b8c7b2adddd07d3a"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/probe_reads.py",
+      "bytes": 4045,
+      "sha256": "9cf0cc7cca0dd81bd5d500c017aa642db166e59dd85150ce4449acd49600cfb5"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/robust_summary.py",
+      "bytes": 4618,
+      "sha256": "b9dea63cfff81051217e250d1d3b920c2b5052358febf0d2a2cccefc27eec1a1"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/run_sweep.py",
+      "bytes": 2523,
+      "sha256": "a5fa5661445bc48cfd0644a2e3978f39c37a935aecae94f708f4fd51694e7cb5"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/significance.py",
+      "bytes": 7382,
+      "sha256": "54aec5f38626c2ee29573d7181f085203fd357f8337223390d73892755acf721"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/sim_collab.py",
+      "bytes": 92402,
+      "sha256": "0eeb7dc77cb6a975f4e98cb9ba5f79fae815ee55beaf477e68822deccfcb4b20"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/__pycache__/plan_exact.cpython-311.pyc",
+      "bytes": 8327,
+      "sha256": "ddfa3c171fd9960468449cfd30e9ec57ed4bf2289082be3e724fc8866ec8ae9f"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/scripts/__pycache__/sim_collab.cpython-311.pyc",
+      "bytes": 203064,
+      "sha256": "2d30f268704a09b49f8e441b0b63a66c9af493a476e732b067988cd2956787be"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/calib_real2.json",
+      "bytes": 499,
+      "sha256": "08b7cfa7043e46f2c440887da56d6e43c0bbba10e641f71c9c2d7ead7ca31d95"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_ablation5.json",
+      "bytes": 215,
+      "sha256": "aee52d7fe1d826dd71e720ff9d68c60e1634b1ac32d250e0a5ba6b14e20f081e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_exact_calib.json",
+      "bytes": 236,
+      "sha256": "2a04f7f97a4aad63a598213db790a44a7c9a2954724ccb03d6ba283cc13dc4e3"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_exact_calib2.json",
+      "bytes": 233,
+      "sha256": "9082139a8a3ad80def5768918d477e2ec9c16a90ddf50f23c3de34b738e26f1e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_exact_main.json",
+      "bytes": 195,
+      "sha256": "8b0f9810c5005cb92d1f445c6d3e4b5ba05925f646888f20b54a44309d53f19e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_exact_main2.json",
+      "bytes": 192,
+      "sha256": "ef7c053e20c1b43fab8af80ec503eacbe026672d0b7e588ca2d44e96da59139e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_exact_sens.json",
+      "bytes": 220,
+      "sha256": "abd7fcd4304cd8ffa3dfd160574452ea8acbfe686da8a84f7e2d49b004e3a532"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_exact_users.json",
+      "bytes": 189,
+      "sha256": "0f055fcd06acf80f4e1bb53f5fd1d405702642e6db98b93e03734494edf7b4ae"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_final6_calib.json",
+      "bytes": 283,
+      "sha256": "233c173350106be24a73722075dc6933f472399fd718a785f2c35e8fc29bb8df"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_final6_main.json",
+      "bytes": 230,
+      "sha256": "370a2273a0cea67b1f56301276443cbb465dc84da103b67f20c67453a6b85a19"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_final9_calib.json",
+      "bytes": 239,
+      "sha256": "ddb801c35bc4c5f0e62fc90c60e0e49bf19536f90261c840cc39ea0e810e2c7e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_final9_main.json",
+      "bytes": 198,
+      "sha256": "1e585d2b768e41d402a122a015e98ee4b7856425a4f14bb2c169a3ba58879091"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_plan_gap.json",
+      "bytes": 191,
+      "sha256": "cd50444eec0bf788b71febbc9ff1670e63c03d5023d1d45f6be744ebbb3a8283"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_sens_final8.json",
+      "bytes": 241,
+      "sha256": "0e7d9e12b456a1588955f2465218843632d7e906ca2282c09bbde84977898683"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_smoke.json",
+      "bytes": 131,
+      "sha256": "43a45245fa77c58e9a16890bac3db589883a2068bfde59ff9ed37af23b7cbea8"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/grid_users_final8.json",
+      "bytes": 210,
+      "sha256": "cf75b049a6678387103ba696c7c1aed74552586a1a4a553e5f30404884bf1789"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/smoke/jobs_0.json",
+      "bytes": 154,
+      "sha256": "37be0f9168f19b42d5c65d414e3e9c065c1fbda1bc7a219926e561ef7859ba3e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/smoke/jobs_1.json",
+      "bytes": 153,
+      "sha256": "57c4b79ae51e8a0565c6205284844cfa9a9fa96ee535b3a6ed467aa18d423ec2"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/smoke/log_0.txt",
+      "bytes": 95,
+      "sha256": "43f36045a8c34619d4d0c2372384bf23ffaee0562e9b56c97c4b190dd93b77af"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/smoke/log_1.txt",
+      "bytes": 95,
+      "sha256": "f275bca401f093f284d45d25ab03acb9fa1140d3150f4faaaffdfe9a27520721"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/smoke/out_0.jsonl",
+      "bytes": 828,
+      "sha256": "36849b017c6309e6fd21ca6331aa321848fdd5f441cc607a86da531e9128378e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/02_code/20261123_value-sim/tmp/smoke/out_1.jsonl",
+      "bytes": 807,
+      "sha256": "fbb7da57bdc7b343ddaf07097262bcdd26a6296803e39a3b9f9b07f5a34bbc57"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/A_simulation_main/fig_tradeoff_final9.pdf",
+      "bytes": 28018,
+      "sha256": "ee2ebef9e5c88372ad4a6b6b42b6d55799c68f2052d17b935f2c49a242ca0703"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/A_simulation_main/fig_tradeoff_final9.png",
+      "bytes": 137228,
+      "sha256": "4db8730547fe4d3f47f24f029919b314e97c80401bb1a6d902137b49945414c8"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/A_simulation_main/final6_main.jsonl",
+      "bytes": 2186950,
+      "sha256": "81a5b671f562b7c0c3a3f9c1075648f8b8795d508068839cedf8494492299bc6"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/A_simulation_main/final7_main.jsonl",
+      "bytes": 554938,
+      "sha256": "bf955294b3f29295530740e249f9e0bb1e8b85b4fbfde5f90ccfc194af7a9331"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/A_simulation_main/final9_cells.json",
+      "bytes": 5448,
+      "sha256": "1bea69f77bce8c097aa114d4c685b652e5a323c69c9c0da79753ff73d4a40783"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/A_simulation_main/final9_main.jsonl",
+      "bytes": 549173,
+      "sha256": "1337e3255243ae036bd11e7b402370c5e7aacf35900835a40ec396c80729d1b9"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/A_simulation_main/final9_main_significance.json",
+      "bytes": 93209,
+      "sha256": "16831ef58aa08722bbe59bdf8ec8d73d865b3e475ae930ad32b8a9dea7310b33"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/A_simulation_main/final9_main_significance.md",
+      "bytes": 18641,
+      "sha256": "4527794e28f60bdfb317edc42a0bf8e664fbb09c4f60e35d55433368905f039d"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/B_ablation_earlier_code/ablation5.jsonl",
+      "bytes": 1556518,
+      "sha256": "0a00690b13c01d5b795cb40ee899e3bd2c45b05ac9809dbcec2d6ce5a574fe43"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/B_ablation_earlier_code/main5A.jsonl",
+      "bytes": 5265605,
+      "sha256": "49709949f507af3353035cc8ffb4de21c9cfcc516cb5298bb4b763ae44307439"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/B_ablation_earlier_code/main5A_significance.md",
+      "bytes": 13230,
+      "sha256": "43978cdf16e6773e36ba78d7abd75dc6b061eb2f847579f2a629d10a87a313d9"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/B_ablation_earlier_code/main5A_summary.md",
+      "bytes": 12396,
+      "sha256": "96724d931255dc775d8ef23a91d5706eeffe98c508d3460f890e157e114cf5ba"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/C_simulation_calibrated/calib_real2.json",
+      "bytes": 499,
+      "sha256": "08b7cfa7043e46f2c440887da56d6e43c0bbba10e641f71c9c2d7ead7ca31d95"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/C_simulation_calibrated/final6_calib.jsonl",
+      "bytes": 2713003,
+      "sha256": "239a9ae4ea24f0d4efde935d8b4db5d5c7b12f548b605127d8d624e43e9aaad7"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/C_simulation_calibrated/final7_calib.jsonl",
+      "bytes": 575400,
+      "sha256": "56b07516d56748a662c883b5249dfd439c7db8e248fbcd96aa3a695ccc06e57e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/C_simulation_calibrated/final9_calib.jsonl",
+      "bytes": 573087,
+      "sha256": "e55e14d935a131c00f626369232b5aec051980e2ccc9f8e85ad2202d2b39ecfc"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/C_simulation_calibrated/final9_calib_significance.json",
+      "bytes": 94875,
+      "sha256": "ae0bb61e36d99bbb33c1da2dbc61544b62270ca31d171d011f3264b6ed3455d8"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/C_simulation_calibrated/final9_calib_significance.md",
+      "bytes": 18746,
+      "sha256": "c5eff4a92fb623c3cd1f6ae9640f2238fbe3b658c3da4da61cd8b6442b1034bc"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/D_robustness/exact_sens.jsonl",
+      "bytes": 474445,
+      "sha256": "ee91e08e7b8e14a8659e18d2fdd026cad36e903eb204c0493abfcb14bd1f9587"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/D_robustness/exact_users.jsonl",
+      "bytes": 256254,
+      "sha256": "a2333660788f80b89c063531de2f422b06214ace294c17bcbaf73bd51773b664"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/D_robustness/sens_final8.jsonl",
+      "bytes": 1427618,
+      "sha256": "7e1c4b2a3e5e7bbfd3089620ccf93e996295f62de510d7cd2568aa29333569d4"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/D_robustness/sens_final9_robust.json",
+      "bytes": 17488,
+      "sha256": "67cc35f918b91d175f5091c01d7b9db421b55ab496e2f32fca2d184a9f4ca2ca"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/D_robustness/sens_final9_robust.md",
+      "bytes": 5200,
+      "sha256": "952885cbbca795e3fcfb0ba77287be70e5eb1aa7e8ca7452f4fb13e201f472e4"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/D_robustness/users_final8.jsonl",
+      "bytes": 751487,
+      "sha256": "0b301a4c068c23ee293ab79f5b22b96eb39283a9e7bcdbc5170ab84462469fcb"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/D_robustness/users_final9_robust.json",
+      "bytes": 10917,
+      "sha256": "2770b5f723e36d336e1889d6fb2b888bb9e08477c2d8a0a3e78a44d330c397e6"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/D_robustness/users_final9_robust.md",
+      "bytes": 3301,
+      "sha256": "aa422091fec2306f0b28823db378c050e2edca60c5fd643ca5955d58406575ac"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/exact_calib.jsonl",
+      "bytes": 394927,
+      "sha256": "3274581f846634f7e8670569a3b54dfdc823c0649ca7917c50c0b4616ca56222"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/exact_main.jsonl",
+      "bytes": 378944,
+      "sha256": "6d1bde6338c1581a9d0e022c6a27f72b8ea59e9af11719a744ed2ed0e9dd31a6"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/exact_vs_final_calib.json",
+      "bytes": 4997,
+      "sha256": "f5bad9e814e125279761d2447b6900324c72dbf8d40bc02afbd061ec242025e9"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/exact_vs_final_calib.md",
+      "bytes": 1137,
+      "sha256": "1fab09b83352996f1eefb682e034dd0287f11e7fe2507b6a38d6247d9dc58c3b"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/exact_vs_final_main.json",
+      "bytes": 4941,
+      "sha256": "3a165506147cc06b7c17565c4ff60e6c42c684a23cccda83bd2d94ed47f307b3"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/exact_vs_final_main.md",
+      "bytes": 1117,
+      "sha256": "88969b412988fd29a14762ebeeac1506132b5b9c049f205b25f4872b0c1b5c25"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/exact_vs_final_users.json",
+      "bytes": 5043,
+      "sha256": "5d985be7a5d508ad25451ba7821bbcc55d07610e0191efd615cd055a53c4f776"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/exact_vs_final_users.md",
+      "bytes": 1133,
+      "sha256": "d5d0f3e6905e81b9c2b72b783fe14aa9618b7fd1600793fd62efa8dbcd7019e8"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/plan_gap1.json",
+      "bytes": 254207,
+      "sha256": "0210d513a2a8b3b9bb0d77a95e6496a06e1a33e54af591dd7b7d2055f5f655f7"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/E_planner_optimality/plan_gap1.md",
+      "bytes": 1195,
+      "sha256": "0b8fc6724cd4c255bde078f8b6fad136d9447222a5cbf73ecece9a2fb5b6a56c"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/F_theory_checks/c2_check_run1.json",
+      "bytes": 279627,
+      "sha256": "e529206eba8739b5dba3b0df8533d5d57868df1368bb674e5c2cea8e0adfa036"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/F_theory_checks/drd_check_v8.json",
+      "bytes": 2871,
+      "sha256": "a9028e3621a50e5463cb0f3e44740892bbc13c8190b5ed0bc383fb5cd4b5142b"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/F_theory_checks/drd_own_check_v1.json",
+      "bytes": 2263,
+      "sha256": "25c475400e744ea839a971bfed2a96e0fdd715f4dee4beb669617da449e90add"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/F_theory_checks/pair_matrix_v3.json",
+      "bytes": 24638,
+      "sha256": "5455ddf1628325c857dcebbe12cabf46853a78a2c03a4e826d195fa88c41e48a"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/F_theory_checks/probe_reads_v2.json",
+      "bytes": 1243,
+      "sha256": "a9fd04fb9b6cc441b07e2317c09b7c5c248b60fcaa6f62d9b5552cd7b1650879"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/capture_fidelity/fidelity_run8.json",
+      "bytes": 13625,
+      "sha256": "4eb30e471e9650f5a4268a9f4b23fcec92fc1f92d634cccc8690543a6797ec26"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/end_to_end/e2e_recover2/client_alice_4.png",
+      "bytes": 316381,
+      "sha256": "9f6f3f0f0385e3dd52f8e4f6d3c2082f23390159b3b36334021d6c4f7126a4df"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/end_to_end/e2e_recover2/client_alice_6.png",
+      "bytes": 304724,
+      "sha256": "786d4f0dd6cea7a02579e588c9cae07dc0dd40f93933ddc1641f9d1c715d6978"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/end_to_end/e2e_recover2/summary.json",
+      "bytes": 3324,
+      "sha256": "572d5cafaa8768c38a6fd0d62f773108c2b752ebae300b3e5acb749c224548fe"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/end_to_end/e2e_reg_conflict_20261124/summary.json",
+      "bytes": 4271,
+      "sha256": "c262f12604818b893b6087664978ac100e94ca13bda6f47deac56bf4925be28e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/end_to_end/e2e_reg_redo_20261124/summary.json",
+      "bytes": 5761,
+      "sha256": "bd3352afd8dbc7325c459069da6b457478be7932450eed0e42d6c84d0948ee60"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/end_to_end/e2e_reg_undo_20261124/summary.json",
+      "bytes": 5782,
+      "sha256": "53f28ca203d6fb38ab8c1d836f6512a41c63a501438fbfc47db6dd57d8e5fa08"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/loss_notice_restore/run2_summary.json",
+      "bytes": 1276,
+      "sha256": "d45165a1a00f95d162ff553ea44b01bccbd22ccf4ad0a244e7f77d87a8e2d44c"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/scale/inplace_TO1.json",
+      "bytes": 2149,
+      "sha256": "4dc7297262dd0f191be6cb6324ebc3f1208e59abaabf55fe2079804a05563e07"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/scale/bench_run3/summary.json",
+      "bytes": 6611,
+      "sha256": "d66f191e483067980cbc7ed50dfe5e82a5e3d281ea2a9f4d1eb86d53f5b0988f"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/scale/bench_run4/summary.json",
+      "bytes": 1666,
+      "sha256": "0454adc3e0168c618de670a2c37d15b85f3b6295ada2b06f56cdd15f693c36b8"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/netem_d0/summary.json",
+      "bytes": 887,
+      "sha256": "cb3d0966b114a032b99176f7e8b42d5f0a530bdb1fb7355f94da93bfb3b87188"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/netem_d0/summary.md",
+      "bytes": 202,
+      "sha256": "1475c537d1ab70302a747b26d151daa27b4592bdb095766e82acc93360350d4c"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/netem_d150/summary.json",
+      "bytes": 895,
+      "sha256": "9c7fd50dd0b261d8cc913dbf4957759a52f197cf87b3f7ca08fa6a1a0e529495"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/netem_d150/summary.md",
+      "bytes": 202,
+      "sha256": "997c9b76c5e0bf15509f281926970772fe7d352e4f31d7deb1863f38b4f6ec2e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/netem_d50/summary.json",
+      "bytes": 892,
+      "sha256": "13be712d1379aa7634b249b81ac04f7cecee6f287c37cb5a5286aeae796852b8"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/netem_d50/summary.md",
+      "bytes": 202,
+      "sha256": "d513a4dcc114e8d7f2e013105078e5de594e9a8e70f1255cbb89107c363b0ede"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run1/summary.json",
+      "bytes": 8037,
+      "sha256": "7b4d134c48dbc4972e876b0cafa6e39749751a0db70e696cbcfbe9603df3455b"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run1/summary.md",
+      "bytes": 661,
+      "sha256": "188c6619e6bea843602a31c0ac7afb45012c19276932862a1d8054f4da920d1f"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run1b/summary.json",
+      "bytes": 5368,
+      "sha256": "770b6b629b1b862353d1b4a2df51e568213eea61061764a418a51f70378e47ca"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run1b/summary.md",
+      "bytes": 496,
+      "sha256": "03b92ec846a59459f662ad07d6e6bb1b88791ac79a513c21ca4ea5e2fc5d465b"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run2/summary.json",
+      "bytes": 2691,
+      "sha256": "091cf65bde083dd2e5f2c1fb22873fd1f5f05279f8d9bef9a7795dff350c96ba"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run2/summary.md",
+      "bytes": 322,
+      "sha256": "7e8f15c958777e0a7543b69f2ea26b60afc9dc11805c66edea7081b2bd836b9a"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run3/summary.json",
+      "bytes": 2697,
+      "sha256": "e5583808adcad90ecabd23270d6eb669af9872a237c85d6ea124f969ef8af229"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run3/summary.md",
+      "bytes": 327,
+      "sha256": "cbc87dec5c99ab20e76b31ea13b48a5cdda5c6719db063c93496d90c8e1684f3"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run4/summary.json",
+      "bytes": 902,
+      "sha256": "8cf4909ff624d47862b498fd50e56bae5ec4e5f606eabf424c25aaf548ac4b7a"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/strat_run4/summary.md",
+      "bytes": 207,
+      "sha256": "4546df570106bbf4258e8747ddfdd851b0d6fd49e1df899a3e338ce521fbc8d7"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/study_lww_check/summary.json",
+      "bytes": 884,
+      "sha256": "edac497a81735c824b4fe31c1ece5be37fa96490baabdd7d0c59aba4bc98d245"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/G_system/strategies_network/study_lww_check/summary.md",
+      "bytes": 262,
+      "sha256": "8905c12f75428d4817560534649b68b4288c4cb020f02e4f5dee9f9393893d6e"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/sphere_calibration.json",
+      "bytes": 459,
+      "sha256": "538bbb633a130ef852c9036df8e0338827e617394f4741a18955b7e573dd7bf4"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/sphere_merge.json",
+      "bytes": 3305,
+      "sha256": "81fd602ecc72e96427c510dadeb54f3e0c4e9d32424ca7afe48fd95712ff0314"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/sphere_report.md",
+      "bytes": 1512,
+      "sha256": "1faffc752df2d205a972a6b7142b6919faa40fda913c9c5672c54393918b6b9c"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/sphere_stats.json",
+      "bytes": 925,
+      "sha256": "a43bbed6d9e31b3ef4b4b24d1d3a0c71d83c16a092e321a0e37dc51a49913658"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/sphere_stdout.txt",
+      "bytes": 1512,
+      "sha256": "1faffc752df2d205a972a6b7142b6919faa40fda913c9c5672c54393918b6b9c"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/table_calibration.json",
+      "bytes": 386,
+      "sha256": "3f0b9c3503a1054f755c370f341a337436feb4c66f918aae9ca383240c728246"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/table_merge.json",
+      "bytes": 2921,
+      "sha256": "445fdd608c7f6bed520e8f7cba08cea3af732c2e2a60e56df54f0ad66cc1c3da"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/table_report.md",
+      "bytes": 1419,
+      "sha256": "b8c6bf58ac82e7230d413641ed43b9dee134dc1d4dfbd2e927760b386a38fd1d"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/table_stats.json",
+      "bytes": 1014,
+      "sha256": "c6152e1416b6e25a2d98a78438dd92c2a4d39c3d4d949e7a655dd626d587c403"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/analysis/table_stdout.txt",
+      "bytes": 1419,
+      "sha256": "b8c6bf58ac82e7230d413641ed43b9dee134dc1d4dfbd2e927760b386a38fd1d"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/merge_replay/real_sphere_v4.jsonl",
+      "bytes": 83024,
+      "sha256": "52c605fcfd78f2e36de195b260eab05016ffd806846d67be567dce24b1a7c4ff"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/merge_replay/real_sphere_v4.md",
+      "bytes": 1477,
+      "sha256": "59c4cc3795f3f2d34e5165ec919d5e362a626ded86fabc0e965253523a2d9bba"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/merge_replay/real_table_v4.jsonl",
+      "bytes": 74573,
+      "sha256": "44bd2e14b002fd7dcd02f256dbd912876881c9dbfed7253ad3d8af678540e45d"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/merge_replay/real_table_v4.md",
+      "bytes": 1452,
+      "sha256": "e74c2aaa971c3805e18d3f2c4719bcdc2f5822900d3efccd3c1cfb1b91550ac1"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/model1_table_base.blend",
+      "bytes": 510631,
+      "sha256": "9f57edba1f00bab6be1220d55a4fb0c198f9225a875f05bb19d81f81afc1a214"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/model2_base.blend",
+      "bytes": 556304,
+      "sha256": "0647f20a56c31df733b6244ad9ee8b860e99b3f49ddd2521fdea5d838f633cb5"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces/base_Sphere.blend",
+      "bytes": 532652,
+      "sha256": "7742b3ee8093c62b0f61f10de1bb4a3ba0a95d5e0e59d63a3335419172a111f2"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces/base_Table.blend",
+      "bytes": 512015,
+      "sha256": "f353699d7c03adfa6365b4aece960dccb77f503deff4458ebc101fd6710569eb"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces/trace_A_Cube_20261124-042656.jsonl",
+      "bytes": 62028,
+      "sha256": "bc53478f36977b153903b5fe3004048ff17a061d1cc1d5b1e7126a1d0a5b7ae7"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces/trace_A_Sphere_20261124-054919.jsonl",
+      "bytes": 235612,
+      "sha256": "a53e4ae29e4779634be9d79377d2ba8ff6825b78520703aee5a89dfec1929bd7"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces/trace_A_Table_20261124-053526.jsonl",
+      "bytes": 86193,
+      "sha256": "7841fc94cd226ac9de0ffa963b9e917123b32c35df00dadefea03e14cfd985f8"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces/trace_B_Sphere_20261124-061251.jsonl",
+      "bytes": 362964,
+      "sha256": "b63439bd4dff61e45274dcd8489a2c31a150483601a3747074830ba3c5cdcf28"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces/trace_B_Table_20261124-060549.jsonl",
+      "bytes": 94310,
+      "sha256": "10ed0003d6e54de3ebf73dc531ecfce5966fe7a729d612c2dae049905986943c"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces_norm/trace_A_Sphere_20261124-054919.jsonl",
+      "bytes": 235708,
+      "sha256": "24cda1bb9650d0cb20d1fc0b7e2f3245b176d8d1ae59ffc1554aca08c6962bf8"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces_norm/trace_A_Table_20261124-053526.jsonl",
+      "bytes": 86289,
+      "sha256": "cf7721b167d9e2cc5cb552e60c918b87f4afe8379d04e81faa6f877730cbba10"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces_norm/trace_B_Sphere_20261124-061251.jsonl",
+      "bytes": 362964,
+      "sha256": "b63439bd4dff61e45274dcd8489a2c31a150483601a3747074830ba3c5cdcf28"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/H_real_traces/traces/traces_norm/trace_B_Table_20261124-060549.jsonl",
+      "bytes": 94310,
+      "sha256": "10ed0003d6e54de3ebf73dc531ecfce5966fe7a729d612c2dae049905986943c"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/I_user_study_prepared/consent_form_20261124.docx",
+      "bytes": 36231,
+      "sha256": "d35f6597d158d12202895443f17cf58d3d30e99e8f8f3526065651b4126ed744"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/I_user_study_prepared/experimenter_manual_20261124_20261124-2235.docx",
+      "bytes": 37882,
+      "sha256": "7741d6e99c9d22c2297b2c874e9c2c2dcf0b221a2d972ee1ea654108904f8e94"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/I_user_study_prepared/questionnaire_final_20261124.docx",
+      "bytes": 36014,
+      "sha256": "07d086894b7abf5390ffde9793451feeec30a08347725036872d9fa6f7f07548"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/I_user_study_prepared/questionnaire_per_trial_20261124_20261124-2235.docx",
+      "bytes": 36706,
+      "sha256": "4c8e0d783c6583ebb5516c6aac70dcddc814154d3e3f440d9125957ffbc61a37"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/I_user_study_prepared/questionnaire_template_20261124-2235.csv",
+      "bytes": 173,
+      "sha256": "b9c84a54c8def09e13ea00230fe763d26f6145758523b13a9e41cdb226a7eac6"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/I_user_study_prepared/user_study_protocol_20261124_20261124-2235.pdf",
+      "bytes": 288761,
+      "sha256": "9007c3b22e2c936b2648d0ef6debc0374bbef923e98b2b4e5426b13bd4b9b105"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/I_user_study_prepared/dryrun/dry_analysis.json",
+      "bytes": 1148,
+      "sha256": "9c93bd748203a2e76c86e4233552dbe8d0c32ad1348d6a177b3773b1e9ca62ee"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/03_results/I_user_study_prepared/dryrun/dry_analysis.md",
+      "bytes": 511,
+      "sha256": "e50ded23f6c9e362a31526721dd63928d733ddf1016eefbbd97b3929e8cf377b"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/04_docs/C1_theory.md",
+      "bytes": 48073,
+      "sha256": "4b60233f1bca3c45a5498f7ecec5af09ac8a47c3b2716726336bce69f3779e80"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/04_docs/C2_proof.md",
+      "bytes": 6577,
+      "sha256": "3c9c589dfa0bc076c73941bc28c39909864c27a2f33b781114b70200029cc0e4"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/04_docs/PROJECT_LOG.md",
+      "bytes": 15195,
+      "sha256": "7115b8107fdfad831fd5e4498a6131cc5ae0e304e8c3d33fdd20ae618338830a"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/04_docs/sync_beginner_20261126.pdf",
+      "bytes": 332160,
+      "sha256": "1ee63c78a2259bda0345068347c22ea62598c62889f5296d6e7c0fe482528502"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/04_docs/sync_learning_guide_20261126.pdf",
+      "bytes": 418419,
+      "sha256": "b7944ffa9e0558b0dc73e674bffc969869697f450c081468613355d8338aa569"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/04_docs/sync_workflow_20261126.pdf",
+      "bytes": 390242,
+      "sha256": "05279c5b51bbb3342f727327ff62302576e810988971de2d9f2e4af5ba7ddc63"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/05_user_study/consent_form_20261124.docx",
+      "bytes": 36231,
+      "sha256": "d35f6597d158d12202895443f17cf58d3d30e99e8f8f3526065651b4126ed744"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/05_user_study/experimenter_manual_20261124_20261127-2339.docx",
+      "bytes": 38038,
+      "sha256": "9d0aef881cf754780c0e5264e9c100b91e5477934e668595bc651ec1b972fcb2"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/05_user_study/questionnaire_final_20261124.docx",
+      "bytes": 36014,
+      "sha256": "07d086894b7abf5390ffde9793451feeec30a08347725036872d9fa6f7f07548"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/05_user_study/questionnaire_per_trial_20261124_20261124-2235.docx",
+      "bytes": 36706,
+      "sha256": "4c8e0d783c6583ebb5516c6aac70dcddc814154d3e3f440d9125957ffbc61a37"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/05_user_study/questionnaire_template_20261124-2235.csv",
+      "bytes": 173,
+      "sha256": "b9c84a54c8def09e13ea00230fe763d26f6145758523b13a9e41cdb226a7eac6"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/05_user_study/user_study_protocol_20261124_20261127-2339.pdf",
+      "bytes": 291719,
+      "sha256": "7cfcafc68a9db6f27092e2c73980f2b6631b40a3d620cc0bded0d4fa5b23832b"
+    },
+    {
+      "path": "references/peer-project/blender_collab_research_20261128_8678d673/blender_collab_research_20261128/06_test_kit/c1_collab_test_kit_20261127.zip",
+      "bytes": 273937,
+      "sha256": "14ee372d67edc5248d4897d371715b42e16a9b173f8f13cc78afc16aee30e145"
+    }
+  ],
+  "scope": "Archive extraction and byte verification only; no bundled code executed"
+}

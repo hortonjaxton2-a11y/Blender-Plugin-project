@@ -1,0 +1,42 @@
+{
+  "PP91": {
+    "path": "papers/related-work-2026-12-03/snlp-1991.pdf",
+    "sha256": "b452fa7f62ec73a81a79077b23c33c8117bba34b64276f129a75244e02ade5b7",
+    "pages": 6
+  },
+  "P13": {
+    "path": "papers/2013 Dependency-conflict Detection in Real-time Collaborative 3D Design Systems.pdf",
+    "sha256": "0580b9d1d4e67af900baed9dcb52adaf5f1c8e045d385b24f72a6bd313e2ee9b",
+    "pages": 14
+  },
+  "P26": {
+    "path": "papers/related-work-2026-11-11/semantic-conflict-2026.pdf",
+    "sha256": "b6d5c553d23d33c394c02efd8557615107476732ea1598f5386fe53e9ea8f552",
+    "pages": 8
+  },
+  "CC77": {
+    "path": "papers/related-work-2026-12-01/CousotCousot-POPL77.pdf",
+    "sha256": "5d2956eed13b2d40f6e15c2087fb870c3dea54a332fe46ee07cea608ca417238",
+    "pages": 16
+  },
+  "PC18": {
+    "path": "papers/related-work-2026-11-24/servois-2018.pdf",
+    "sha256": "77fa0f41d89b8ec97cc42d6b3c019326d6416b87b719086b44442271f6a5ac02",
+    "pages": 17
+  },
+  "PC23": {
+    "path": "papers/related-work-2026-11-24/servois2-2023.pdf",
+    "sha256": "618adc745b7a6864401a3608e0cf2e4a4f537a6e2e5a5df8fd3cedd179444a64",
+    "pages": 21
+  },
+  "PL24": {
+    "path": "papers/related-work-2026-11-30/LoRe-2304.07133v2.pdf",
+    "sha256": "3097edc92ede82a1a06f6137b75ab0e08907ff9aecbfc7f943dd6bcfc7474160",
+    "pages": 26
+  },
+  "PI14": {
+    "path": "papers/related-work-2026-11-11/coordination-avoidance.pdf",
+    "sha256": "5ec38019fe24187b985d1db2f36ba7717d191c46c2abb2b792d49f8df6f85cad",
+    "pages": 12
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "status": "pass",
+  "inputs": 148,
+  "planning_roots": 14,
+  "out_of_domain_controls": 2,
+  "statuses": {
+    "CONFLICT": 137,
+    "SAFE": 11
+  },
+  "planned_statuses": {
+    "UNRESOLVED": 8,
+    "PLANNED": 6
+  },
+  "author_calls": 1102,
+  "prefixes": 1087,
+  "author_nonvacuity_sat": 1124,
+  "ablations": 4,
+  "ablation_author_calls": 22,
+  "offline_setup_seconds": 5.093213447,
+  "costs": {
+    "main": {
+      "encoding_seconds": 0.2815557750000135,
+      "spec_io_seconds": 5.139650167000461,
+      "author_seconds": 172.15572392299947,
+      "author_output_recording_seconds": 9.92287051699994,
+      "result_processing_seconds": 0.20011485600045376,
+      "offline_reference_seconds": 0.17659132199985272,
+      "offline_diagnostic_seconds": 273.41419308000087,
+      "query_wall_seconds": 477.585483545
+    },
+    "ablations": {
+      "encoding_seconds": 0.0073153249999791115,
+      "spec_io_seconds": 0.10739829899995357,
+      "author_seconds": 3.315890096000146,
+      "author_output_recording_seconds": 0.19269308999992063,
+      "result_processing_seconds": 0.004696779999903811,
+      "offline_reference_seconds": 0.005649921999975049,
+      "offline_diagnostic_seconds": 2.5731884010000385,
+      "query_wall_seconds": 6.536189397000044
+    }
+  },
+  "scope": "Fixed finite history mapping via Servois2 author verify on CB1 C10 obligation cases; not synthesis or timing ranking"
+}

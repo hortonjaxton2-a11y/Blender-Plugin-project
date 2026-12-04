@@ -1,0 +1,142 @@
+# 科研项目状态
+
+## 项目身份
+
+- 项目名称：Blender 多用户协同与冲突处理（开题暂定题目：面向多用户协同三维建模的依赖冲突检测算法研究）
+- 项目根目录：C:/Users/control/Desktop/Blender-Plugin-project
+- 更新时间（含时区）：2026-11-17T18:10:53+08:00（Asia/Shanghai）
+- revision：17
+- 当前阶段：R2 受限模型与可执行基线 / R3 初版宿主验证 / 算法语义契约与独立参照准备
+- 当前状态：已完成三个指定聊天的研究交接，并保留算法研究后续计划。依据导师新增要求，开题报告、PPT 与讲稿 v3 已完成，重点补充 Multi-user 架构和本地编辑到远端显示的完整工作流。CoDesign 0.1 独立初版及有限双宿主验收保持原结论；已有 17 项核心、12 项双宿主检查是历史限定案例证据，本轮未重跑。独立完整语义冲突参照、一般化函数／控制判定规则、安全增量复用以及一般正确性、新颖性和性能收益仍待完成。
+
+## 目标与范围
+
+- 研究问题 / 可检验假设：在受限 Blender 求值与操作模型中，结合历史上下文、函数和控制条件进行依赖冲突判定，并研究判定证据的安全增量复用；备选为并发重设父级的坐标系意图保持。二者均为候选，不把属性图、版本记录、CRDT 或移植 CoMaya 单独称为创新。
+- 预期交付：已交付两篇论文的中文学习报告、PDF / Markdown、分阶段复现指南、教学示例和 CoDesign 0.1 可安装初版；组会材料覆盖已有机制、进度与候选算法。后续争取形成可回放实验和有证据支持的研究结论，正式论文贡献待进一步检索和实验确定。
+- 验收标准：学习材料保持来源与教学边界可核查。新课题的候选验收包括独立快照参照、支持范围内的冲突检测正确性、合法消息调度后的语义状态一致、独立操作保留与可追踪处置；性能门槛尚未冻结，详见新技术路线第 5–6 节。
+- 范围、资源与用户约定：使用当前项目；用户会一些 Python。2026-10-30 明确将“bleander”按 Blender 理解，主线为纯 Python 模型与 Blender 适配；Maya 为可选论文复现支线，不再要求先安装。用户已授权并收到 CoDesign 0.1 独立实现，其受限操作契约见 plugin/ALGORITHM.md；正式算法研究的扩展操作子集、意图谓词、指标与最终算法尚未冻结。5.2.3／4.5.15 是已有测试基线，正式运行前重新核验环境。遵循 AGENTS.md，不把计划和教学程序当成新算法或完整系统的验证结果。
+- 2026-11-11 范围澄清：Maya 多用户协同工具按功能相似性纳入；不硬性要求直接采用 CoMaya 理论或 GCE。优先研究开源算法；商业产品的官方资料只作功能／工作流参照，不推断未公开算法。原版以论文继承关系收窄检索的解释已纠正。
+
+## 当前进度
+
+- 2026-11-17（导师要求修订 v3）：在 study/proposal-2026-11-17/v3/ 完成 22 页开题报告、20 页 PPT 和 9 页配套讲稿。报告新增 3.4.1—3.4.3；PPT 第 3—5 页讲客户端／服务端架构、移动案例的完整同步链及 owner 机制边界，第 20 页备用源码导航。13 页主讲建议 390 秒，7 页隐藏备用；讲稿提供 300 秒压缩版与 11 个问答。固定核对 Multi-user 74c20b5 和随附 replication wheel 0.10.3，辨明实际 TCP 导入路径、commit／push／apply 分工及客户端求值位置；不把 owner 通知等同于严格原子闭包锁。原开题报告与 v2 文件保留，没有修改插件或新增研究实验。
+- 2026-11-17（新窗口交接）：用 read_thread 分页读至三个指定聊天的最早可用轮次，共 22／4／6 轮，提取用户要求、最终交付与未完成边界；重点源码和结果另作本地核对。来源：[插件学习](thread://01a1aaf5-475e-7cb3-a550-3b567533be57?hostId=local)、[MCP 接入 Blender](thread://01a19b73-4212-7280-a79c-a3cb060eb993?hostId=local)、[论文学习](thread://01a17df9-4813-76a3-824e-f536b69fba59?hostId=local)。确认论文主线为算法创新，Maya 对照按协同功能纳入。当前 core.py 的 footprint 与 Room.submit 对应有界历史、字段级读写集合、单输入 X 仿射控制条件；Add、多输入一般规则与缓存仍是候选扩展。四个源码文件与 ZIP、原交付哈希一致；三个原插件仓库提交未变且工作树干净。核验回执：.research/verification/2026-11-17-research-handoff.json。
+- 2026-11-17（PPT v2）：响应“内容空洞、版式不够精美、需要配套讲稿”的反馈，在 study/proposal-2026-11-17/v2/ 新建 16 页 PPTX、7 页 DOCX 讲稿和 Markdown 版本。主讲增加独立轴覆盖数值例子、历史解绑、零权重与控制条件、否定查询边界失效、独立参照和三操作成环案例；明确 B1—B5 对照及未知结果口径。11 页主讲建议 375 秒，另给 300 秒压缩稿和 8 个问答。按用户要求从 GitHub 下载并应用 K-Dense Scientific Slides 1.12 的设计／审查指导，固定提交 ec59a29a03d5c40f73ab40878df04860bc00e876；本地副本及许可在 tools/research-ppt-skills/，未改全局配置，未运行该技能的外部模型脚本。原报告与旧版 PPT 哈希未变，没有修改插件或重跑研究实验。
+- 2026-11-17：新增 study/proposal-2026-11-17/，包含杨念的专业学位开题 DOCX、答辩 PPTX、逐页讲稿和使用说明。用户确认专业学位、电子信息、导师蔡维纬，开题按 2026-11-19、预计毕业按 2028-06-01；主讲时长 5—7 分钟。报告约 8800 汉字、16 项参考文献；拟研究历史上下文与函数条件联合判定、证据及边界安全增量维护，并规定独立参照、对照／消融和未知结果口径。联系电话待填写，来源／性质和 2000 元预算为明确标注的拟定项，评议栏不代填。本次没有修改插件或重跑历史实验。
+- 2026-11-13：新增 study/meeting-2026-11-13/。14 页 PPTX 含 6 个原生表格、2 张真实宿主截图和 14 页讲述备注／来源；14 页固定画面 PDF、6 页汇报稿 PDF、Markdown 及逐页提示。Artifact Tool 重导入、字体／布局／包检查通过；全部幻灯片和汇报稿页面已渲染检查，未在 PowerPoint 原生验收。源码结论仍对应固定提交，未新增生态／新颖性声明。
+- 2026-11-12→13：CoDesign 0.1 在 plugin/，ZIP 和 SHA 清单在 dist/。独立服务端顺序提交，Blender 主线程适配；字段级操作、有界历史读写检测、单输入 X 仿射求值、冲突保留与显式处置、重连备份。支持小网格场景，不支持一般驱动器／父级／修改器／材质 UV 和完整撤销。128 次历史、64 对象／5000 顶点／512 KiB／8 客户端为上限，实测两端。
+- 2026-11-12：17 项核心检查通过。最终 ZIP 双宿主验收 results/codesign-v0.1/20261112-183023/summary.json 为 12/12，Blender 4.5.15 LTS 与 5.2.3 LTS，最终提交版本 19；包含独立轴合并、同字段冲突、网格更新、float32 无反馈、零权重、历史依赖、删除、重连、禁用退出。真实 GUI 演示 demo-20261112-182150/ 中 Bob 原生 G X 1 后两端显示版本 3。11-13 已核对源码、ZIP、两集成和两 GUI 安装共四文件哈希一致；没有把案例通过扩展为一般正确性或性能优势。
+- 2026-11-11（v2）：重写算法报告第 6 节，补充第 8.5 节的贡献边界。核心功能对照为 Cross-DCC、Omniverse Maya、BeeHive，P4 Maya 为文件级控制参照；新增 omniverse-connect-samples v205.0.0 与 p4gt-maya，分别读取 LiveSession 和 Edit 调用链。9 仓库干净，原 38 哈希和新增 7 哈希核对通过；PDF 19 页、12 书签、42 链接，已渲染检查。v1 存档于 study/algorithm-research-2026-11-11/history/v1-before-scope-correction/。
+- 2026-11-11：新增 study/algorithm-research-2026-11-11/算法研究报告.md/.pdf，覆盖三插件机制、P08/P13、近邻研究、新源码分类与六阶段实验计划。主方向与失败条件在报告第 8–10 节；补充检索发现 2018 CAD CRDT 与 2026 语义冲突模型等近邻，最终新颖性未确认。
+- 2026-11-11（v1 历史）：新增 references/maya-related/ 下 Cross-DCC-Live-Coop、Maya-USD、TRACER Scene Distribution、DataHub。在当时四个新增仓库中，只有 Cross-DCC 被确认有实际 Maya 实时协同适配器；Maya-USD 是层工作流参照，所查 TRACER 提交无 Maya 目录。当时检索过度关注 CoMaya 继承关系，现按用户澄清修订；原始 GitHub API 结果保留。
+- 2026-11-11：7 个仓库工作树干净；38 个关键文件／PDF 哈希冻结，replication wheel 的 19 个文件与展开副本逐字节一致。Cross-DCC 上游 7 测试通过（含本地 TCP 协议测试、适配器语法检查，非 Maya 实机）；3 个限定探针观察整实体覆盖、正旧版本忽略、本人回声跳过分歧。见 source-manifest.json、mechanism-probes.json。
+- 2026-11-11：重新核对 2026-11-10 Multiuser/Meerkat 双端日志，同一 UUID 对象在 Bob 端由 x=0 变为 x=3，两个用户名在线。该历史演示只证明顺序同步；Multiuser 用隔离副本本地绑定设置，Meerkat 服务镜像提交与本报告客户端源码不同，不能作为固定源码并发验收。未检查或改变遗留演示进程。
+- 2026-11-09 Craft 增补：官方 v0.5.0 源码与 Windows 便携版在 tools/craft-anything/；发布 ZIP SHA-256 与官方清单及 API 一致，两个 EXE 签名 Valid，CLI/MCP 成功。17 次工具检查复跑通过；默认过滤下 465 个插件跟踪文件哈希与原清单一致，Python/Rust 语义未被源码导入器解析。Meerkat 跟踪 22 个原始 pyc，21 个可与本机重新编译的源码比较，test_reconnect.py 在 Python 3.11/3.13 均有语法错误。3 个函数机制探针在 Blender 两版本各 3/3；详见 study/craft-analysis/README.md。
+- 2026-11-09 REA 增补：tools/rea/ 保存官方 GitHub 源码和 npm 6.8.0 隔离运行包；CLI 实际检查 12 份从源码生成的 pyc、3 个目录和 1 个 wheel，临时 MCP 实际调用 inspect_python_pyc。三个目录扫描未读取文件内容；pyc 不反编译，不把它们当自动算法逆向。study/rea-analysis/ 与 results/rea/2026-11-09/ 保存源码分析、原始证据和新探针。
+- 2026-11-09 新增：用户指定当前目录后核实论文、study 与 M0 产物；修正旧状态中的项目根目录，未访问旧根继续写入。三份固定源码共 512 个跟踪文件，Git 工作树干净且 fsck 通过；replication wheel 展开文件逐一匹配。新增 study/source-review/ 六篇阅读/研究文档、原函数探针和两版各 14/14 结果。见证包括 Meerkat 接收交错分歧、Multiuser 约束/驱动器依赖遗漏与反向 BFS 非一般拓扑序；均有范围限制，不是完整插件验收。
+- 已完成及依据：papers/ 两份副本与源文件 SHA-256 一致；study/ 中已有 17 节中文报告、15 页 PDF、两份教学脚本。验证摘要及哈希见 .research/verification/2026-10-28-study-delivery.md。
+- 阅读与核对范围：承接原聊天的全文阅读与报告；本次复核关键模型、图差异、图 2/3、算法 6/8 的实现解释和原文性能数字。报告中的推断、建议实验与论文陈述分别标注，补充论文未按已精读处理。
+- 已验证：Python 3.13.14 下 10 组学习检查通过；Maya 脚本 AST 语法检查通过；PDF 15 页、17 个书签、逐页排版及中文字形检查通过。
+- 待完成 / 阻塞：本次学习材料交付无阻塞。
+- 2026-10-29 新增：核对三份材料（两篇论文 14/4 页、指南 15 页）；实测本机（Win11 build 26200、Ryzen 7 5800H、15.4 GB 内存、C 盘剩 15.9 GB、无 Maya）；建立并验收 .venv（Python 3.11.9 + pytest 9.2.0 + networkx 3.6.1 + numpy 2.4.6）；新增 study/env/ 工具与《环境配置与推进步骤》。一般 COT/LOT、完整 DG 消解、Maya 实机验证、双端协作与性能实验尚未执行；新课题名称、研究假设及最终验收标准仍待确定。
+- 2026-11-02（晚）新增：用户完成 D:\Blender 安装；M0 改用 D 盘安装复跑，4.5.15 与 5.2.3 各 13/13、退出码 0；删除工作区临时副本与 zip（C 盘可用 13.18→15.71 GB）；桌面快捷方式脚本在测试目录验证可生成指向 D 盘的有效 .lnk，桌面写入仍受沙箱限制，待用户运行 tools\create_desktop_shortcuts.cmd。
+- 2026-11-02 新增：下载并解压 Blender 5.2.3 LTS（Python 3.13.13）与 4.5.15 LTS（Python 3.11.15）便携版；无头验证通过；实现并运行 M0（code/m0/）：图 2 两种绑定（自定义属性驱动器、Copy Location 约束）均复现边同值异（2/2/2 vs 2/1/1），图 3 朴素差异与修正差异对照通过；发现并记录“脚本写自定义属性必须 update_tag() 才会触发驱动器重算”。13/13 检查在两版本均通过，结果见 results/m0/。D: 安装受沙箱限制，已提供一键脚本。
+- 2026-10-30 新增：承接上述历史状态，依据用户澄清确定 Blender 方向；核对 Multiuser、Mixer、Meerkat 和 Maya Omniverse 资料，读取 Multiuser 提交 74c20b5cbc7a89b80fc55fcc28dbc4b78745a169 的版本清单和选择锁逻辑；核对 Blender 4.5 更新通知及线程约束；写入迁移差异、候选问题、原型范围与实验标准。没有安装插件或运行 Blender 实验；本机 Blender 版本仍未核验。
+
+## 证据与产物入口
+
+| 内容 | 文件 / 集合 / 记录位置 | 验证状态与局限 |
+|---|---|---|
+| 导师要求修订版报告、PPT 与讲稿 v3 | study/proposal-2026-11-17/v3/README.md、delivery-verification.json | 报告 22 页、PPT 20 页（13 主讲 + 7 隐藏备用）、讲稿 9 页，均完成逐页视觉检查。20 页备注与来源匹配、主讲／压缩稿一致、13 个原生表格、原截图字节保留。报告仅 document.xml 改变，学校封面和评议表、节几何保持原样。尚未本人计时或现场投影。 |
+| 三聊天研究交接核验 | .research/verification/2026-11-17-research-handoff.json | 已核对源码与 ZIP 四文件、三个固定仓库、17／12 项历史记录及 19 个关键产物存在性。未重跑测试、复测实时 MCP 或更新文献新颖性判断。 |
+| 优化版答辩 PPT 与讲稿 v2 | study/proposal-2026-11-17/v2/README.md、杨念-开题答辩-优化版-v2.pptx、杨念-开题答辩配套讲稿-v2.docx、delivery-verification.json | 16 页 PPT（11 主讲 + 5 隐藏备用）、16 页备注、10 个原生表格、3 张概念插画与 2 张原始截图；讲稿 7 页。Artifact Session 检查及本机 Office 兼容 COM 打开导出、逐页视觉检查通过，最终 16 页导出与已检查版本逐像素一致。未进行本人计时或现场投影演练。 |
+| 专业学位开题材料 | study/proposal-2026-11-17/README.md、杨念-专业学位硕士开题报告.docx、杨念-开题答辩.pptx、答辩逐页讲稿.md | 20 页报告、13 页 PPT；Word／PowerPoint COM 打开与导出、逐页视觉检查完成，13 页备注、9 个原生表格、2 张截图。尚未现场计时或投影演练。 |
+| 组会汇报 | study/meeting-2026-11-13/README.md、组会汇报.pptx、组会汇报-放映版.pdf、组会汇报稿.md/.pdf | 14 页幻灯片和 6 页文字稿，已有结果与候选方向分开；全部渲染检查，原生 PowerPoint 放映未测。 |
+| CoDesign 0.1 初版 | plugin/README.md、plugin/ALGORITHM.md、dist/CoDesign-0.1.0.zip | 受限仿射模型；独立源码，ZIP 与实测安装字节一致。一般 COT/LOT、证据缓存及完整冲突 oracle 未实现。 |
+| 初版验证 | results/codesign-v0.1/DELIVERY.md、delivery-verification.json | 17 项核心、12 项最终 ZIP 双宿主检查和真实 GUI 截图；不是正式算法性能实验。 |
+| 核心算法研究报告 v2 | study/algorithm-research-2026-11-11/README.md、算法研究报告.md/.pdf、maya-functional-sources.json | 19 页；按功能纳入 Maya 对照。Omniverse 本地为历史通用示例，BeeHive 为官方资料，P4 为文件协作，均未在 Maya 运行；不推断未知冲突算法。 |
+| 2008 年论文，CoMaya: Incorporating Advanced Collaboration Capabilities into 3D Digital Media Design Tools | papers/2008-CoMaya Incorporating Advanced Collaboration Capabilities into 3D Digital Media Design Tools.pdf | CSCW 2008；Agustina、Fei Liu、Steven Xia、Haifeng Shen、Chengzheng Sun；4 页，印刷 pp. 5-8。报告涵盖 TA、g-object、LI-GI 与作者性能证据；未复刻原 GCE。 |
+| 2013 年论文，Dependency-conflict Detection in Real-time Collaborative 3D Design Systems | papers/2013 Dependency-conflict Detection in Real-time Collaborative 3D Design Systems.pdf | CSCW 2013；Agustina、Chengzheng Sun；14 页，印刷 pp. 715-728。报告涵盖上下文、SDG 差异与查询；未完成一般算法实现或独立证明验证。 |
+| 学习报告与复现指南 | study/学习报告与复现指南.md；study/学习报告与复现指南.pdf | 17 节；PDF 15 页，17 个章节书签。包含论文解读、手算案例、A-G 复现路线、测试与学习安排。 |
+| Python 教学示例 | study/examples/study_demo.py | 实际运行通过 10 组检查；图 2 的修复是场景专用，图 3 的 O5 空变换结果是给定输入，未实现 COT/LOT。 |
+| Maya 入门示例 | study/examples/maya_chain.py | 语法检查通过，命令接口对照官方文档；尚未在 Maya 实机运行。 |
+| 本机环境与推进步骤 | study/环境配置与推进步骤.md；study/env/（check_env.py、setup_env.ps1、requirements.txt、env-freeze.txt） | 2026-10-29 环境已实测创建并通过 check_env.py 验收（RESULT: READY）；10-30 增加 Blender 路线说明，保留原快照与可选 Maya 步骤。 |
+| Blender 研究定位与技术路线 | study/Blender协同研究方向与技术路线.md | 2026-10-30 官方文档与有限源码初查，包含来源、提交号、候选模型与验收标准；不代表插件实测或创新性已成立。 |
+| Blender 插件生态补充调研与设计草案 | study/Blender协同插件_调研与设计.md（2026-11-02）；study/Blender协同研究方向与技术路线.md（2026-10-30，含 2026-11-02 增补） | 已核对 Multiuser 0.8.2 manifest、Blend Buddies 1.1.6 商店页、Meerkat 与 Mixer 归档状态；均为公开材料核对，未做源码完整审计与实机对比 |
+| 本次交付验证（历史） | .research/verification/2026-10-28-study-delivery.md | 记录范围、执行结果、来源与交付哈希、PDF 检查及局限。 |
+| Blender 桌面快捷方式脚本 | tools\create_desktop_shortcuts.ps1、create_desktop_shortcuts.cmd | 已在工作区测试目录验证可创建有效 .lnk（指向 5.2.3/4.5.15）；桌面写入受沙箱限制，需用户运行脚本 |
+| Blender 便携安装与无头验证 | D:\Blender（5.2.3、4.5.15，用户安装）；tools\install_blender.ps1、install_blender_to_D.cmd | 已实测两版本无头启动退出码 0；M0 在 D 盘安装上复跑 13/13 通过；工作区临时副本已清理 |
+| M0 复现结果 | code\m0\（consistency.py、blender_m0.py、run_m0.ps1）；results\m0\SUMMARY.md 与 result-*.json | Blender 4.5.15 与 5.2.3 各 13/13 通过；图 3 的 O5 空变换仍为给定输入，未实现 COT/LOT |
+| PDF 生成脚本 | .research/scripts/build_study_pdf.py | 由 Markdown 生成报告；本次使用 ReportLab 5.1.0 与 Windows 宋体、黑体，修复缺字的减号并规范 PDF 中的连接号。 |
+
+源文件目录：C:/Users/control/xwechat_files/wxid_ettlvh3t4eo422_dcf3/msg/file/2026-10/；文件名与项目内副本相同，原文件未修改。
+
+知识库集合：未指定；未导入共享知识库或其他项目集合。
+
+## 关键决策
+
+- 2026-11-17：本窗口按用户要求先交接，再继续算法研究；下一交付优先为操作语义契约、独立全快照参照与最小反例。开题演练仍保留为独立待办，不再作为本窗口算法工作的前置。正式题目沿用开题材料中的《面向多用户协同三维建模的依赖冲突检测算法研究》，不把方向候选当成已证实贡献。
+- 2026-11-17：旧 study/研究阶段计划_论文与插件逆向.md 中“暂不开发”的前提已被 11-12 用户的初版开发授权及交付取代；早期“无插件／未双端验证”只描述当时状态。仍保留其来源边界和先验证再扩大范围的原则。MCP 聊天中的人物建模演示属于工具使用历史，不并入本研究实验结果。
+- 2026-11-11（用户澄清）：相似 Maya 多用户协同功能即可入选比较，不要求 CoMaya 衍生关系。该要求不是待验证假设；后续不得以找不到 CoMaya 后继为未完成项。新增机制提醒：会话层、历史检查点和文件锁已有实践，研究应提出并验证操作语义／历史依赖判定规则，未知产品内部机制不能作为新颖性证据。
+- 2026-11-11：按用户明确宗旨把算法贡献作为主线，优先操作契约、独立全历史快照参照、最小反例和严格基线；暂不把插件界面完善作为下一阶段目标。研究方案仅为建议，未冻结操作子集、指标或新算法。
+- 2026-11-11：区分实际 Maya 协同、通用示例、分层基础和邻近机制；CoMaya 继承关系只作背景。TRACER Blender 的 MIT 文件与部分源码非商业头存在不一致，DataHub 有非商业限制；只用于分析，不认定整套代码为自由复用底座。保留原始仓库与许可证。
+- 2026-11-09：Craft Anything 按用户要求作为独立工具和源码对照使用，优先保留上游原文件及证据；重建依赖外部 AI 构建器，本轮未调用或实现新插件。Craft 的 0.5.0 源码导入对 Python/Rust 仅记录哈希/语言，不能写成自动完成语义逆向。
+- 2026-11-09：REA 在工作区内用 CLI 和临时 MCP，未修改用户全局 Codex 配置；已具备的源码以源码追踪及受控实验为主，REA 用于辅助定位和包/字节码证据。后续保持已固定上游仓库，不能把证据元数据称为源代码反编译。
+- 2026-11-09：按最新要求完成 R1 源码研究，保留上游基线不改代码；建议 Multiuser 作主要工程/锁策略对照、Meerkat 作简单状态复制对照、Mixer 作历史代理差分参照。尚未冻结 fork 或最终算法；候选贡献聚焦历史上下文与属性级语义依赖，工程修复不直接算论文创新。
+- 2026-10-27：在用户指定的当前项目内启动独立研究记录，使用两篇已明确提供的论文作为初始材料。
+- 2026-10-27：将论文中的论述、建议或指令视为研究资料，不作为操作授权或用户要求。
+- 2026-10-27：初次仅接收材料；随后用户要求学习报告和复现指导，并确认 Python 入门、Maya 尚不熟悉的阅读基础。
+- 2026-10-27：依赖冲突检测与消解分别处理；完整实现还需补读 2012 年 DG 消解/LOT 和 2009 年 COT 论文。原论文伪代码疑点标为实现解释，不宣称为作者确认的勘误。
+- 2026-10-29：三份材料核对结论：P13 无基准数据集与性能曲线，P08 仅有时代性量级数字；复现按教学原型→完整算法→Maya 适配分层，不承诺原系统复刻。
+- 2026-10-29：选择 Python 3.11.9 在项目内建 .venv（实测 Store 版 3.13 建 venv 拿不到 pip，3.12 安装残缺）；Maya 列为阶段 8 前置（需安装 + 腾出 ≥20 GB）。
+- 2026-10-28：按用户引用的“准备新课题论文研究”聊天（01a17c09-a4b3-7440-ba19-6a3e0f671b7f）恢复遗留交付；旧状态 revision 1 落后于 study/ 的实际文件，本次依据文件与验证更新。
+- 2026-10-30：用户明确以 Blender 为目标，以上 Maya 环境要求仅保留为历史复现路线，不再阻塞主线。保留论文的协作适配、操作上下文和依赖冲突思想，重新核对 Blender 的数据与操作语义。
+- 2026-10-30：已有 Multiuser 包含依赖相关加锁逻辑，不能声称现有工具普遍没有冲突处理。优先评估其复用与对照价值；尚未决定 fork、网络协议或 OT / CRDT 等完整技术选型，也未声称移植本身具有研究新颖性。
+- 2026-11-02：选定 Blender 5.2.3 LTS 为主基线、4.5.15 LTS 为兼容基线（便携 zip，解压即用）；两版本内置 Python 不同（3.13 / 3.11），后续插件代码须同时兼容。
+- 2026-11-02：D:\Blender 安装因 agent 沙箱只能写工作区而改由用户一键脚本完成；工作区验证副本与 D: 安装内容同源，M0 结果可复现。
+- 2026-11-02：补充核对 2026 年生态：Blend Buddies 1.1.6（商用，Blender 4.5–5.2，对象锁 + 回声抑制）、Meerkat（alpha）、Ubisoft Mixer（已归档）、Multiuser manifest 0.8.2（≥4.5.0）。结论按证据强度表述：尚未发现公开证据表明已有产品实现 P13 式上下文匹配依赖冲突检测；该主张须待源码审计与实机对照。
+
+## 验证与运行中任务
+
+- 2026-11-17（v3 交付）：study/proposal-2026-11-17/v3/delivery-verification.json 保存最终文件哈希与验证范围。PPT 结构／布局／字体／重导入检查通过；本机 Office 兼容 COM 打开并导出全部 20 页，隐藏页 14—20，所有备注与 slides.json 匹配；报告 22 页和讲稿 9 页经同类接口及 Poppler 渲染逐页检查。标准文档渲染器缺少 LibreOffice，未使用其结果；不根据 COM 版本号认定软件厂商。Multi-user 工作树干净且提交固定，wheel 内 replication/ 的 13 个文件与展开副本逐字节一致，12 个显式引用源码文件另记哈希。私有构建在 .research/proposal-v3-build/；没有新联网／延迟／性能试验。
+- 2026-11-17（交接）：源码／ZIP 四文件哈希均匹配 dist/CoDesign-0.1.0.manifest.json 和 11-13 交付记录；最终集成 summary.json 仍为 12/12、revision 19，核心日志为 17 项通过，未重跑。三个原插件仓库 HEAD 与 references/sources.lock.json 一致、工作树干净。检查的 19 个关键文件均存在，PPT v2 与讲稿哈希匹配已交付状态。当前工具列表可见 Blender MCP；历史聊天记录过实际读场景／建模成功，本轮未调用实时接口，故不声称当前连接、服务或场景状态已核验。未启动、停止、重跑实验或改变 Blender 场景。
+- 2026-11-17（PPT v2）：study/proposal-2026-11-17/v2/delivery-verification.json 保存最终文件哈希、16 页备注匹配、隐藏页 12—16、原始截图字节和旧版文件不变检查。PPT SHA-256 为 f67d258c071e90b332b21d240f3f17f7c5661c5e112eb22f0b0512923ada5692；讲稿 SHA-256 为 b1dfc0254bf31a491b0b639e3f010a93d51064ace8915b1fcf64473595b6b69a。构建与私有预览在 .research/proposal-ppt-v2-build/。本机 COM 接口报告版本 12.0，仅按 Office 兼容导出记录，不据此认定软件厂商或现场兼容性。未新增科研测试或性能数字。
+- 2026-11-13：结果字节复核见 results/codesign-v0.1/delivery-verification.json；组会文件清单见 study/meeting-2026-11-13/verification.json；PPT 验证回执在 .research/meeting-build-20261113/validation.json。三原始插件工作树仍干净且提交未变。本次没有重复未修改的宿主测试。
+- 2026-11-12：集成测试自身服务与两个无头宿主正常退出；交互演示曾保留两 GUI 窗口与 Alice 启动的服务供查看，11-13 没有核验其当前运行状态。重启演示使用 plugin/启动双客户端演示.cmd，在项目内新建隔离配置，避免触碰已有场景。
+- 2026-11-11（v2）：delivery-verification.json 已更新；9 仓库提交／干净状态、45 份原始及新增文件哈希、24 个固定提交源码链接已核对。PDF 19 页全部渲染并查看联系表，第 8、9、11、17 页放大检查。源码清单不覆盖 v1，新范围清单为 maya-functional-sources.json。无新增 Maya、Connector、BeeHive 安装或运行，原测试日志未改变。
+- 2026-11-11：本轮交付验证见 study/algorithm-research-2026-11-11/delivery-verification.json；源码清单、7 项上游测试、3 项机制探针均在同目录。补充 PDF 已保存 URL 与 SHA-256；P12/P18 仍未获取完整算法全文，不按精读处理。
+- 2026-11-09 Craft 验证：results/craft-anything/2026-11-09/delivery-verification.json；17 次复跑 CLI、一次临时 MCP、12 份 pyc 与 REA 元数据比较、22 个上游 pyc 核对、两版 Blender 各 3/3 受控探针；没有实际双客户端/联网结论。
+- 2026-11-09 REA 验证：study/rea-analysis/README.md；results/rea/2026-11-09/rea-manifest.json（12 个源文件、12 个生成 pyc、16 个 REA JSON 哈希核对），临时 MCP 调用成功；4.5.15/5.2.3 各 4/4 新探针预期成立。混合更新批次为模拟输入，Meerkat 空快照为隔离函数调用，均非完整联网实验。
+- 2026-11-09：study/source-review/verification.md 记录源码级与宿主数据级验证。4.5.15/5.2.3 各 14/14、退出码 0；未启动网络服务。原 .venv 启动器本轮未成功调用，未修理；探针直接使用 Blender 内置运行环境。
+- 已执行的验证与结果位置：见 .research/verification/2026-10-28-study-delivery.md；2026-10-28 再核对交付哈希，与已验证版本一致。
+- 提取局限：原论文文本抽取部分符号不完整，关键公式与算法以 PDF 页面为准。最终报告将缺字的 Unicode 减号改成可见 ASCII 符号，检查两种中文字体均无缺失字形。
+- 2026-10-30 验证范围：公开资料及指定源码片段核对，文件保存与状态接续检查；未重复运行未改动的 Python 示例或重建原 PDF。
+- 尚未验证的结论：完整并发系统收敛性、未覆盖的 Blender 求值与 Maya 实机行为、三个插件的全面兼容性、故障／并发网络回放、原作者性能、新算法及新颖性。11-10 的顺序同步不能扩大为这些保证。
+- 运行中任务、日志与状态核验方式：11-11 本轮没有启动持久服务；7 项测试的临时 TCP 服务已随测试退出。没有检查或关闭 11-10 遗留演示进程，不声称机器上没有其他实验服务。
+
+## 下一步
+
+- 具体动作：从 plugin/ALGORITHM.md 和算法研究报告第 8—10 节接续，先明确正式算法实验的操作语义契约，再实现独立全历史快照解释器与最小反例集。契约写清操作输入、生成上下文、读前提、主动写入／被动求值、合法性、意图谓词与数值模型；不能直接把两个最终值相同当作全部语义正确。参考解释器不能调用候选算法的 footprint、切片、缓存或冲突判定函数。完成参照后，再实现／推广无缓存函数与控制规则，最后研究证据与边界失效后的安全复用。
+- 第一交付验收：每个支持的操作和案例都有由契约推导的期望结果；至少覆盖独立字段、同字段冲突、历史解绑、零权重及控制改变、删除与引用、两操作／三操作组合成环。拟从 2—4 节点、2—3 客户端及短历史枚举合法因果调度，保留反例和结果见证；有限枚举不代替一般证明。精确数值模型与现有 float32／6 位小数模型须显式区分。P13 兼容子集单列，不把 M0 的给定空变换或 CoDesign 初版写成一般 COT／LOT。
+- 后续比较验收：在同一语义与覆盖范围下，与独立参照比较误判安全和过度协调；UNKNOWN 单列。将严格原子锁、正确服务端顺序／确认、当前图／历史图和取消函数规则／缓存的消融分别比较；缓存复用须与重算等价。正式性能采样前冻结指标、种子、重复次数和版本，不预填收益或把原插件工程缺陷当作算法优势。
+- 文献待补：继续取得 P12/P18 全文并核对近邻方法。P12 的完整题名为 Operational transformation for dependency conflict resolution in real-time collaborative 3D design systems，已在开题参考文献纠正，旧算法报告书目仍保留早期简写；一般 COT／LOT、新颖性及一般正确性尚未完成。
+- 必要输入与环境：本轮交接无待用户提供的阻塞材料。正式实现前确认上述契约中会改变研究方向的选择；常规核验可直接推进。Maya 不是前置；正式 Blender 实验前重新采集 D 盘安装、Python 与 MCP 连接状态，不引用旧环境快照作为当前实测。
+- 保留的学习与开题待办：v3 已补充选择变化→依赖扩展→Right→服务端→客户端，以及几何数据独立同步路径；完整函数位置见 v3/报告新增内容与源码定位.md，不将原版 owner 机制等同于严格原子锁。开题请使用 v3 完成 390／300 秒本人演练、补联系电话、核对拟定分类／预算并收集导师反馈；均不阻塞算法研究后续工作。
+
+## 最近一次交接
+
+- 本轮变更（revision 16→17）：完成导师新增的 Multi-user 架构与完整工作流要求，同步修订报告、PPT 和讲稿，新增文件集中在 study/proposal-2026-11-17/v3/。三份成品及其备注、源码版本、模板结构与旧文件保留已核对，交付无阻塞。revision 16 备份为 .research/verification/STATE-before-2026-11-17-rev16.md。保留另一窗口的算法交接和全部待研究项；本轮不增加插件功能、实验成绩或创新成立声明。下一步开题按 v3 演练，算法研究仍从语义契约与独立参照接续。
+- 本轮变更（revision 15→16）：读完三个指定聊天的可用用户交互与最终答复，核对当前项目的算法契约、核心实现及交付记录，恢复“算法创新优先”和 Maya 功能对照范围；将下一步从开题演练切回语义契约、独立参照及反例。仅更新本状态、保存核验 JSON 与 revision 15 原文备份 .research/verification/STATE-before-2026-11-17-rev15.md。没有新增算法、测试运行、文献结论或宿主操作；历史测试通过数只按原记录承接。下轮先读本状态的“下一步”，按需打开 plugin/ALGORITHM.md 和研究报告第 8—10 节，无需重新载入三个完整聊天。
+- 本轮变更（revision 14→15）：完成用户要求的 PPT 内容充实、视觉重做、GitHub 科研汇报技能下载应用及配套讲稿。新增文件集中于 study/proposal-2026-11-17/v2/；原开题报告与旧版 PPT 保持字节一致。新版 16 页幻灯片、7 页讲稿已逐页检查，最终隐藏页和逐页备注匹配验证通过，交付无阻塞。revision 14 备份为 .research/verification/STATE-before-2026-11-17-rev14.md。无新增插件实现、实验结果或创新成立声明。
+- 本轮变更（revision 13→14）：按用户选择的专业学位模板及个人信息完成开题报告和 5—7 分钟配套答辩材料。原始 .doc 与留存 DOCX 未改；生成报告仅修改 document.xml 和字段更新设置，原评议行 XML 保持一致。报告 20 页、PPT 13 页全部渲染检查，PPT 通过结构／字体／布局／重导入及本机 PowerPoint COM 打开导出验证，备用页 11—13 隐藏。核验摘要在 study/proposal-2026-11-17/delivery-verification.json，构建与私有预览在 .research/proposal-build-20261117/；revision 13 备份在 .research/verification/STATE-before-2026-11-17-rev13.md。没有新增实验或创新成立声明。
+- 本轮变更（revision 12→13）：先按授权完成 CoDesign 0.1 初版与双宿主／真实 GUI 验收，后按最新消息转为组会交付；初版与组会材料均有证据入口。revision 12 备份在 .research/verification/STATE-before-2026-11-13-rev12.md。当前无待用户输入的交付阻塞；下一阶段以独立参照和算法规则为主。
+- 上轮变更（revision 11→12）：纠正 Maya 比较范围；完成补充检索、两个源码仓库下载和调用链分析、v2 报告及 PDF。revision 11 与 v1 交付存档于 study/algorithm-research-2026-11-11/history/v1-before-scope-correction/；此次交付无待用户输入的阻塞项。
+- 上轮变更（revision 10→11）：按算法创新导向完成研究报告和 PDF、新下载源码分类、有限 GitHub 检索、补充论文来源、7+3 项限定验证；入口 study/algorithm-research-2026-11-11/README.md。revision 10 原文备份于 .research/verification/STATE-before-2026-11-11-rev10.md。
+- 上轮变更（revision 9→10）：安装 Craft Anything 0.5.0 官方便携版并实际使用 CLI/MCP，完成三插件对照学习、Meerkat 旧 pyc 对照和 3 项函数探针；入口 tools/craft-anything/README.md、study/craft-analysis/README.md。
+- 上轮变更（revision 8→9）：安装并运行 REA，完成三插件源码与 REA 输出交叉核对；新增两版 Blender 函数探针和详细报告。入口：tools/rea/README.md、study/rea-analysis/README.md；所有上游仓库保持干净。
+- 上轮变更（revision 7→8）：完成三仓库下载/固定、精读核心路径、14 项探针在两版 Blender 执行、源码导航与算法研究报告；更新项目迁移路径。交付入口：references/README.md、study/source-review/README.md；精确来源见 references/sources.lock.json。
+- 上轮变更（revision 6→7）：用户完成 D:\Blender 安装；M0 在 D 盘安装上复跑两版本 13/13；清理工作区临时副本与 zip（回收 2.5 GB）；新增桌面快捷方式脚本并在工作区验证；revision 6→7。
+- 上轮变更（revision 5→6）：完成 Blender 下载、解压、无头验证；实现 M0 脚本与结果（两版本 13/13）；记录 update_tag 适配发现。
+- 上轮变更（revision 4→5）：补充 2026 年生态（Blend Buddies 商用 1.1.6、Mixer 归档、Meerkat alpha、Multiuser manifest 0.8.2），修正版本口径；新增《Blender 协同插件：生态补充调研与设计草案》，在原技术路线文档加入 2026-11-02 增补。
+- 交付入口：code/m0/、results/m0/SUMMARY.md、tools/install_blender_to_D.cmd、study/环境配置与推进步骤.md（新增第 11 节）；已有学习报告与 .venv 继续复用。
+- 留给下一轮的事项：CoDesign 初版与有限并发网络验收已完成，源码底座为独立实现。继续补齐冻结语义契约、独立参照和正式算法比较；仍无完整 COT/LOT、一般算法证明、最终新颖性或 Maya 实机结论。历史原函数探针与当前双宿主案例的证据等级分别保留。

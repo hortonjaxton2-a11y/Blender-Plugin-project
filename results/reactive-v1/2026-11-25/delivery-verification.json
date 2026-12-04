@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "checked_at": "2026-11-25T15:37:26+08:00",
+  "scope": "Frozen-source, input, result, host-artifact and document-link integrity; not a general proof or novelty review",
+  "smt_instances": 7528,
+  "smt_queries": 3263,
+  "symbolic_queries": 10,
+  "reactive_reinterpreted": 7544,
+  "reactive_fresh": 2000,
+  "reactive_mismatches": 0,
+  "capture_tests": 3,
+  "host_scenario_version_pairs": 14,
+  "host_client_checks": 28,
+  "blend_files": 28,
+  "local_links_checked": 38,
+  "original_plugin_sr1_sr2_unchanged": true,
+  "state_revision": 24,
+  "sources": {
+    "experiments/reactive-v1/README.md": "6575cb75baf29c3991165b80fcf110f6fc46a4d584242e55ba7d33a26066d0f5",
+    "experiments/reactive-v1/PROOF_NOTES.md": "816aa1f3a7d968dfb44c1d0cf76ece73ee1c79c69a9429dc50a939e564fbaf50",
+    "experiments/semantic-smt/README.md": "1f9a486690ff16a56524dc54877f241099451e4a3137e4e390a9fc35cd041486",
+    "tools/research-smt/README.md": "677a274e534c05693127562fa58e1a95bc77dad9976314df2630998b94ca8049",
+    "study/research-progress-2026-11-25.md": "4c84382cc4330a6dd745b7c7753d4d43dc9c85e7caad6ebe1360ebd309650c94",
+    "experiments/reactive-v1/admission.py": "5eec071ec1f13f7bd3642f14e7756bf07aefae9ca266fbfe7a8e71aef930f701",
+    "experiments/reactive-v1/audit_delivery.py": "d9bf4cd6654a269144cda25a0c6cef4a2143a821a8b03d11111c94cfd4d6edc8",
+    "experiments/reactive-v1/holdout.py": "b065549077a8b53ea0c714e76a645eae095feccceb0cd5ecdaeeb6d4eac5a3d6",
+    "experiments/reactive-v1/inputs.py": "67f7c3d60c19dea30f070bcd3953050a731d5c152c8ed213cb4bf37e9c8bc958",
+    "experiments/reactive-v1/network_run.py": "b1a728ee429ec1ebe67db7ca9ae6518a99973fbaa73d8dfa92378de6cf2b48ea",
+    "experiments/reactive-v1/oracle.py": "cae45e77ddc1f2c49717d5db0fd4cf23190bf41ca6efecead51985444890c88e",
+    "experiments/reactive-v1/run.py": "3908f61938f5f367b8f8b0a9fd49e8f7925ed9ff6bb284cf410f612551ba7efb",
+    "experiments/reactive-v1/test_capture.py": "b439ac5cd6ce5b7edee8190da64b88982e94506cfb7b895174805ddb63419076"
+  },
+  "result_hashes": {
+    "results/reactive-v1/2026-11-25/holdout-initial/summary.json": "f4c0505f058448fddf11c9e48d3206239974e35014f3af675feae3976690a64f",
+    "results/reactive-v1/2026-11-25/host-isolated/summary.json": "b3810fdf42d5019ad918c12f495b2946037145bbd92391abb0481b4989fb799c",
+    "results/reactive-v1/2026-11-25/initial/summary.json": "97081828b1a39926a7d0f7b39f2d1b5387c0db30c129491a0066a85ab1256216",
+    "results/reactive-v1/2026-11-25/host-isolated/blender-4.5.15-windows-x64/summary.json": "8970e036ad9b1fd35906ce0c82d323b0d7187a037ce4ddbaaf5e41c5c671ba46",
+    "results/reactive-v1/2026-11-25/host-isolated/blender-5.2.3-windows-x64/summary.json": "8affda12db783d26a7438769a99f69fa47f14e0f6baa900b44a8e2536676253a"
+  }
+}

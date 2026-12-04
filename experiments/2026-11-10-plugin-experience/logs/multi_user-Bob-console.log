@@ -1,0 +1,8 @@
+00:02.625  reports          | WARNING Path 'D:\Blender\blender-5.2.3-windows-x64\5.2\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Dots Stroke'
+00:02.625  reports          | WARNING Path 'D:\Blender\blender-5.2.3-windows-x64\5.2\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Material'
+ERROR:root:Failed to create default cache directory ({e})
+Info: Saved as "multi_user-Bob.blend"
+10:38.250  operator         | Saved "multi_user-Bob.blend"
+10:38.250  blend            | Saved session recovery to "C:\Users\control\AppData\Local\Temp\quit.blend"
+
+Blender quit

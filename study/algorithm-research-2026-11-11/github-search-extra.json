@@ -1,0 +1,352 @@
+[
+  {
+    "query": "maya \"real-time collaboration\" in:readme",
+    "total": 181,
+    "incomplete": false,
+    "items": [
+      {
+        "full_name": "devanshutak25/3d-resources",
+        "description": "Curated, CC0 reference hub for 3D, VFX, and game dev. 4,800+ tools, assets, and tutorials across 12 sections. Searchable, filterable, free.",
+        "html_url": "https://github.com/devanshutak25/3d-resources",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        }
+      },
+      {
+        "full_name": "madjin/awesome-vrchat",
+        "description": "One-stop shop for people interested in developing content for VRchat",
+        "html_url": "https://github.com/madjin/awesome-vrchat",
+        "license": null
+      },
+      {
+        "full_name": "krzjoa/awesome-python-data-science",
+        "description": "Probably the best curated list of data science software in Python.",
+        "html_url": "https://github.com/krzjoa/awesome-python-data-science",
+        "license": {
+          "key": "cc-by-4.0",
+          "name": "Creative Commons Attribution 4.0 International",
+          "spdx_id": "CC-BY-4.0",
+          "url": "https://api.github.com/licenses/cc-by-4.0",
+          "node_id": "MDc6TGljZW5zZTI1"
+        }
+      },
+      {
+        "full_name": "GooTechnologies/datamodel",
+        "description": "Data representation designed to contain all the data needed for a game or an app running on the Goo Engine.",
+        "html_url": "https://github.com/GooTechnologies/datamodel",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      {
+        "full_name": "FilmakademieRnd/TRACER",
+        "description": "TRACER is a software agnostic communication infrastructure and toolset for plugging open-source tools into a production pipeline.",
+        "html_url": "https://github.com/FilmakademieRnd/TRACER",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      {
+        "full_name": "josemukorivo/fortyone.app",
+        "description": "The Open Source Agentic Project Management Platform",
+        "html_url": "https://github.com/josemukorivo/fortyone.app",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        }
+      },
+      {
+        "full_name": "ZenithCrafter23/Aut0desk-MAy-",
+        "description": "professional 3D modeling, animation, and rendering software widely used in the film, gaming, and visual effects industry.",
+        "html_url": "https://github.com/ZenithCrafter23/Aut0desk-MAy-",
+        "license": null
+      },
+      {
+        "full_name": "goabstract/Awesome-Design-Tools",
+        "description": "The best design tools and plugins for everything 👉",
+        "html_url": "https://github.com/goabstract/Awesome-Design-Tools",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      {
+        "full_name": "Kuonirad/RTX-Remix-Enhancements",
+        "description": "A repository for integrating HPC-scale concurrency, PDE-based texture transformations, wavefront path tracing, and AI-driven generation into NVIDIA RTX Remix, tightly coupled with Omniverse and USD-based 3D workflows.",
+        "html_url": "https://github.com/Kuonirad/RTX-Remix-Enhancements",
+        "license": null
+      },
+      {
+        "full_name": "jph2/USD_GoodStart",
+        "description": "Blueprint to start a OpenUSD Projekt with a minimal structure and a few tips",
+        "html_url": "https://github.com/jph2/USD_GoodStart",
+        "license": null
+      },
+      {
+        "full_name": "killop/anything_about_game",
+        "description": "A wonderful list of Game Development resources.",
+        "html_url": "https://github.com/killop/anything_about_game",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        }
+      },
+      {
+        "full_name": "Ganesh5050/Maya-Web",
+        "description": null,
+        "html_url": "https://github.com/Ganesh5050/Maya-Web",
+        "license": null
+      },
+      {
+        "full_name": "Hariom-99/Ajaia-assessment-submission",
+        "description": null,
+        "html_url": "https://github.com/Hariom-99/Ajaia-assessment-submission",
+        "license": null
+      },
+      {
+        "full_name": "rahul-58/Collab-Editor",
+        "description": null,
+        "html_url": "https://github.com/rahul-58/Collab-Editor",
+        "license": null
+      },
+      {
+        "full_name": "suryatejat/taxlens_ai_final",
+        "description": null,
+        "html_url": "https://github.com/suryatejat/taxlens_ai_final",
+        "license": null
+      },
+      {
+        "full_name": "Pndy/gamedev-list",
+        "description": "A backup of the \"Game Development Resources\". Taken with the permission of the previous owner.",
+        "html_url": "https://github.com/Pndy/gamedev-list",
+        "license": null
+      },
+      {
+        "full_name": "ariolaronalyn/araldeck.online",
+        "description": "This is a website that will allow teachers and students to use study collaborations and LMS.",
+        "html_url": "https://github.com/ariolaronalyn/araldeck.online",
+        "license": null
+      },
+      {
+        "full_name": "reshdesu/maya",
+        "description": null,
+        "html_url": "https://github.com/reshdesu/maya",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      {
+        "full_name": "avi-sardana/ajaia-docs-lite",
+        "description": null,
+        "html_url": "https://github.com/avi-sardana/ajaia-docs-lite",
+        "license": null
+      },
+      {
+        "full_name": "YeudaWitman/checkmate",
+        "description": null,
+        "html_url": "https://github.com/YeudaWitman/checkmate",
+        "license": null
+      },
+      {
+        "full_name": "madhulika-developer/CodeAlpha_project-tool",
+        "description": "SyncFlow is a full-stack, collaborative project management application designed as a real-time alternative to platforms like Trello and Asana. It provides teams with a streamlined workspace to organize tasks, track project progress, and manage cross-functional workflows using an interactive board layout.",
+        "html_url": "https://github.com/madhulika-developer/CodeAlpha_project-tool",
+        "license": null
+      },
+      {
+        "full_name": "Nandhakkishore/CampusConnect",
+        "description": null,
+        "html_url": "https://github.com/Nandhakkishore/CampusConnect",
+        "license": null
+      },
+      {
+        "full_name": "RISHNULAL/DevChamber",
+        "description": "cs association hackathon",
+        "html_url": "https://github.com/RISHNULAL/DevChamber",
+        "license": null
+      },
+      {
+        "full_name": "samarv/Shanon",
+        "description": "A modular PM system for AI-assisted product management.",
+        "html_url": "https://github.com/samarv/Shanon",
+        "license": null
+      },
+      {
+        "full_name": "muzammil5539/ajaia-collab-docs",
+        "description": "Lightweight collaborative document editor: rich-text editing with autosave, .txt/.md/.docx import, and viewer/editor sharing. Next.js + Prisma + TipTap.",
+        "html_url": "https://github.com/muzammil5539/ajaia-collab-docs",
+        "license": null
+      },
+      {
+        "full_name": "Vishal2602/ai-dev-shop",
+        "description": null,
+        "html_url": "https://github.com/Vishal2602/ai-dev-shop",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      {
+        "full_name": "Rahul-Encoded/VividVoxels",
+        "description": "Landing Page for our V1 of startup VividVoxels",
+        "html_url": "https://github.com/Rahul-Encoded/VividVoxels",
+        "license": null
+      },
+      {
+        "full_name": "rmnvg/raftspace-collaborative-editor",
+        "description": null,
+        "html_url": "https://github.com/rmnvg/raftspace-collaborative-editor",
+        "license": null
+      },
+      {
+        "full_name": "Abhiii47/Resume",
+        "description": null,
+        "html_url": "https://github.com/Abhiii47/Resume",
+        "license": null
+      },
+      {
+        "full_name": "tdoshi123/studybuddyv2_teamwebsite",
+        "description": null,
+        "html_url": "https://github.com/tdoshi123/studybuddyv2_teamwebsite",
+        "license": null
+      }
+    ]
+  },
+  {
+    "query": "maya \"collaborative modeling\" in:readme",
+    "total": 10,
+    "incomplete": false,
+    "items": [
+      {
+        "full_name": "sairam3824/RecForge",
+        "description": null,
+        "html_url": "https://github.com/sairam3824/RecForge",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      {
+        "full_name": "sairam3824/RecForge-recommendation-engine",
+        "description": null,
+        "html_url": "https://github.com/sairam3824/RecForge-recommendation-engine",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      {
+        "full_name": "hemanth777vce/AIML-CBP-",
+        "description": null,
+        "html_url": "https://github.com/hemanth777vce/AIML-CBP-",
+        "license": null
+      },
+      {
+        "full_name": "ankit2061/Indus_AI_Backend",
+        "description": null,
+        "html_url": "https://github.com/ankit2061/Indus_AI_Backend",
+        "license": null
+      },
+      {
+        "full_name": "Kushal-Padshala/Starred-Vault",
+        "description": "A curated and categorized collection of my GitHub stars.",
+        "html_url": "https://github.com/Kushal-Padshala/Starred-Vault",
+        "license": null
+      },
+      {
+        "full_name": "Xuchen-Li/llm-arxiv-daily",
+        "description": "Automatically update arXiv papers about LLM Reasoning, LLM Evaluation, LLM & MLLM and Video Understanding using Github Actions.",
+        "html_url": "https://github.com/Xuchen-Li/llm-arxiv-daily",
+        "license": null
+      },
+      {
+        "full_name": "mayasopiie/beauty_products_recommender_system",
+        "description": null,
+        "html_url": "https://github.com/mayasopiie/beauty_products_recommender_system",
+        "license": null
+      },
+      {
+        "full_name": "linxid/ai-paper-daily",
+        "description": "每天爬取人工智能相关的论文",
+        "html_url": "https://github.com/linxid/ai-paper-daily",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      {
+        "full_name": "iszhanjiawei/video-to-audio-arxiv-daily",
+        "description": null,
+        "html_url": "https://github.com/iszhanjiawei/video-to-audio-arxiv-daily",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        }
+      },
+      {
+        "full_name": "chinghaolai/Recommendation-paper-daily",
+        "description": "RecSys paper collection",
+        "html_url": "https://github.com/chinghaolai/Recommendation-paper-daily",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        }
+      }
+    ]
+  },
+  {
+    "query": "maya \"multi-user\" in:description",
+    "total": 0,
+    "incomplete": false,
+    "items": []
+  },
+  {
+    "query": "\"CoMaya\" in:description",
+    "total": 0,
+    "incomplete": false,
+    "items": []
+  }
+]

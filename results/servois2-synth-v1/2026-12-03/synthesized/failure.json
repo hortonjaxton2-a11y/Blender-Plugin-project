@@ -1,0 +1,5 @@
+{
+  "error": "AssertionError(('00-t1_G_atomic-synth-simple', 'unsound phi_tilde!', '(not (= m2_rawq_vq m1_rawp_vp))', 'Valid: false\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/control/Desktop/Blender-Plugin-project/experiments/servois2-synth-v1/ss_wsl_synth.py\", line 193, in main\n    assert m_ncom and m_ncom.group(1) == 'true', (run_name, 'unsound phi_tilde!', phi_tilde, vn_out)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('00-t1_G_atomic-synth-simple', 'unsound phi_tilde!', '(not (= m2_rawq_vq m1_rawp_vp))', 'Valid: false\\n')\n",
+  "completed": 0
+}

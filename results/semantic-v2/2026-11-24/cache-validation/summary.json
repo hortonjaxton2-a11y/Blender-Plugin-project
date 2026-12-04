@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "queries": 710,
+    "hits": 154,
+    "SAFE": 309,
+    "INVALID": 154,
+    "CONFLICT": 247,
+    "skipped_invalid_or_unknown_seeds": 174
+  },
+  "miss_or_hit_reasons": {
+    "certificate_valid": 154,
+    "outgoing_cut_changed": 154,
+    "region_changed": 215,
+    "invalid": 154,
+    "boundary_changed": 33
+  },
+  "failures": 0,
+  "records_sha256": "ab7789859bab70afd5036819eb24a8c1a48290f5ddfb3c7b88932bece46304cd",
+  "scope": "post-primary-run metamorphic validation; not independent holdout or broad performance evidence"
+}

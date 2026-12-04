@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "cases": 86,
+  "unique_inputs": 86,
+  "origins": {
+    "manual": 14,
+    "generated": 72
+  },
+  "statuses": {
+    "SAFE": 19,
+    "CONFLICT": 67
+  },
+  "external_calls": 258,
+  "guarded": 7,
+  "false_safe_under_equal_bad": [
+    "different_value_assignment_binding",
+    "draw-03",
+    "draw-06",
+    "draw-07",
+    "draw-12",
+    "draw-22",
+    "draw-24",
+    "draw-34",
+    "draw-41",
+    "draw-43",
+    "draw-49",
+    "draw-54",
+    "draw-59",
+    "draw-66",
+    "draw-68"
+  ],
+  "coordinated_example": {
+    "name": "same_value_assignment_binding",
+    "unordered": "CONFLICT",
+    "p_before_q": "SAFE"
+  },
+  "limits": "two objects; initial free; two unobserved operations; no general novelty/performance claim"
+}

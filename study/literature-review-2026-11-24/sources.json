@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-24",
+  "page_numbering": "one-based local PDF file pages including repository cover",
+  "sources": [
+    {
+      "id": "P08",
+      "title": "CoMaya: Incorporating Advanced Collaboration Capabilities into 3D Digital Media Design Tools",
+      "authors": [
+        "Agustina",
+        "Fei Liu",
+        "Steven Xia",
+        "Haifeng Shen",
+        "Chengzheng Sun"
+      ],
+      "year": 2008,
+      "venue": "CSCW",
+      "publication_pages": "5-8",
+      "path": "papers/2008-CoMaya Incorporating Advanced Collaboration Capabilities into 3D Digital Media Design Tools.pdf",
+      "urls": [],
+      "provenance": "user_provided",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1
+      ],
+      "reading_extent": "本轮核对摘要；更完整的适配架构分析见既有学习报告，不计为本轮新增精读",
+      "checked_on": "2026-11-24",
+      "visually_checked_pages": [],
+      "sha256": "71b8cf9c28087ef0ee45d8629329d586ef102afb979b08af4acd02085af31aad",
+      "pdf_pages": 4
+    },
+    {
+      "id": "P13",
+      "title": "Dependency-conflict Detection in Real-time Collaborative 3D Design Systems",
+      "authors": [
+        "Agustina",
+        "Chengzheng Sun"
+      ],
+      "year": 2013,
+      "venue": "CSCW",
+      "publication_pages": "715-728",
+      "path": "papers/2013 Dependency-conflict Detection in Real-time Collaborative 3D Design Systems.pdf",
+      "urls": [],
+      "provenance": "user_provided",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1,
+        4,
+        13
+      ],
+      "reading_extent": "定义4-5、建模假设与推广说明、算法9；承接既有全文学习",
+      "visually_checked_pages": [
+        4
+      ],
+      "checked_on": "2026-11-24",
+      "sha256": "0580b9d1d4e67af900baed9dcb52adaf5f1c8e045d385b24f72a6bd313e2ee9b",
+      "pdf_pages": 14
+    },
+    {
+      "id": "P12",
+      "title": "Operational transformation for dependency conflict resolution in real-time collaborative 3D design systems",
+      "authors": [
+        "Agustina",
+        "Chengzheng Sun",
+        "Dong Xu"
+      ],
+      "year": 2012,
+      "venue": "CSCW",
+      "publication_pages": "1401-1410",
+      "doi": "10.1145/2145204.2145412",
+      "urls": [
+        "https://hub.hku.hk/handle/10722/321477",
+        "https://dr.ntu.edu.sg/server/api/core/items/c7ce45c3-dfaf-41c6-9bb6-29da92d5ab43"
+      ],
+      "provenance": "institutional_metadata",
+      "access": "metadata_abstract_only",
+      "reviewed_sections": [
+        "institutional bibliographic record"
+      ],
+      "reading_extent": "未取得算法全文；不据此判断具体规则缺失",
+      "checked_on": "2026-11-24",
+      "visually_checked_pages": []
+    },
+    {
+      "id": "P17",
+      "title": "Collaborative CAD Synchronization Based on a Symmetric and Consistent Modeling Procedure",
+      "authors": [
+        "Yiqi Wu",
+        "Fazhi He",
+        "Soonhung Han"
+      ],
+      "year": 2017,
+      "venue": "Symmetry 9(4), 59",
+      "doi": "10.3390/sym9040059",
+      "urls": [
+        "https://www.mdpi.com/2073-8994/9/4/59"
+      ],
+      "provenance": "publisher",
+      "access": "online_fulltext_selected_sections",
+      "reviewed_sections": [
+        "5.2.2",
+        "5.2.3",
+        "6"
+      ],
+      "reading_extent": "出版社在线正文相关段落；未运行算法、未本地归档整页",
+      "checked_on": "2026-11-24",
+      "visually_checked_pages": []
+    },
+    {
+      "id": "P18",
+      "title": "A novel CRDT-based synchronization method for real-time collaborative CAD systems",
+      "authors": [
+        "Xiao Lv",
+        "Fazhi He",
+        "Yuan Cheng",
+        "Yiqi Wu"
+      ],
+      "year": 2018,
+      "venue": "Advanced Engineering Informatics 38",
+      "publication_pages": "381-391",
+      "doi": "10.1016/j.aei.2018.08.008",
+      "urls": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S147403461730486X"
+      ],
+      "provenance": "publisher_preview",
+      "access": "metadata_abstract_preview_only",
+      "reviewed_sections": [
+        "abstract",
+        "section previews"
+      ],
+      "reading_extent": "未取得完整算法；不补写规则、证明或复杂度细节",
+      "checked_on": "2026-11-24",
+      "visually_checked_pages": []
+    },
+    {
+      "id": "PM21",
+      "title": "A Framework Enabling Real-time Multi-user Collaborative Workflow in 3D Digital Content Creation Software",
+      "authors": [
+        "Swann Martinez",
+        "Chu-Yin Chen"
+      ],
+      "year": 2021,
+      "venue": "WSCG / CSRN 3101",
+      "publication_pages": "91-100",
+      "doi": "10.24132/CSRN.2021.3101.10",
+      "path": "papers/related-work-2026-11-24/multi-user-2021.pdf",
+      "urls": [
+        "https://naos-be.zcu.cz/server/api/core/bitstreams/955cc24a-2738-4f79-9c29-5ad71657af40/content"
+      ],
+      "provenance": "institutional_repository",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reading_extent": "架构、RDP、owner、COMMIT/PUSH/APPLY与Blender适配；不等同当前版本源码证明",
+      "visually_checked_pages": [
+        5
+      ],
+      "checked_on": "2026-11-24",
+      "sha256": "ae635e6a3982f0d604a2987c5de1a360b7445306a517624caf904d5e55448e56",
+      "pdf_pages": 10
+    },
+    {
+      "id": "PC18",
+      "title": "Automatic Generation of Precise and Useful Commutativity Conditions",
+      "authors": [
+        "Kshitij Bansal",
+        "Eric Koskinen",
+        "Omer Tripp"
+      ],
+      "year": 2018,
+      "venue": "TACAS",
+      "doi": "10.1007/978-3-319-89960-2_7",
+      "path": "papers/related-work-2026-11-24/servois-2018.pdf",
+      "urls": [
+        "https://erickoskinen.com/papers/ccr.pdf"
+      ],
+      "provenance": "author_manuscript",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1,
+        6,
+        10
+      ],
+      "reading_extent": "§3状态、参数、返回值、部分转移；§5正确性与终止前提；未运行Servois",
+      "visually_checked_pages": [
+        6
+      ],
+      "checked_on": "2026-11-24",
+      "sha256": "77fa0f41d89b8ec97cc42d6b3c019326d6416b87b719086b44442271f6a5ac02",
+      "pdf_pages": 17
+    },
+    {
+      "id": "PC23",
+      "title": "Better Predicates and Heuristics for Improved Commutativity Synthesis",
+      "authors": [
+        "Adam Chen",
+        "Parisa Fathololumi",
+        "Mihai Nicola",
+        "Jared Pincus",
+        "Tegan Brennan",
+        "Eric Koskinen"
+      ],
+      "year": 2023,
+      "venue": "ATVA, LNCS 14216",
+      "publication_pages": "93-113",
+      "doi": "10.1007/978-3-031-45332-8_5",
+      "path": "papers/related-work-2026-11-24/servois2-2023.pdf",
+      "urls": [
+        "https://erickoskinen.com/papers/servois2.pdf"
+      ],
+      "provenance": "author_hosted_published_pdf",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1,
+        12
+      ],
+      "reading_extent": "§5提前终止仍输出充分条件、§6基准范围；未运行Servois2",
+      "visually_checked_pages": [
+        12
+      ],
+      "checked_on": "2026-11-24",
+      "sha256": "618adc745b7a6864401a3608e0cf2e4a4f537a6e2e5a5df8fd3cedd179444a64",
+      "pdf_pages": 21
+    },
+    {
+      "id": "PV22",
+      "title": "Veracity: Declarative Multicore Programming with Commutativity",
+      "authors": [
+        "Adam Chen",
+        "Parisa Fathololumi",
+        "Eric Koskinen",
+        "Jared Pincus"
+      ],
+      "year": 2022,
+      "venue": "PACMPL 6(OOPSLA2), Article 186",
+      "doi": "10.1145/3563349",
+      "path": "papers/related-work-2026-11-24/veracity-2022.pdf",
+      "urls": [
+        "https://erickoskinen.com/papers/veracity.pdf"
+      ],
+      "provenance": "author_hosted_paper",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1,
+        15
+      ],
+      "reading_extent": "§5.3-5.4、定理5.5；不把有效guard单独当作完整并行化条件",
+      "visually_checked_pages": [
+        15
+      ],
+      "checked_on": "2026-11-24",
+      "sha256": "beb40947171bea88448fcec829fd6dabf3a53acf4911c85cb9d55467fa7f78cf",
+      "pdf_pages": 31
+    },
+    {
+      "id": "PQ25",
+      "title": "Counterexample-Guided Commutativity",
+      "authors": [
+        "Marcel Ebbinghaus",
+        "Dominik Klumpp",
+        "Andreas Podelski"
+      ],
+      "year": 2025,
+      "venue": "CAV, LNCS 15933",
+      "publication_pages": "347-369",
+      "doi": "10.1007/978-3-031-98682-6_18",
+      "urls": [
+        "https://link.springer.com/chapter/10.1007/978-3-031-98682-6_18"
+      ],
+      "provenance": "publisher",
+      "access": "online_fulltext_selected_sections",
+      "reviewed_sections": [
+        "Abstract",
+        "1 Introduction",
+        "publisher correction notice"
+      ],
+      "reading_extent": "只核对研究目标与按需扩展交换关系；页面注明公式修正，未核对算法公式；未下载/运行实验虚拟机",
+      "checked_on": "2026-11-24",
+      "visually_checked_pages": []
+    },
+    {
+      "id": "P26",
+      "title": "Semantic Conflict Model for Collaborative Data Structures",
+      "authors": [
+        "Georgii Semenov",
+        "Vitaly Aksenov"
+      ],
+      "year": 2026,
+      "venue": "PaPoC",
+      "publication_pages": "25-31",
+      "doi": "10.1145/3806077.3806700",
+      "path": "papers/related-work-2026-11-11/semantic-conflict-2026.pdf",
+      "urls": [
+        "https://openaccess.city.ac.uk/id/eprint/38469/1/3806077.3806700.pdf"
+      ],
+      "provenance": "institutional_repository",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "reading_extent": "§2、§3.1、§3.3-3.4、§4；本地PDF含机构封面；定理3.3有冻结历史及集中消解等前提",
+      "visually_checked_pages": [
+        5,
+        6
+      ],
+      "checked_on": "2026-11-24",
+      "sha256": "b6d5c553d23d33c394c02efd8557615107476732ea1598f5386fe53e9ea8f552",
+      "pdf_pages": 8
+    },
+    {
+      "id": "PA14",
+      "title": "Adapton: Composable, Demand-Driven Incremental Computation",
+      "authors": [
+        "Matthew A. Hammer",
+        "Khoo Yit Phang",
+        "Michael Hicks",
+        "Jeffrey S. Foster"
+      ],
+      "year": 2014,
+      "venue": "PLDI",
+      "publication_pages": "156-166",
+      "doi": "10.1145/2594291.2594324",
+      "path": "papers/related-work-2026-11-24/adapton-2014.pdf",
+      "urls": [
+        "https://matthewhammer.org/adapton/adapton-pldi2014.pdf"
+      ],
+      "provenance": "author_hosted_paper",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1,
+        7,
+        8
+      ],
+      "reading_extent": "§5.1动态依赖、dirtying与按需重新执行；不是并发冲突检测复现",
+      "visually_checked_pages": [
+        8
+      ],
+      "checked_on": "2026-11-24",
+      "sha256": "c017fa34d654fc49968e25f9f57ba33402570c6c7a87d2a536faaedcc40d1826",
+      "pdf_pages": 11
+    },
+    {
+      "id": "PD23",
+      "title": "DBSP: Automatic Incremental View Maintenance for Rich Query Languages",
+      "authors": [
+        "Mihai Budiu",
+        "Tej Chajed",
+        "Frank McSherry",
+        "Leonid Ryzhyk",
+        "Val Tannen"
+      ],
+      "year": 2023,
+      "venue": "PVLDB 16(7)",
+      "publication_pages": "1601-1614",
+      "doi": "10.14778/3587136.3587137",
+      "path": "papers/related-work-2026-11-24/dbsp-2023.pdf",
+      "urls": [
+        "https://www.vldb.org/pvldb/vol16/p1601-budiu.pdf"
+      ],
+      "provenance": "journal",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1,
+        8
+      ],
+      "reading_extent": "查询覆盖与§5递归/可达性；只使用2023版本，不混用后续扩展版本",
+      "visually_checked_pages": [
+        8
+      ],
+      "checked_on": "2026-11-24",
+      "sha256": "48ea73d2d5d098b0ae97f59f818789f5408a503e17062a6041c5f2e4cf9c78be",
+      "pdf_pages": 14
+    },
+    {
+      "id": "PI14",
+      "title": "Coordination Avoidance in Database Systems",
+      "authors": [
+        "Peter Bailis",
+        "Alan Fekete",
+        "Michael J. Franklin",
+        "Ali Ghodsi",
+        "Joseph M. Hellerstein",
+        "Ion Stoica"
+      ],
+      "year": 2014,
+      "venue": "PVLDB 8(3)",
+      "publication_pages": "185-196",
+      "path": "papers/related-work-2026-11-11/coordination-avoidance.pdf",
+      "urls": [
+        "https://www.vldb.org/pvldb/vol8/p185-bailis.pdf"
+      ],
+      "provenance": "journal",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1,
+        5
+      ],
+      "reading_extent": "§4.1-4.2定义6及定理1；保留事务、合并、不变量与可用性等模型条件",
+      "checked_on": "2026-11-24",
+      "visually_checked_pages": [],
+      "sha256": "5ec38019fe24187b985d1db2f36ba7717d191c46c2abb2b792d49f8df6f85cad",
+      "pdf_pages": 12
+    },
+    {
+      "id": "PT22",
+      "title": "A Highly-Available Move Operation for Replicated Trees",
+      "authors": [
+        "Martin Kleppmann",
+        "Dominic P. Mulligan",
+        "Victor B. F. Gomes",
+        "Alastair R. Beresford"
+      ],
+      "year": 2022,
+      "venue": "IEEE TPDS 33(7)",
+      "publication_pages": "1711-1724",
+      "path": "papers/related-work-2026-11-11/move-op-trees.pdf",
+      "urls": [
+        "https://martin.kleppmann.com/papers/move-op.pdf"
+      ],
+      "provenance": "author_hosted_paper",
+      "access": "local_fulltext",
+      "reviewed_pages": [
+        1
+      ],
+      "reading_extent": "本轮复核摘要/引言的树移动、无环、收敛范围；不计作本轮完成详细算法复现",
+      "checked_on": "2026-11-24",
+      "visually_checked_pages": [],
+      "sha256": "36188a197c233ed0663461d67c50ddf4b725ae2e163f875f0184736a46bb79fe",
+      "pdf_pages": 14
+    }
+  ]
+}

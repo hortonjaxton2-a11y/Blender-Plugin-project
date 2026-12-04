@@ -1,0 +1,10 @@
+{
+  "archive": "CoDesign-0.1.0.zip",
+  "sha256": "46fefc5c7f871b02036dec9b532c5707a95d0c685830fb7448fc93c601baef78",
+  "files": {
+    "__init__.py": "811c33839b010c86b2ce4af95dcd6866555d67ca355adf414dd533f0b42f63d4",
+    "core.py": "7f4fd181543c836d5305fce6ca6b59148b5669bc56e35bc009e3dce8623cf76d",
+    "session.py": "3b1ebd75e780f9783e01687ddf545f9e3768e5950e21e1fc2aa5aec035cda605",
+    "transport.py": "4c53ddc03399bcc009359f74acf2df8c359a265f96be5ecc53a9e69b9e5d2f22"
+  }
+}

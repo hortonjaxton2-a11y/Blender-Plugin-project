@@ -1,0 +1,45 @@
+{
+  "pptx": {
+    "file": "study\\proposal-2026-11-17\\v2\\杨念-开题答辩-优化版-v2.pptx",
+    "sha256": "f67d258c071e90b332b21d240f3f17f7c5661c5e112eb22f0b0512923ada5692",
+    "bytes": 3375669,
+    "slides": 16,
+    "main": 11,
+    "hidden": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "notes_with_matching_script": 16,
+    "embedded_images": 5,
+    "original_screenshots_embedded_unchanged": true,
+    "slides_with_pixel_identical_render_after_last_notes_fix": 16
+  },
+  "docx": {
+    "file": "study\\proposal-2026-11-17\\v2\\杨念-开题答辩配套讲稿-v2.docx",
+    "sha256": "b1dfc0254bf31a491b0b639e3f010a93d51064ace8915b1fcf64473595b6b69a",
+    "pages": 7,
+    "main_script_matches_ppt": true
+  },
+  "timing": {
+    "main_slides": 11,
+    "backup_slides": 5,
+    "planned_seconds": 375,
+    "planned_compressed_seconds": 300,
+    "main_chinese_characters": 1460,
+    "compressed_chinese_characters": 1173,
+    "script_source": "slides.json",
+    "output_docx": "C:\\Users\\control\\Desktop\\Blender-Plugin-project\\study\\proposal-2026-11-17\\v2\\杨念-开题答辩配套讲稿-v2.docx"
+  },
+  "old_deliverables_unchanged": true,
+  "github_skill": {
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "path": "skills/scientific-slides",
+    "commit": "ec59a29a03d5c40f73ab40878df04860bc00e876",
+    "skill_md_sha256": "b1d34b81d30789f561bd4ee3ddb373c9fb84bed25086794bebd842af46afbad6"
+  },
+  "research_changes": "No plugin edits or new experiment runs",
+  "validation_boundary": "Artifact Session previews and local registered Office-compatible COM export; no projector or personal timed rehearsal."
+}

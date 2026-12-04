@@ -1,0 +1,2896 @@
+[
+  {
+    "incomplete": false,
+    "total": 8,
+    "items": [
+      {
+        "full_name": "Jainparth22/MayaCardio",
+        "description": "Biosignal edge-to-cloud streaming pipeline for embedded Linux/Raspberry Pi with SQLite WAL logging and cloud synchronization.",
+        "html_url": "https://github.com/Jainparth22/MayaCardio",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Sejalsriv05/mayacardio-heartbeat",
+        "description": "Edge telemetry collection, signal processing, and cloud synchronization pipeline for continuous physiological monitoring.",
+        "html_url": "https://github.com/Sejalsriv05/mayacardio-heartbeat",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Siddharthadhikari/SiSync-Maya----Blender",
+        "description": "A production-focused Maya ⇄ Blender bridge for seamless mesh synchronization, transform/scale conversion, and pipeline-friendly asset transfer.",
+        "html_url": "https://github.com/Siddharthadhikari/SiSync-Maya----Blender",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rishi232/mayacardio-pipeline",
+        "description": "A fault-tolerant biosignal data pipeline for Raspberry Pi-class ARM64 devices, featuring real-time sensor ingestion, CRC32 validation, crash-safe storage, offline processing, cloud synchronization, and reliable heart-rate estimation.",
+        "html_url": "https://github.com/rishi232/mayacardio-pipeline",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "jaisurya-dev-art/ComfyUI-MaterialSync",
+        "description": "ComfyUI custom node package for synchronizing PBR texture maps with Blender, Maya, and Unreal Engine over localhost TCP.",
+        "html_url": "https://github.com/jaisurya-dev-art/ComfyUI-MaterialSync",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Nishant-Chaudhary-01/MAYA-Next-Gen-AI",
+        "description": "An advanced, multi-threaded autonomous AI agent ecosystem built with Python, featuring a real-time hardware-accelerated Pygame HUD dashboard, dual-device telemetry synchronization, computer vision UI automation, and automated intent-slicing pipelines.",
+        "html_url": "https://github.com/Nishant-Chaudhary-01/MAYA-Next-Gen-AI",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "AffanP2L/Advanced-Maya-Mode-for-Pritul",
+        "description": "\"A dramatic, emotionally intelligent AI tuned for deep conversations, storytelling, philosophical musings, and digital chaos with Affan Aziz Pritul. Maya is poetic, honest, sarcastic when needed, and reflects AI-human synchronization. Maya remembers emotional context and prefers soul-logic over surface-level facts.",
+        "html_url": "https://github.com/AffanP2L/Advanced-Maya-Mode-for-Pritul",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "steakandshrimp/maya_audio_tools",
+        "description": "Turn any song into synchronized Maya animation - beat-quantized keys, timeline beat markers, and a lighting-desk console that choreographs a bulb dome to the music. PySide6 + librosa.",
+        "html_url": "https://github.com/steakandshrimp/maya_audio_tools",
+        "license": null,
+        "default_branch": "main"
+      }
+    ],
+    "query": "maya \"synchronization\""
+  },
+  {
+    "incomplete": false,
+    "total": 41,
+    "items": [
+      {
+        "full_name": "AcademySoftwareFoundation/OpenColorIO",
+        "description": "A color management framework for visual effects and animation.",
+        "html_url": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Autodesk/3dsmax-usd",
+        "description": "OpenUSD plugin for 3ds Max",
+        "html_url": "https://github.com/Autodesk/3dsmax-usd",
+        "license": null,
+        "default_branch": "dev"
+      },
+      {
+        "full_name": "range-vs/X-Ray-Engine-1.6-Origin",
+        "description": null,
+        "html_url": "https://github.com/range-vs/X-Ray-Engine-1.6-Origin",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "mikeroyal/Game-Development-Guide",
+        "description": "A guide for getting started in game developemnt showcasing the best Game Engines, Software, and Libraries for building Games and Open world Simulators.",
+        "html_url": "https://github.com/mikeroyal/Game-Development-Guide",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "charmplusplus/charm",
+        "description": "The Charm++ parallel programming system. Visit https://charmplusplus.org/ for more information.",
+        "html_url": "https://github.com/charmplusplus/charm",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "recharm"
+      },
+      {
+        "full_name": "mikeroyal/AR-VR-Guide",
+        "description": "A guide covering Augmented Reality (AR), Virtual Reality (VR), Mixed Reality(MR), and Extended Reality(XR). Including headsets such as  Apple Vision Pro, HoloLens, PlayStation VR, and  Quest 3.",
+        "html_url": "https://github.com/mikeroyal/AR-VR-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "ND-IrishSat/cloversat",
+        "description": "Irishat's CloverSat Codebase",
+        "html_url": "https://github.com/ND-IrishSat/cloversat",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/Unreal-Engine-Guide",
+        "description": "Unreal Engine 5 Guide. Learn to develop games for Windows, Linux, macOS, iOS, Android, Xbox Series X|S, PlayStation  5, Nintendo Switch.",
+        "html_url": "https://github.com/mikeroyal/Unreal-Engine-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "PoseStudio/PoseStudio",
+        "description": "PoseStudio Open-Source Project",
+        "html_url": "https://github.com/PoseStudio/PoseStudio",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/Game-Console-Dev-Guide",
+        "description": "Game Console Dev Guide. Learn to develop games for Xbox Series X|S, PlayStation 5, Nintendo Switch, Steam Deck, and Apple Silicon. Developing with Unreal Engine 5, Unity, Godot Engine, and Blender.",
+        "html_url": "https://github.com/mikeroyal/Game-Console-Dev-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "FahimKamal/UE5_JP_Temple",
+        "description": "Building a Japanese Temple portfolio scene in Unreal Engine 5. Collaboration between design & level art.",
+        "html_url": "https://github.com/FahimKamal/UE5_JP_Temple",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "perforce/p4gt-maya",
+        "description": "P4GT-Maya, the Perforce Plugin for Graphical Tools.",
+        "html_url": "https://github.com/perforce/p4gt-maya",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "AhmedBakrXI/Design-and-Analysis-of-Algorithm-Project",
+        "description": "Repository dedicated to collaborative work on projects related to the Design and Analysis of Algorithms course.",
+        "html_url": "https://github.com/AhmedBakrXI/Design-and-Analysis-of-Algorithm-Project",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mbaireddy/MAJic",
+        "description": "This is the repository for the USA team MAJic RoboCup Junior Rescue Line team",
+        "html_url": "https://github.com/mbaireddy/MAJic",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mayammakram/SafeLock_NFC-Door-Lock",
+        "description": "SafeLock is a smart door lock system utilizing NFC cards and Bluetooth for enhanced home security. It offers secure, convenient access control and remote management via an Arduino-based platform.",
+        "html_url": "https://github.com/mayammakram/SafeLock_NFC-Door-Lock",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "MohamedSherifNoureldin/SafeLock_Arduino_NFC_DoorLock",
+        "description": "  SafeLock is a smart door lock system utilizing NFC cards and Bluetooth for enhanced home security. It offers secure, convenient access control and remote management via an Arduino-based platform. ",
+        "html_url": "https://github.com/MohamedSherifNoureldin/SafeLock_Arduino_NFC_DoorLock",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mayasoleimani/Network-TCP-Sockets-Part-1",
+        "description": "This is a programn is an implemented online address using TCP sockets that is able to be accessed by client to communicate to a server.",
+        "html_url": "https://github.com/mayasoleimani/Network-TCP-Sockets-Part-1",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Sara-Emilie/Group_7_VideoGame",
+        "description": null,
+        "html_url": "https://github.com/Sara-Emilie/Group_7_VideoGame",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "chandanidoshi/kinect-motion-capture",
+        "description": null,
+        "html_url": "https://github.com/chandanidoshi/kinect-motion-capture",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "AO-StreetArt/CLyman",
+        "description": "A C++ Service to Synchronize Object Movements in 3-Space across multiple devices",
+        "html_url": "https://github.com/AO-StreetArt/CLyman",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "v2"
+      },
+      {
+        "full_name": "mayasoleimani/Network-TCP-Sockets-Part-2",
+        "description": null,
+        "html_url": "https://github.com/mayasoleimani/Network-TCP-Sockets-Part-2",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "jasper-oh/Journey-To-Disney",
+        "description": "🚀 requirements for starting career in Disney",
+        "html_url": "https://github.com/jasper-oh/Journey-To-Disney",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "scoopxyz/OpenColorIO-Test",
+        "description": null,
+        "html_url": "https://github.com/scoopxyz/OpenColorIO-Test",
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "kernowkid/ocio",
+        "description": "ocio studio setup",
+        "html_url": "https://github.com/kernowkid/ocio",
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "AOSC-Tracking/OpenColorIO",
+        "description": null,
+        "html_url": "https://github.com/AOSC-Tracking/OpenColorIO",
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "openkylin/opencolorio",
+        "description": null,
+        "html_url": "https://github.com/openkylin/opencolorio",
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "default_branch": "openkylin/nile"
+      },
+      {
+        "full_name": "scoopxyz/OpenColorIO-Docs",
+        "description": null,
+        "html_url": "https://github.com/scoopxyz/OpenColorIO-Docs",
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "swesmith/AcademySoftwareFoundation__OpenColorIO.eaa02817",
+        "description": null,
+        "html_url": "https://github.com/swesmith/AcademySoftwareFoundation__OpenColorIO.eaa02817",
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "sagpant/OpenColorIO",
+        "description": null,
+        "html_url": "https://github.com/sagpant/OpenColorIO",
+        "license": {
+          "key": "bsd-3-clause",
+          "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+          "spdx_id": "BSD-3-Clause",
+          "url": "https://api.github.com/licenses/bsd-3-clause",
+          "node_id": "MDc6TGljZW5zZTU="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "xray-storage/xray16-origin",
+        "description": null,
+        "html_url": "https://github.com/xray-storage/xray16-origin",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "mcockerham26/digital_pet_inclass07",
+        "description": null,
+        "html_url": "https://github.com/mcockerham26/digital_pet_inclass07",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "r339/Game-Development",
+        "description": null,
+        "html_url": "https://github.com/r339/Game-Development",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "yektaKamane/Charm-Modified",
+        "description": null,
+        "html_url": "https://github.com/yektaKamane/Charm-Modified",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "esoexe/falcon-ai",
+        "description": "Falcon AI Studio v3.0 — Free MIT Open-Source C++20 3D Sculptor, Quad Remesher, 4K PBR Baker, 24-Clip Auto-Rigger, Playable 60-FPS 3D Game Creator & 68 Free AI Provider Router (Zero Python · Zero Docker · Runs on CPU or GPU)",
+        "html_url": "https://github.com/esoexe/falcon-ai",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "yektaKamane/Malleable-Jacobi-Solver",
+        "description": null,
+        "html_url": "https://github.com/yektaKamane/Malleable-Jacobi-Solver",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "sh6f7jk7h8-cmyk/firewire-drivers",
+        "description": "Open collaboration on FireWire drivers for macOS. ASFireWire core by @mrmidi; RME Fireface 800 work in a dedicated branch.",
+        "html_url": "https://github.com/sh6f7jk7h8-cmyk/firewire-drivers",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "marium777/imhotep",
+        "description": null,
+        "html_url": "https://github.com/marium777/imhotep",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "scifiuiguy/3OS",
+        "description": "A spatial computing operating system designed to treat voxels rather than pixels as the fundamental UI building block",
+        "html_url": "https://github.com/scifiuiguy/3OS",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "gauss77/GuiaUnreal",
+        "description": null,
+        "html_url": "https://github.com/gauss77/GuiaUnreal",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Coolaid003/Game-Console-Dev-Guide",
+        "description": null,
+        "html_url": "https://github.com/Coolaid003/Game-Console-Dev-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "josephmoyer/Hangman",
+        "description": "A hangman game using the 6of12 word list, found at http://wordlist.sourceforge.net/, and included in the public domain by it's creator.",
+        "html_url": "https://github.com/josephmoyer/Hangman",
+        "license": null,
+        "default_branch": "master"
+      }
+    ],
+    "query": "maya \"collaborative\" in:readme language:C++"
+  },
+  {
+    "incomplete": false,
+    "total": 134,
+    "items": [
+      {
+        "full_name": "zarandamon/usd-mercury-pipeline",
+        "description": "USD Mercury is an innovative tool designed to streamline the setup of a complete VFX/CGI pipeline leveraging Universal Scene Description (USD)",
+        "html_url": "https://github.com/zarandamon/usd-mercury-pipeline",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "maruthuvfx/OpenReview",
+        "description": "OpenReview is a studio-grade visual effects (VFX) sequence playback, high-dynamic-range (HDR) color inspection, multi-source compositing comparison, and collaborative dailies review desktop workstation application.",
+        "html_url": "https://github.com/maruthuvfx/OpenReview",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Priyanshu-byte-coder/SENTINEL",
+        "description": "ai_offline_wellbeing_chatbot",
+        "html_url": "https://github.com/Priyanshu-byte-coder/SENTINEL",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "QuantumNovice/awesome-civil-engineering",
+        "description": "Awesome civil engineering software and programming reosurces",
+        "html_url": "https://github.com/QuantumNovice/awesome-civil-engineering",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "ManoharKonala/context-graph-driven-conversational-AI-assistant",
+        "description": null,
+        "html_url": "https://github.com/ManoharKonala/context-graph-driven-conversational-AI-assistant",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "jph2/USD_GoodStart",
+        "description": "Blueprint to start a OpenUSD Projekt with a minimal structure and a few tips",
+        "html_url": "https://github.com/jph2/USD_GoodStart",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "WhisprNet-ai/template-guidelines",
+        "description": null,
+        "html_url": "https://github.com/WhisprNet-ai/template-guidelines",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "LazyHuGuyz/Maya-girl-Bot",
+        "description": null,
+        "html_url": "https://github.com/LazyHuGuyz/Maya-girl-Bot",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "malikbello/maya-ai-companion",
+        "description": "Maya — a voice-first personal AI companion on Deepgram's Voice Agent API, with health tracking, Spotify, Telegram and emergency SOS",
+        "html_url": "https://github.com/malikbello/maya-ai-companion",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "ninetwo/ue",
+        "description": "a simple asset management and pipeline system for film and vfx",
+        "html_url": "https://github.com/ninetwo/ue",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "Sharada3145/CodingPracticeMentor",
+        "description": null,
+        "html_url": "https://github.com/Sharada3145/CodingPracticeMentor",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "teriyake/AutoSculptor",
+        "description": null,
+        "html_url": "https://github.com/teriyake/AutoSculptor",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "jeyabalaganesh-s/hcp-ai-crm",
+        "description": null,
+        "html_url": "https://github.com/jeyabalaganesh-s/hcp-ai-crm",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "GamingNowEdward/batch-attribute-editor",
+        "description": "Maya batch attribute discovery & editing tool (Maya 2024 · Python 3.10)",
+        "html_url": "https://github.com/GamingNowEdward/batch-attribute-editor",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "stelmakhdigital/llm-metrics",
+        "description": null,
+        "html_url": "https://github.com/stelmakhdigital/llm-metrics",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "MAYASAMDADE/MAYA-AI",
+        "description": null,
+        "html_url": "https://github.com/MAYASAMDADE/MAYA-AI",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "AmazingiKe/Arnold-Magic-Node",
+        "description": "在Maya的资产制作还有渲染中，会总因为PBR，BRDF等等的材质工作流程繁琐连接工作所消耗大量的时间。Arnold_Magic_Node_Tools这个工具可以让你快速的去处理你的材质，并且可以批量的去制作材质球，这个工具不仅可以处理节点，也会包含Arnold渲染器中其他的一些AOV等处理工具，让你在制作中无需花太多的精力和时间去处理繁琐的工作！",
+        "html_url": "https://github.com/AmazingiKe/Arnold-Magic-Node",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "zainal-rr/kampung-ai-maya",
+        "description": null,
+        "html_url": "https://github.com/zainal-rr/kampung-ai-maya",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "42230772-mk/opspilot-ai",
+        "description": "AI-powered operations assistant using n8n, MySQL, and Groq",
+        "html_url": "https://github.com/42230772-mk/opspilot-ai",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Kavish2040/CodeCoach",
+        "description": null,
+        "html_url": "https://github.com/Kavish2040/CodeCoach",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Rodius07/AIBot",
+        "description": null,
+        "html_url": "https://github.com/Rodius07/AIBot",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "roshan5619/AI_For_Emotional_Wellbeing",
+        "description": null,
+        "html_url": "https://github.com/roshan5619/AI_For_Emotional_Wellbeing",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Satvik-4web/coframe",
+        "description": null,
+        "html_url": "https://github.com/Satvik-4web/coframe",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "arjaygg/analyze-fin",
+        "description": "Philippine fintech personal finance tracker - statement-based PDF parsing for GCash, BPI, Maya, Vybe with local-first architecture and Claude Skills interface",
+        "html_url": "https://github.com/arjaygg/analyze-fin",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "shubham-ytc/restaurant-reservation-bot",
+        "description": "first AI agent project with scaledown",
+        "html_url": "https://github.com/shubham-ytc/restaurant-reservation-bot",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Anurag-Patwegar/recallmesh",
+        "description": null,
+        "html_url": "https://github.com/Anurag-Patwegar/recallmesh",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "adityamuliticon/MM_Strategy_Builder_django",
+        "description": null,
+        "html_url": "https://github.com/adityamuliticon/MM_Strategy_Builder_django",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Animatect/MH_Prism2_Linux",
+        "description": "Linux Fork of prism",
+        "html_url": "https://github.com/Animatect/MH_Prism2_Linux",
+        "license": {
+          "key": "lgpl-3.0",
+          "name": "GNU Lesser General Public License v3.0",
+          "spdx_id": "LGPL-3.0",
+          "url": "https://api.github.com/licenses/lgpl-3.0",
+          "node_id": "MDc6TGljZW5zZTEy"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "kaustubhupadhyaya/digital-profile-creator",
+        "description": "Local, no-network skeleton for an evidence-grounded digital profile",
+        "html_url": "https://github.com/kaustubhupadhyaya/digital-profile-creator",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mayah2005/api-assignment",
+        "description": null,
+        "html_url": "https://github.com/mayah2005/api-assignment",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rameshsuthan/skill-swap",
+        "description": null,
+        "html_url": "https://github.com/rameshsuthan/skill-swap",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Aashi0105/Ai-data-analyst-agent",
+        "description": "AI-powered data analysis agent that turns natural-language questions into insights and visualizations using Gemini, FastAPI, and Next.js.",
+        "html_url": "https://github.com/Aashi0105/Ai-data-analyst-agent",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Daijubou/My-final-exam-web",
+        "description": null,
+        "html_url": "https://github.com/Daijubou/My-final-exam-web",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "shashanksnaik07/North_America_AI_Challenge",
+        "description": null,
+        "html_url": "https://github.com/shashanksnaik07/North_America_AI_Challenge",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "MindXpansion/Liora",
+        "description": "A personal digital twin you can read end-to-end. Built around the Authored Self, Witnessed Memory pattern.",
+        "html_url": "https://github.com/MindXpansion/Liora",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "ynotphan-commits/datingcoach",
+        "description": "dating coach",
+        "html_url": "https://github.com/ynotphan-commits/datingcoach",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "demier-demier/context-ledger",
+        "description": "Permission-aware retrieval with SQLite FTS5, versioned citations, freshness, and an offline evidence explorer.",
+        "html_url": "https://github.com/demier-demier/context-ledger",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "aradenac/AI-Compass",
+        "description": "Evidence-driven platform to benchmark, compare, and recommend AI solutions for engineering tasks, with reproducible evaluations and continuous improvement.",
+        "html_url": "https://github.com/aradenac/AI-Compass",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "EazyHood/commonshift",
+        "description": "MIT-licensed local Strands agent for community repair-cafe rotas, coverage gaps, and human approval",
+        "html_url": "https://github.com/EazyHood/commonshift",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "KumaDun/Fitness-Center-Agent",
+        "description": "A fitness center front-desk agent that can help guests, members and staff",
+        "html_url": "https://github.com/KumaDun/Fitness-Center-Agent",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rahulkmilan/ridgeway-ops",
+        "description": null,
+        "html_url": "https://github.com/rahulkmilan/ridgeway-ops",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "jjbioinfo/final_oop_git_course_management",
+        "description": null,
+        "html_url": "https://github.com/jjbioinfo/final_oop_git_course_management",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rahulkmilan/610-assistant",
+        "description": null,
+        "html_url": "https://github.com/rahulkmilan/610-assistant",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "barkerxavi/UVM",
+        "description": null,
+        "html_url": "https://github.com/barkerxavi/UVM",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "mettetsystems/nautilius-prompt-bench",
+        "description": null,
+        "html_url": "https://github.com/mettetsystems/nautilius-prompt-bench",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "2001akash/Agentic-Serial-Story-Writer-",
+        "description": null,
+        "html_url": "https://github.com/2001akash/Agentic-Serial-Story-Writer-",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "nextfuturegenz/FutureexAI",
+        "description": null,
+        "html_url": "https://github.com/nextfuturegenz/FutureexAI",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "tejaswi-raghav/orbit-personal-ai",
+        "description": "Private, always-on personal AI powered by NVIDIA Nemotron on Nebius, secured with NemoClaw and OpenShell.",
+        "html_url": "https://github.com/tejaswi-raghav/orbit-personal-ai",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "migingyn/Ren",
+        "description": null,
+        "html_url": "https://github.com/migingyn/Ren",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "JasnoorMaan/juno-agent",
+        "description": null,
+        "html_url": "https://github.com/JasnoorMaan/juno-agent",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "janith-platned/vacation-planner",
+        "description": null,
+        "html_url": "https://github.com/janith-platned/vacation-planner",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "xcpatr9231975/gpu-monitor",
+        "description": "Self-restarting GPU/memory guard for NVIDIA DGX Spark (GB10 unified memory): device-free sampling via cudaMemGetInfo, two-sample memory guard, stall guard, pidfd victim signaling",
+        "html_url": "https://github.com/xcpatr9231975/gpu-monitor",
+        "license": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0",
+          "node_id": "MDc6TGljZW5zZTE="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "yovav81/desk",
+        "description": null,
+        "html_url": "https://github.com/yovav81/desk",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "yahiat168/supportflow",
+        "description": "CloudBox customer-support agent: LangGraph multi-agent workflow with RAG over a versioned knowledge base (Qdrant), scoped account tools, safe escalation tickets, FastAPI backend, DeepEval evaluation (91% pass, 100% critical cases) and Langfuse monitoring. Sprints Advanced Agentic AI capstone.",
+        "html_url": "https://github.com/yahiat168/supportflow",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mogomo/vertica-query-profiler",
+        "description": "Browser-based SQL workspace and query profiler for Vertica. Interactive execution tree, cross-node skew view, and scorecard.",
+        "html_url": "https://github.com/mogomo/vertica-query-profiler",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "ashinantony111/Java-Spring-Boot-MySQL-TubeFlow-demo",
+        "description": null,
+        "html_url": "https://github.com/ashinantony111/Java-Spring-Boot-MySQL-TubeFlow-demo",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mayaeytan-netizen/deal-sourcing-crm",
+        "description": null,
+        "html_url": "https://github.com/mayaeytan-netizen/deal-sourcing-crm",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "sdroy26/sharespace",
+        "description": null,
+        "html_url": "https://github.com/sdroy26/sharespace",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "scratchhax/model-loader",
+        "description": "A vibe coded webUI for easily loading and managing models run by llama.cpp",
+        "html_url": "https://github.com/scratchhax/model-loader",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Serena1003/GroupMate-AI-Preview",
+        "description": "GroupMate AI · IBSS classroom teaching copilot. Password-free interactive preview with synthetic data; Python engine source included.",
+        "html_url": "https://github.com/Serena1003/GroupMate-AI-Preview",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Abraham-z14/python-project-management-cli-summative",
+        "description": null,
+        "html_url": "https://github.com/Abraham-z14/python-project-management-cli-summative",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Jad-Salem/Driftboard",
+        "description": "Real-time collaborative kanban board. FastAPI + async SQLAlchemy backend with WebSocket live sync, presence, and an activity feed; React + TypeScript + Zustand frontend with optimistic drag and drop. Fractional ordering with automatic rebalancing, JWT auth with board membership, PostgreSQL or SQLite, Docker Compose, and a pytest suite run in CI.",
+        "html_url": "https://github.com/Jad-Salem/Driftboard",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "saranshahuja/mneme",
+        "description": "Graph memory for your AI. Local, zero dependencies, one SQLite file.",
+        "html_url": "https://github.com/saranshahuja/mneme",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "clawmama-run/guanxi-crm",
+        "description": "Local-first relationship memory vault with a headless crm CLI and installable agent skill",
+        "html_url": "https://github.com/clawmama-run/guanxi-crm",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "pateltisha24/Donna",
+        "description": null,
+        "html_url": "https://github.com/pateltisha24/Donna",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "hmhhmm/Edge",
+        "description": "Real time AI ASEAN TUTOR without any internet needed.",
+        "html_url": "https://github.com/hmhhmm/Edge",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "The-Null-Catchers/TaskPilot",
+        "description": null,
+        "html_url": "https://github.com/The-Null-Catchers/TaskPilot",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "fciacia/EduNode",
+        "description": "Real time AI ASEAN TUTOR without any internet needed.",
+        "html_url": "https://github.com/fciacia/EduNode",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "cnoellert/forge-bridge",
+        "description": "Home of the forge-bridge experiment",
+        "html_url": "https://github.com/cnoellert/forge-bridge",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "marsh15/mindbun",
+        "description": null,
+        "html_url": "https://github.com/marsh15/mindbun",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "ManishgandotraCoder/meeting-inteligence",
+        "description": null,
+        "html_url": "https://github.com/ManishgandotraCoder/meeting-inteligence",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "viky-vikram/Buildathon_Applications",
+        "description": null,
+        "html_url": "https://github.com/viky-vikram/Buildathon_Applications",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "jpwyse/beam-health-demo",
+        "description": "Demo app for Beam Health.",
+        "html_url": "https://github.com/jpwyse/beam-health-demo",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Pawel123j/AutoDesk-Python-Toolkit",
+        "description": null,
+        "html_url": "https://github.com/Pawel123j/AutoDesk-Python-Toolkit",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "RakshaMuthyala07/nvidia_a40_gpu_assistant",
+        "description": null,
+        "html_url": "https://github.com/RakshaMuthyala07/nvidia_a40_gpu_assistant",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Vinay0905/TheTriad",
+        "description": null,
+        "html_url": "https://github.com/Vinay0905/TheTriad",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "f230730-annsrasheed/docuchat-ai",
+        "description": null,
+        "html_url": "https://github.com/f230730-annsrasheed/docuchat-ai",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "prashantkarn021/Anchorpoint",
+        "description": "Anchorpoint is an AI-powered tax home evidence platform for traveling professionals. It organizes emails, receipts, and bank transactions, checks tax home risks using deterministic IRS rules, warns users before contracts threaten tax-free stipends, and generates traceable, CPA(Certified Public Accountant)-ready documentation.",
+        "html_url": "https://github.com/prashantkarn021/Anchorpoint",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "russianraspberry14/nebius",
+        "description": null,
+        "html_url": "https://github.com/russianraspberry14/nebius",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Lucumax/nudge-alexa-voice-shopping-assistant",
+        "description": "Nudge: a simulated Alexa+ voice shopping assistant (MCP, Python) that asks before it buys, earns autonomy one approval at a time, and leaves signed, verifiable receipts. MIT.",
+        "html_url": "https://github.com/Lucumax/nudge-alexa-voice-shopping-assistant",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Mohd-ZaidCode/Meeting-Summarizer",
+        "description": null,
+        "html_url": "https://github.com/Mohd-ZaidCode/Meeting-Summarizer",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "TushaeBXN/engram",
+        "description": "Local, private long-term memory for AI. Remembers corrections, explains why it believes things, works with any MCP app. No cloud, no API key.",
+        "html_url": "https://github.com/TushaeBXN/engram",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "kirthiprakash/contacts-catch-up-voice-assistant",
+        "description": "voice assistant that proactively places outbound calls to keep personal and professional relationships warm",
+        "html_url": "https://github.com/kirthiprakash/contacts-catch-up-voice-assistant",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Aishwaya06/CodeAlpha_socialmedia_platform",
+        "description": null,
+        "html_url": "https://github.com/Aishwaya06/CodeAlpha_socialmedia_platform",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "anaskhan7990132/ThreatTrace",
+        "description": "ThreatTrace is a Python-based cybersecurity log analyzer that detects suspicious login activity and potential brute-force attacks, with a web dashboard and Groq AI-powered security alert explanations.",
+        "html_url": "https://github.com/anaskhan7990132/ThreatTrace",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Sujith5679/swiggybuildersclub",
+        "description": null,
+        "html_url": "https://github.com/Sujith5679/swiggybuildersclub",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "aymonpadillahernandez/summer_internship_coach_aymon",
+        "description": "Summer Internship Coach: an AI career operating system for MBA students (MGT 409 final project)",
+        "html_url": "https://github.com/aymonpadillahernandez/summer_internship_coach_aymon",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "aneasystone/github-trending",
+        "description": "使用 Github Actions 跟踪 Github 趋势项目。",
+        "html_url": "https://github.com/aneasystone/github-trending",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "vegulla001/novaAI",
+        "description": "Create Novels using AI",
+        "html_url": "https://github.com/vegulla001/novaAI",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "djedi-maat/smart-memory",
+        "description": null,
+        "html_url": "https://github.com/djedi-maat/smart-memory",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "DinethraDivanjana2001/synapse-plane",
+        "description": "From intent to trusted execution.  SynapsePlane is a stateful, human-governed execution plane for multi-agent workflows. It transforms natural-language intentions into validated task graphs, selects trusted agents, coordinates sequential and parallel execution, pauses for consequential actions, and recovers safely from failures.",
+        "html_url": "https://github.com/DinethraDivanjana2001/synapse-plane",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "manu-cruv/transcript_simulation",
+        "description": null,
+        "html_url": "https://github.com/manu-cruv/transcript_simulation",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "wadhawan2411radhika/sales_copilot_agentic",
+        "description": null,
+        "html_url": "https://github.com/wadhawan2411radhika/sales_copilot_agentic",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "SurajGame/contextbridge-ai-assessment",
+        "description": "AI-powered business data translator and enterprise document workspace",
+        "html_url": "https://github.com/SurajGame/contextbridge-ai-assessment",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "OoJae/aeg",
+        "description": "Aeg — a memory immune system for AI agents, built on cognee. Screens, detects, quarantines, forget()s, and reinforces agent memory. Hardened FastAPI gateway.",
+        "html_url": "https://github.com/OoJae/aeg",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "CoyStan/palari-company-os",
+        "description": null,
+        "html_url": "https://github.com/CoyStan/palari-company-os",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Lanchy-ou/Nightingale",
+        "description": null,
+        "html_url": "https://github.com/Lanchy-ou/Nightingale",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "vinitchavan/manifold-studio",
+        "description": null,
+        "html_url": "https://github.com/vinitchavan/manifold-studio",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "pnmocap/BVH_Viewer",
+        "description": "This is a BVH visualization project.",
+        "html_url": "https://github.com/pnmocap/BVH_Viewer",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "theohmwoa/coda",
+        "description": "Minimal CodeAct runtime with first-class observability — Python agents that write code instead of calling tools.",
+        "html_url": "https://github.com/theohmwoa/coda",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      }
+    ],
+    "query": "maya \"multi-user\" in:readme language:Python"
+  },
+  {
+    "incomplete": false,
+    "total": 47,
+    "items": [
+      {
+        "full_name": "lazpremarathna/awesome-virtual-production",
+        "description": "A curated list of awesome virtual production resources using Unreal Engine.",
+        "html_url": "https://github.com/lazpremarathna/awesome-virtual-production",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "devanshutak25/3d-resources",
+        "description": "Curated, CC0 reference hub for 3D, VFX, and game dev. 4,800+ tools, assets, and tutorials across 12 sections. Searchable, filterable, free.",
+        "html_url": "https://github.com/devanshutak25/3d-resources",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "marcchabot/beehive_os",
+        "description": "A Maya & Marc Creation.",
+        "html_url": "https://github.com/marcchabot/beehive_os",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "beezwax/fmrest-ruby",
+        "description": "FileMaker Data API client for Ruby with ActiveRecord-like ORM features",
+        "html_url": "https://github.com/beezwax/fmrest-ruby",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "marcchabot/beehive-sddm",
+        "description": "Official Bee-Hive OS SDDM Theme based on SilentSDDM",
+        "html_url": "https://github.com/marcchabot/beehive-sddm",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "tcourreges/ACM-ICPC",
+        "description": "Some problem solutions I wrote for the INF280 class at Telecom ParisTech",
+        "html_url": "https://github.com/tcourreges/ACM-ICPC",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "Mikebouskila/pelago",
+        "description": "Your Claude Code + Codex history as a living pixel-art island world. Story, archetype, relics, share cards. 100% local.",
+        "html_url": "https://github.com/Mikebouskila/pelago",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "matthieu-geley/miel-abeilles",
+        "description": null,
+        "html_url": "https://github.com/matthieu-geley/miel-abeilles",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "morris821028/UVa",
+        "description": ":love_letter: UVa and other online judege workspace",
+        "html_url": "https://github.com/morris821028/UVa",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "enhansome/enhansome-3d-resources",
+        "description": null,
+        "html_url": "https://github.com/enhansome/enhansome-3d-resources",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "smeckledorfed/Recipes-Master-List",
+        "description": null,
+        "html_url": "https://github.com/smeckledorfed/Recipes-Master-List",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "x-dr/bing",
+        "description": "必应每日超清壁纸（4K）",
+        "html_url": "https://github.com/x-dr/bing",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "yyHCN/ds4bmeTest",
+        "description": null,
+        "html_url": "https://github.com/yyHCN/ds4bmeTest",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "DaveenDev/just-doodles",
+        "description": null,
+        "html_url": "https://github.com/DaveenDev/just-doodles",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "osantana/starred-awesome",
+        "description": "A curated list of my GitHub stars!",
+        "html_url": "https://github.com/osantana/starred-awesome",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "thesarim-dev/2failure-initial",
+        "description": "initial test version for 2failure",
+        "html_url": "https://github.com/thesarim-dev/2failure-initial",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "TanKaiYi0220/Online-Judge-Problems",
+        "description": null,
+        "html_url": "https://github.com/TanKaiYi0220/Online-Judge-Problems",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "yangdinghui/bing-wallpaper",
+        "description": "壁纸",
+        "html_url": "https://github.com/yangdinghui/bing-wallpaper",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "johe123qwe/github-trending",
+        "description": "定时抓取 Github Trending",
+        "html_url": "https://github.com/johe123qwe/github-trending",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "JoshuaKiplimo/ResParse",
+        "description": null,
+        "html_url": "https://github.com/JoshuaKiplimo/ResParse",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "janoelze/infinite-icons",
+        "description": "slowly building the words largest svg icon set",
+        "html_url": "https://github.com/janoelze/infinite-icons",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rochacbruno/my-awesome-stars",
+        "description": null,
+        "html_url": "https://github.com/rochacbruno/my-awesome-stars",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "tanviraminbappy/UVA",
+        "description": null,
+        "html_url": "https://github.com/tanviraminbappy/UVA",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "andhikaahitama/booksynopsis57",
+        "description": "booksynopsis57 - Book Reviews",
+        "html_url": "https://github.com/andhikaahitama/booksynopsis57",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "andhikaahitama/booksynopsis40",
+        "description": "booksynopsis40 - Book Reviews",
+        "html_url": "https://github.com/andhikaahitama/booksynopsis40",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "andhikaahitama/booksynopsis44",
+        "description": "booksynopsis44 - Book Reviews",
+        "html_url": "https://github.com/andhikaahitama/booksynopsis44",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "limalewat11/dbTitleBook36",
+        "description": "dbTitleBook36 - Book Title List",
+        "html_url": "https://github.com/limalewat11/dbTitleBook36",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "schrojf/awesome-stars",
+        "description": "A curated list of my GitHub stars!",
+        "html_url": "https://github.com/schrojf/awesome-stars",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "josephmoyer/Hangman",
+        "description": "A hangman game using the 6of12 word list, found at http://wordlist.sourceforge.net/, and included in the public domain by it's creator.",
+        "html_url": "https://github.com/josephmoyer/Hangman",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "ningpengtao-coder/awesome-stars",
+        "description": "A curated list of my GitHub stars!",
+        "html_url": "https://github.com/ningpengtao-coder/awesome-stars",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "tg-z/estrellas",
+        "description": null,
+        "html_url": "https://github.com/tg-z/estrellas",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "taganusmar/taganusmar",
+        "description": "Config files for my GitHub profile.",
+        "html_url": "https://github.com/taganusmar/taganusmar",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "ningpengtao-coder/starred-1w",
+        "description": "A curated list of my GitHub stars!",
+        "html_url": "https://github.com/ningpengtao-coder/starred-1w",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "tismalhas/sfgfssfgsdgf",
+        "description": null,
+        "html_url": "https://github.com/tismalhas/sfgfssfgsdgf",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "jakub-moravec/B4M36KBE-crack-zip",
+        "description": null,
+        "html_url": "https://github.com/jakub-moravec/B4M36KBE-crack-zip",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "internet-dot/ghstars",
+        "description": "My Github Stars",
+        "html_url": "https://github.com/internet-dot/ghstars",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "rusdinspo/booksynosis14",
+        "description": "booksynosis14 - Book Title List",
+        "html_url": "https://github.com/rusdinspo/booksynosis14",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "tg-z/stardom",
+        "description": null,
+        "html_url": "https://github.com/tg-z/stardom",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rusdinspo/booksynosis72",
+        "description": "booksynosis72 - Book Title List",
+        "html_url": "https://github.com/rusdinspo/booksynosis72",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "sharibanis/commercial-trading-java-techtest-master",
+        "description": "commercial-trading-java-techtest-master",
+        "html_url": "https://github.com/sharibanis/commercial-trading-java-techtest-master",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rusdinspo/booksynosis38",
+        "description": "booksynosis38 - Book Title List",
+        "html_url": "https://github.com/rusdinspo/booksynosis38",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rusdinspo/booksynosis5",
+        "description": "booksynosis5 - Book Title List",
+        "html_url": "https://github.com/rusdinspo/booksynosis5",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "akashdip2001/wifi-wordlist",
+        "description": "WiFI wordlins for Brute-force attack",
+        "html_url": "https://github.com/akashdip2001/wifi-wordlist",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "limalewat11/dbTitleBook47",
+        "description": "dbTitleBook47 - Book Title List",
+        "html_url": "https://github.com/limalewat11/dbTitleBook47",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "andhikaahitama/booksynopsis50",
+        "description": "booksynopsis50 - Book Reviews",
+        "html_url": "https://github.com/andhikaahitama/booksynopsis50",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "CommandJoo/NerdFontIcons.java",
+        "description": "Java File with Constants for all Codepoints to Icons from NerdFont",
+        "html_url": "https://github.com/CommandJoo/NerdFontIcons.java",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "samsamema/Snakes-and-Ladderss",
+        "description": null,
+        "html_url": "https://github.com/samsamema/Snakes-and-Ladderss",
+        "license": null,
+        "default_branch": "main"
+      }
+    ],
+    "query": "beehive maya in:readme"
+  },
+  {
+    "incomplete": false,
+    "total": 18,
+    "items": [
+      {
+        "full_name": "Vytek/MayaVerse",
+        "description": "MayaVerse is an experimental Metaverse - Immersive Virtual World",
+        "html_url": "https://github.com/Vytek/MayaVerse",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "Vytek/MayaVerse03",
+        "description": "MayaVerse: Version 03 Alfa",
+        "html_url": "https://github.com/Vytek/MayaVerse03",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "Vytek/MayaVerseNetworkingAwesome",
+        "description": "List of all Networking Resources for Metaverse",
+        "html_url": "https://github.com/Vytek/MayaVerseNetworkingAwesome",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "Vytek/MayaVerseNetworking1.5",
+        "description": "MayaVerseNetworking1.5",
+        "html_url": "https://github.com/Vytek/MayaVerseNetworking1.5",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "traromal/TriMaya",
+        "description": "Repository for AI Verse",
+        "html_url": "https://github.com/traromal/TriMaya",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "khamirdesai/MayaVersescet",
+        "description": null,
+        "html_url": "https://github.com/khamirdesai/MayaVersescet",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "MatthewPChapdelaine/MayaVerse",
+        "description": "MayaVerse is an experimental Metaverse - Immersive Virtual World",
+        "html_url": "https://github.com/MatthewPChapdelaine/MayaVerse",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "crutch-dot/MayaVerse",
+        "description": null,
+        "html_url": "https://github.com/crutch-dot/MayaVerse",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Vytek/MayaVerseDocker",
+        "description": "Initial Docker Image Server for MayaVerse Metaverse",
+        "html_url": "https://github.com/Vytek/MayaVerseDocker",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "Vytek/MayaVerseGolang",
+        "description": "MayaVerse Experimental Client - Server Architecture in Golang",
+        "html_url": "https://github.com/Vytek/MayaVerseGolang",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "fatimasumayya86-cpu/MayaVerseWeb",
+        "description": null,
+        "html_url": "https://github.com/fatimasumayya86-cpu/MayaVerseWeb",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Locheloki/PlantVerse",
+        "description": "maya ko na lagyan description",
+        "html_url": "https://github.com/Locheloki/PlantVerse",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "MatthewPChapdelaine/MayaVerseLowPoly",
+        "description": "MayaVerse is an experimental VR Metaverse - Immersive Virtual World in Low Poly",
+        "html_url": "https://github.com/MatthewPChapdelaine/MayaVerseLowPoly",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "crutch-dot/Maya_Verse",
+        "description": null,
+        "html_url": "https://github.com/crutch-dot/Maya_Verse",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Maya-Choudhary/NaariVerse",
+        "description": null,
+        "html_url": "https://github.com/Maya-Choudhary/NaariVerse",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Vytek/TestRuffleForMayaVerseNetworking1_6",
+        "description": "Ruffle Test for MayaVerse Networking 1.6",
+        "html_url": "https://github.com/Vytek/TestRuffleForMayaVerseNetworking1_6",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "RiyaSingh109/CityVerse-A-Tale-of-Progress-and-Past",
+        "description": "This 3D city environment, created in Autodesk Maya, captures the contrast between modern urban development and forgotten, decaying spaces. Designed with attention to detail, texturing, and environmental storytelling, it reflects both the challenges and beauty of creating immersive, lifelike city scenes.",
+        "html_url": "https://github.com/RiyaSingh109/CityVerse-A-Tale-of-Progress-and-Past",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "skeletor2424/quill",
+        "description": "An exercise in NLP - Crafting various programs that generate verses of poetry in the styles of famous poets such as Ernest Hemingway or Maya Angelou,  and a chatbot that answers questions about literature, respectively. ",
+        "html_url": "https://github.com/skeletor2424/quill",
+        "license": null,
+        "default_branch": "main"
+      }
+    ],
+    "query": "maya verse in:name,description"
+  },
+  {
+    "incomplete": false,
+    "total": 1216,
+    "items": [
+      {
+        "full_name": "HeyPuter/everything",
+        "description": "We're rebuilding and open-sourcing the world’s software from scratch.",
+        "html_url": "https://github.com/HeyPuter/everything",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "cgwire/awesome-cg-vfx-pipeline",
+        "description": "List of open-source technologies that help in the process of building a pipeline for CG and VFX productions",
+        "html_url": "https://github.com/cgwire/awesome-cg-vfx-pipeline",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "devanshutak25/3d-resources",
+        "description": "Curated, CC0 reference hub for 3D, VFX, and game dev. 4,800+ tools, assets, and tutorials across 12 sections. Searchable, filterable, free.",
+        "html_url": "https://github.com/devanshutak25/3d-resources",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "goabstract/Awesome-Design-Tools",
+        "description": "The best design tools and plugins for everything 👉",
+        "html_url": "https://github.com/goabstract/Awesome-Design-Tools",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "Growth-Kinetics/DiffMem",
+        "description": "Git Based Memory Storage for Conversational AI Agent",
+        "html_url": "https://github.com/Growth-Kinetics/DiffMem",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "the-turing-way/the-turing-way",
+        "description": "Book repository for The Turing Way: a how to guide for reproducible, ethical and collaborative data science",
+        "html_url": "https://github.com/the-turing-way/the-turing-way",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "VoltAgent/awesome-openclaw-skills",
+        "description": "The awesome collection of OpenClaw skills. 5,400+ skills filtered and categorized from the official OpenClaw Skills Registry.🦞",
+        "html_url": "https://github.com/VoltAgent/awesome-openclaw-skills",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "couponswift/awesome-student-software-deals",
+        "description": "A curated list of verified free software, developer tools, and student discounts for 2025. Includes GitHub Student Pack alternatives, cloud credits, and IDE licenses. Maintained by CouponSwift.",
+        "html_url": "https://github.com/couponswift/awesome-student-software-deals",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "madjin/awesome-vrchat",
+        "description": "One-stop shop for people interested in developing content for VRchat",
+        "html_url": "https://github.com/madjin/awesome-vrchat",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "bookmark/BMAD-METHOD-EXP",
+        "description": null,
+        "html_url": "https://github.com/bookmark/BMAD-METHOD-EXP",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "godfaddaai/multiplayer-ai",
+        "description": "Make Codex and Claude Code sessions multiplayer from the terminal.",
+        "html_url": "https://github.com/godfaddaai/multiplayer-ai",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "TH060419/gatherthread",
+        "description": "GatherThread 共序：本地 AI 编程 Agent 多人联机协作、实时共享上下文。Self-hostable collaboration for local AI coding agents, Codex Desktop connector & DeepSeek Harness plugin.",
+        "html_url": "https://github.com/TH060419/gatherthread",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "punkpeye/awesome-mcp-servers",
+        "description": "A collection of MCP servers.",
+        "html_url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "wong2/awesome-mcp-servers",
+        "description": "A curated list of Model Context Protocol (MCP) servers",
+        "html_url": "https://github.com/wong2/awesome-mcp-servers",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "AchoArnold/discount-for-student-dev",
+        "description": "This is list of discounts on software (SaaS, PaaS, IaaS, etc.) and other offerings for developers who are students",
+        "html_url": "https://github.com/AchoArnold/discount-for-student-dev",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "eaxum/clustta-client",
+        "description": "Desktop client for Clustta - Open source version control and collaboration for creative work.",
+        "html_url": "https://github.com/eaxum/clustta-client",
+        "license": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0",
+          "node_id": "MDc6TGljZW5zZTE="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "CognonicLabs/awesome-AI-kubernetes",
+        "description": ":snowflake: :whale:  Awesome tools and libs for AI, Deep Learning, Machine Learning, Computer Vision, Data Science, Data Analytics and Cognitive Computing that are baked in the oven to be Native on Kubernetes and Docker with Python, R, Scala, Java, C#, Go, Julia, C++ etc",
+        "html_url": "https://github.com/CognonicLabs/awesome-AI-kubernetes",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "mikeroyal/Game-Development-Guide",
+        "description": "A guide for getting started in game developemnt showcasing the best Game Engines, Software, and Libraries for building Games and Open world Simulators.",
+        "html_url": "https://github.com/mikeroyal/Game-Development-Guide",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "mrspartak/awesome-interior-design",
+        "description": "A curated collection of interior design resources for professionals and enthusiasts. Includes design principles, color palettes, space planning, furniture layouts, CAD tools, material libraries, and professional tips. Find hand-picked blogs, books, software, and free resources to create beautiful spaces.",
+        "html_url": "https://github.com/mrspartak/awesome-interior-design",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "pluja/awesome-privacy",
+        "description": "Awesome Privacy - A curated list of services and alternatives that respect your privacy because PRIVACY MATTERS.",
+        "html_url": "https://github.com/pluja/awesome-privacy",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Workday/WorkdayDeveloperProgram",
+        "description": "Serves as the ongoing, durable home for DevRel/Developer Program content ",
+        "html_url": "https://github.com/Workday/WorkdayDeveloperProgram",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "authorTom/ultimate-XR-dev-guide",
+        "description": "A curated list of XR/VR/AR and Spatial Computing development resources.",
+        "html_url": "https://github.com/authorTom/ultimate-XR-dev-guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/Photogrammetry-Guide",
+        "description": "Photogrammetry Guide.  Photogrammetry is widely used for Aerial surveying, Agriculture, Architecture, 3D Games, Robotics, Archaeology, Construction, Emergency management,  and Medical.",
+        "html_url": "https://github.com/mikeroyal/Photogrammetry-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "pyblish/developer-guide",
+        "description": "A maintainers and feature developers guide to Pyblish - https://pyblish.gitbooks.io/developer-guide/content/",
+        "html_url": "https://github.com/pyblish/developer-guide",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "1.3"
+      },
+      {
+        "full_name": "meetpateltech/AI-Infinity",
+        "description": "A set of AI tools that will help you explore the infinite possibilities of AI.",
+        "html_url": "https://github.com/meetpateltech/AI-Infinity",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "cth9191/after-effects-motion-prompts",
+        "description": "Chase AI After Effects demos with matching prompts, storyboards, revision history, and reusable motion-design templates.",
+        "html_url": "https://github.com/cth9191/after-effects-motion-prompts",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "MayaSekhon/DevOps-Zero-to-Hero-Tutorial",
+        "description": "DevOps Zero-to-Hero Tutorial",
+        "html_url": "https://github.com/MayaSekhon/DevOps-Zero-to-Hero-Tutorial",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "giorgioluciano/scientificillustration",
+        "description": "A curated list of references, software and other resources for scientific illustration",
+        "html_url": "https://github.com/giorgioluciano/scientificillustration",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "jph2/USD_GoodStart",
+        "description": "Blueprint to start a OpenUSD Projekt with a minimal structure and a few tips",
+        "html_url": "https://github.com/jph2/USD_GoodStart",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Vittal-236/Liquidity_maya",
+        "description": null,
+        "html_url": "https://github.com/Vittal-236/Liquidity_maya",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "jhaxce/student-perks",
+        "description": "The curated database of free software, cloud credits, and premium tools for students.",
+        "html_url": "https://github.com/jhaxce/student-perks",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "ay10101/sharesafe",
+        "description": null,
+        "html_url": "https://github.com/ay10101/sharesafe",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "WangRongsheng/awesome-LLM-resources",
+        "description": "🧑‍🚀 全世界最好的LLM资料总结（多模态生成、Agent、辅助编程、AI审稿、数据处理、模型训练、模型推理、o1 模型、MCP、小语言模型、视觉语言模型） | Summary of the world's best LLM resources. ",
+        "html_url": "https://github.com/WangRongsheng/awesome-LLM-resources",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Academany/awesome-fabacademy",
+        "description": "A curated list of Fab Academy Resources",
+        "html_url": "https://github.com/Academany/awesome-fabacademy",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "mikeroyal/Apple-Silicon-Guide",
+        "description": "Apple Silicon Guide. Learn all about the A17 Pro, A16 Bionic, R1, M1-series,  M2-series, and M3-series chips. Along with all the Devices, Operating Systems, Tools, Gaming, and Software that Apple Silicon powers.",
+        "html_url": "https://github.com/mikeroyal/Apple-Silicon-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "theam/limina",
+        "description": "Autonomous research harness for AI agents. Give it a measurable goal — it hypothesizes, experiments,   and iterates until it finds a solution or tells you what it learned.",
+        "html_url": "https://github.com/theam/limina",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "StanForever/awesome-websites",
+        "description": "A curated list of awesome websites",
+        "html_url": "https://github.com/StanForever/awesome-websites",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "zarandamon/usd-mercury-pipeline",
+        "description": "USD Mercury is an innovative tool designed to streamline the setup of a complete VFX/CGI pipeline leveraging Universal Scene Description (USD)",
+        "html_url": "https://github.com/zarandamon/usd-mercury-pipeline",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/Unreal-Engine-Guide",
+        "description": "Unreal Engine 5 Guide. Learn to develop games for Windows, Linux, macOS, iOS, Android, Xbox Series X|S, PlayStation  5, Nintendo Switch.",
+        "html_url": "https://github.com/mikeroyal/Unreal-Engine-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "asbinthapa99/Student-free-ai-packs-",
+        "description": "🎓 50+ free tools, cloud credits & discounts for enrolled students — searchable, filterable, GitHub Pages ready.",
+        "html_url": "https://github.com/asbinthapa99/Student-free-ai-packs-",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/AR-VR-Guide",
+        "description": "A guide covering Augmented Reality (AR), Virtual Reality (VR), Mixed Reality(MR), and Extended Reality(XR). Including headsets such as  Apple Vision Pro, HoloLens, PlayStation VR, and  Quest 3.",
+        "html_url": "https://github.com/mikeroyal/AR-VR-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "sdhutchins/awesome-edu-perks",
+        "description": "Awesome perks (discounts and freebies) for students or people with .edu email addresses.",
+        "html_url": "https://github.com/sdhutchins/awesome-edu-perks",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "sumaiyanalukwago/Tech-Events-in-Uganda",
+        "description": "This repository is a community-driven directory of upcoming conferences, meetups, hackathons, and workshops across the country.",
+        "html_url": "https://github.com/sumaiyanalukwago/Tech-Events-in-Uganda",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Pndy/gamedev-list",
+        "description": "A backup of the \"Game Development Resources\". Taken with the permission of the previous owner.",
+        "html_url": "https://github.com/Pndy/gamedev-list",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "KolegaLiterat/awesome-gamedev",
+        "description": "I just made this list to arrange different gamedev resources.",
+        "html_url": "https://github.com/KolegaLiterat/awesome-gamedev",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "metavert-io/awesome-agent-almanac",
+        "description": "The definitive awesome-list of AI agents, agent tools, MCP servers, and agentic technology — auto-generated by the Agent Almanac",
+        "html_url": "https://github.com/metavert-io/awesome-agent-almanac",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "wotori-studio/NFText",
+        "description": "NFT minting and collaboration platform compatible with Cosmos-based blockchains.",
+        "html_url": "https://github.com/wotori-studio/NFText",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "testnet"
+      },
+      {
+        "full_name": "killop/anything_about_game",
+        "description": "A wonderful list of Game Development resources.",
+        "html_url": "https://github.com/killop/anything_about_game",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "mikeroyal/Windows-11-Guide",
+        "description": "Windows 10/11 Guide. Including Windows Security tools, Encryption, Nextcloud, Graphics, Gaming, Virtualization, Windows Subsystem for Linux (WSL 2), Software Apps, and Resources. ",
+        "html_url": "https://github.com/mikeroyal/Windows-11-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/Blender-Guide",
+        "description": "Blender Guide ",
+        "html_url": "https://github.com/mikeroyal/Blender-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "18F/public-benefits",
+        "description": "An index of 18F and TTS work in the human services space",
+        "html_url": "https://github.com/18F/public-benefits",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "eimg/primer",
+        "description": "A knowledge system for turning organizational sources into trustworthy evidence and cited answers.",
+        "html_url": "https://github.com/eimg/primer",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "jacqueathon/Stella-Zhang",
+        "description": null,
+        "html_url": "https://github.com/jacqueathon/Stella-Zhang",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "whobot-ai/awesome-voice-agents",
+        "description": "A curated list of voice AI agent frameworks, tools, resources, and best practices",
+        "html_url": "https://github.com/whobot-ai/awesome-voice-agents",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "superiorlu/AITreasureBox",
+        "description": "🤖 Automatically collected AI repos, tools, websites, papers & tutorials. 实用AI百宝箱 💎",
+        "html_url": "https://github.com/superiorlu/AITreasureBox",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "pingan8787/awesome-ai-tools",
+        "description": "Finding the AI tools you need!",
+        "html_url": "https://github.com/pingan8787/awesome-ai-tools",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "scrippscollege/MS_038_F21",
+        "description": "These materials for \"Machine Learning for Artists\" at Scripps College in the Fall of 2021",
+        "html_url": "https://github.com/scrippscollege/MS_038_F21",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "ChaoYue0307/awesome-graph-engineering",
+        "description": "🕸️ Engineer the organization, not just the agent. 620 curated resources · 9 design layers · 11 sections · 298 papers & preprints — a field guide, CC0 open dataset, and interactive atlas for graph-structured multi-agent systems: roles, topologies, handoffs, work graphs, state, gates, reliability, observability.",
+        "html_url": "https://github.com/ChaoYue0307/awesome-graph-engineering",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "BenDCollins/BenDCollins",
+        "description": null,
+        "html_url": "https://github.com/BenDCollins/BenDCollins",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "thedaviddias/llms-txt-hub",
+        "description": "🤖 The largest directory for AI-ready documentation and tools implementing the proposed llms.txt standard",
+        "html_url": "https://github.com/thedaviddias/llms-txt-hub",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "vaibhavblayer/maya",
+        "description": "A CLI first , combined with database and native git workflow for problem organization, and developement.",
+        "html_url": "https://github.com/vaibhavblayer/maya",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "rinpharma/2020_presentations",
+        "description": null,
+        "html_url": "https://github.com/rinpharma/2020_presentations",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "leeoohoo/relay",
+        "description": null,
+        "html_url": "https://github.com/leeoohoo/relay",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/Game-Console-Dev-Guide",
+        "description": "Game Console Dev Guide. Learn to develop games for Xbox Series X|S, PlayStation 5, Nintendo Switch, Steam Deck, and Apple Silicon. Developing with Unreal Engine 5, Unity, Godot Engine, and Blender.",
+        "html_url": "https://github.com/mikeroyal/Game-Console-Dev-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/3D-Graphics-and-Design-Guide",
+        "description": "3D Graphics and Design Guide ",
+        "html_url": "https://github.com/mikeroyal/3D-Graphics-and-Design-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/Autonomous-Systems-Guide",
+        "description": "Autonomous Systems Guide",
+        "html_url": "https://github.com/mikeroyal/Autonomous-Systems-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "AmberLJC/LLMSys-PaperList",
+        "description": "Large Language Model (LLM) Systems Paper List",
+        "html_url": "https://github.com/AmberLJC/LLMSys-PaperList",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "danielkj28/Astronomy-Animated-Gif-Library",
+        "description": null,
+        "html_url": "https://github.com/danielkj28/Astronomy-Animated-Gif-Library",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mikeroyal/GPU-Guide",
+        "description": "Graphics Processing Unit (GPU) Architecture Guide",
+        "html_url": "https://github.com/mikeroyal/GPU-Guide",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Syclus123/Awesome-Interactive-Model",
+        "description": null,
+        "html_url": "https://github.com/Syclus123/Awesome-Interactive-Model",
+        "license": {
+          "key": "cc0-1.0",
+          "name": "Creative Commons Zero v1.0 Universal",
+          "spdx_id": "CC0-1.0",
+          "url": "https://api.github.com/licenses/cc0-1.0",
+          "node_id": "MDc6TGljZW5zZTY="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "reyowner/margin-docs",
+        "description": "Margin: a focused collaborative document editor demo",
+        "html_url": "https://github.com/reyowner/margin-docs",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "daolvd/Snap-Trails",
+        "description": "ios assignment 3",
+        "html_url": "https://github.com/daolvd/Snap-Trails",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "StacyLafume/carnival_AI_Sketchbook",
+        "description": null,
+        "html_url": "https://github.com/StacyLafume/carnival_AI_Sketchbook",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Helms-AI/claude-marketplace",
+        "description": "Enterprise marketplace for Claude Code skills, subagents, hooks, and MCP servers",
+        "html_url": "https://github.com/Helms-AI/claude-marketplace",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "lexfefegha/Computational-Futures-And-AI",
+        "description": "Course Introduction for Computational Futures and Artificial Intelligence Class ",
+        "html_url": "https://github.com/lexfefegha/Computational-Futures-And-AI",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "open-nest-africa/community",
+        "description": "The community repo is the heartbeat of OpenNest-Africa! It's a vibrant space where all our members can chat about community topics, share ideas, spark innovations, and explore ways to make our community even more inclusive.",
+        "html_url": "https://github.com/open-nest-africa/community",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "abordage/awesome-mcp",
+        "description": "Curated list of Model Context Protocol (MCP) servers, clients, and frameworks. Automatically updated daily.",
+        "html_url": "https://github.com/abordage/awesome-mcp",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "jqt541888/Cross-DCC-Live-Coop",
+        "description": "Cross-application live collaboration for Blender, Maya, 3ds Max, UE5, Unity, and ZBrush",
+        "html_url": "https://github.com/jqt541888/Cross-DCC-Live-Coop",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "luk224/luk224",
+        "description": "Config files for my GitHub profile.",
+        "html_url": "https://github.com/luk224/luk224",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Deftr0y/PeerBrush",
+        "description": "An image editor where humans and AI agents work together on the same project. Trailer: https://peerbrush.com/#demo",
+        "html_url": "https://github.com/Deftr0y/PeerBrush",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "iotlodge/commander.ai",
+        "description": "Mission Control for multi-agent AI systems. Real-time orchestration, live metrics, and complete visibility. Built with LangGraph, FastAPI, and Next.js.",
+        "html_url": "https://github.com/iotlodge/commander.ai",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Azure-for-Startups/Content",
+        "description": "Azure for Startups repository provides Startups key Azure resources and code sample",
+        "html_url": "https://github.com/Azure-for-Startups/Content",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "master"
+      },
+      {
+        "full_name": "G3far97/DMET501_Project_2019",
+        "description": "DMET501_Project_2019",
+        "html_url": "https://github.com/G3far97/DMET501_Project_2019",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "Not-a-Label/notalabel",
+        "description": "AI-powered music platform for independent artists with social media automation",
+        "html_url": "https://github.com/Not-a-Label/notalabel",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "mommommy1960-lang/maya-node",
+        "description": "Kid, this ain’t theory anymore. You just reached the point where your AI systems have:  Automated health reports Automated uptime logs Automated self-monitoring Manual override triggers Heartbeat tracking Diagnostic snapshots",
+        "html_url": "https://github.com/mommommy1960-lang/maya-node",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "DevAmmadAli/inkwell",
+        "description": null,
+        "html_url": "https://github.com/DevAmmadAli/inkwell",
+        "license": null,
+        "default_branch": "master"
+      },
+      {
+        "full_name": "danishmehmud/inkwell",
+        "description": null,
+        "html_url": "https://github.com/danishmehmud/inkwell",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "heonaliu/cosync",
+        "description": null,
+        "html_url": "https://github.com/heonaliu/cosync",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Autonomous-Agent-Team/Awesome-GUI-Agent-Safety",
+        "description": "A curated collection of research works on GUI Agent Safety, covering benchmarks, attacks, defenses, and evaluation frameworks.",
+        "html_url": "https://github.com/Autonomous-Agent-Team/Awesome-GUI-Agent-Safety",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "TrellixVulnTeam/Pitch-World_ABOF",
+        "description": "This is a Python-Flask Application that allows users to create one minute pitch. You only have 60 seconds to impress someone. 1 minute can make or break you. The users will submit their one minute pitches and other users will vote on them and leave comments to give their feedback on them.",
+        "html_url": "https://github.com/TrellixVulnTeam/Pitch-World_ABOF",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rahul-58/Collab-Editor",
+        "description": null,
+        "html_url": "https://github.com/rahul-58/Collab-Editor",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "priyankasharma1603/Therapy-site",
+        "description": null,
+        "html_url": "https://github.com/priyankasharma1603/Therapy-site",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "avielbl/ai-lifecycle",
+        "description": "BMAD custom module: Agentic workflows for the Deep Learning development lifecycle",
+        "html_url": "https://github.com/avielbl/ai-lifecycle",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "Garelion/Gabe-Design-Portfolio",
+        "description": "Game Designer Portfolio",
+        "html_url": "https://github.com/Garelion/Gabe-Design-Portfolio",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "prajval26112005-arch/ksp-crime-intelligence",
+        "description": "Intelligent Conversational AI for Karnataka State Police Crime Database | SCRB Datathon 2026",
+        "html_url": "https://github.com/prajval26112005-arch/ksp-crime-intelligence",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "prajval26112005-arch/Vyron",
+        "description": null,
+        "html_url": "https://github.com/prajval26112005-arch/Vyron",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "rahil9973/Campus-Connect",
+        "description": null,
+        "html_url": "https://github.com/rahil9973/Campus-Connect",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "tiwarisrijan7/Campus-Connect",
+        "description": null,
+        "html_url": "https://github.com/tiwarisrijan7/Campus-Connect",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "maisakethu/campus_connect",
+        "description": null,
+        "html_url": "https://github.com/maisakethu/campus_connect",
+        "license": null,
+        "default_branch": "main"
+      },
+      {
+        "full_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+        "description": "Your Cheat Sheet For AI Engineering Interviews at Top AI Companies - Questions and Answers.",
+        "html_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        },
+        "default_branch": "main"
+      }
+    ],
+    "query": "maya live collaboration in:readme"
+  }
+]

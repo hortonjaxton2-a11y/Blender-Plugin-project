@@ -1,0 +1,46 @@
+{
+  "cases": 7528,
+  "generated_cases": 7500,
+  "manual_cases": 28,
+  "manual_passed": 28,
+  "reference_status": {
+    "SAFE": 1957,
+    "CONFLICT": 1512,
+    "INVALID": 4056,
+    "UNKNOWN": 3
+  },
+  "methods": {
+    "R3_joint_values": 349,
+    "R2_invariant_unbind": 193,
+    "slice_permutations": 2927,
+    "INVALID": 4056,
+    "UNKNOWN": 3
+  },
+  "mismatches": {},
+  "failures": 0,
+  "work": {
+    "reference": {
+      "nodes_evaluated": 181875,
+      "state_evaluations": 42001,
+      "permutations": 6032
+    },
+    "full": {
+      "nodes_evaluated": 181875,
+      "state_evaluations": 41998,
+      "permutations": 6032
+    },
+    "slice": {
+      "nodes_evaluated": 142446,
+      "state_evaluations": 41998,
+      "permutations": 6032
+    },
+    "rules": {
+      "nodes_evaluated": 136857,
+      "state_evaluations": 40216,
+      "permutations": 5037
+    }
+  },
+  "inputs_sha256": "8eb4d9ff6c429460a92c70603211e5a9f64f2233b9795c46a85dd77b3c3972b5",
+  "records_sha256": "c498159f1ab4281782a833eb8b20931b21edad4b060426a38b36b6c7dfcd39f3",
+  "scope": "SR2 v1 finite same-context 2-3 operation corpus; not general correctness or novelty"
+}

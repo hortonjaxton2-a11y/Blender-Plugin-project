@@ -1,0 +1,1 @@
+{"aborted":12,"committed":40,"detector_calls":166,"native_steps":300,"reopened_files":156,"rounds":52,"scope":"Fixed three-client localhost tasks, no GUI capture, no timing or general correctness claim","sessions":24,"status":"pass","versions":[{"alice":"4.5.15 LTS","bob":"4.5.15 LTS","charlie":"4.5.15 LTS"},{"alice":"5.2.3 LTS","bob":"5.2.3 LTS","charlie":"5.2.3 LTS"}]}

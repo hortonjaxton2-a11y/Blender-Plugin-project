@@ -1,0 +1,1597 @@
+=== PDF PAGE 1 ===
+ 
+Dependency-conflict Detection in  
+Real-time Collaborative 3D Design Systems  
+Agustina 
+BeingThere Centre, Institute for Media Innovation 
+Nanyang Technological University, Singapore 
+agustina@ntu.edu.sg 
+Chengzheng Sun 
+School of Computer Engineering 
+Nanyang Technological University, Singapore  
+czsun@ntu.edu.sg 
+ 
+ABSTRACT 
+One core issue in real-time collaborative 3D design systems 
+is dependency-conflict caused by concurrent access to 
+object replicas in Dependency G raph (DG) states – the 
+common underlying structure of 3D design systems . Prior 
+work has provided an Operational Transformation  (OT) 
+solution to dependency-conflict resolution , assuming 
+dependency-conflict can be detected. But d ependency-
+conflict detection is a complex and challenging issue 
+because dependency relations among targets of concurrent 
+operations – a necessary condition for dependency -conflict 
+– is dynamic in nature and the detection must refer to prior 
+DG states that are often unavailable during dependency-
+conflict detection. Conflict detection was never a difficult 
+issue in prior OT work based on well -defined linear data 
+models because conflict relations are readily derivable from 
+operation position parameters without having to refer to 
+prior document state s. This work is the first to recognize 
+and solve the dependency-conflict detection  problem, 
+which complements prior work in dependency -conflict 
+resolution to provide a complete sol ution to dependency -
+conflict problem in real-time collaborative DG -based 
+systems. Both theoretical verification and real 
+implementation have been applied to validate the proposed 
+dependency-conflict detection solution.  
+Author Keywords 
+Consistency maintena nce; dependency -conflict detection 
+and resolution; operational transformation. 
+ACM Classification Keywords 
+H.5.3 [ Information Interfaces and Presentation ]: Group 
+and Organization Interfaces – Collaborative Computing, 
+Synchronous Interaction, Theory and model. 
+INTRODUCTION 
+Real-Time Collaborative 3D Design Systems and 
+Dependency-Conflict Issues 
+Real-time collaborative 3D design systems allow multiple 
+users to edit shared documents of 3D data objects  at the 
+same time over the Internet [1, 2]. The free and concurrent 
+editing capability is important for collaborative 3D design 
+systems to support ad hoc, spontaneous and fine -grained 
+interaction and collaboration  which often arise during 
+complex and unstructured processes of 3D content creation. 
+To support free and concurrent editing, a replicated system 
+architecture, which duplicates shared document s and 
+applications at all collaborating sites , is commonly adopted  
+[4, 22]. In such systems,  user interactions with the 
+application are applied immediately to the local copy 
+before being propagated to remote  collaborating sites.  
+Concurrent user interactions may conflict  and result in 
+inconsistent replicated documents [2, 20, 24, 26]. One 
+technique to resolve conflict in real-time collaborative 
+editing systems  is Operational Transformation  (OT) [ 4]. 
+Due to its lock -free and unconstrained collaboration 
+properties, OT has emerged as the choice of conflict 
+resolution technique for a wide range of Internet-based 
+collaborative systems, and has been increasingly adopted in 
+industrial real-time collaborative systems, including Google 
+Docs1, Novell Vibe 2, Codoxware3, and IBM OpenCoWeb 4. 
+The work reported in this paper focuses on n ovel OT 
+techniques to r esolve special conflicts in real-time 
+collaborative 3D design systems [2].  
+To support sophisticated 3D graphic functionalities (e.g. 
+modeling, rigg ing, animation, deformation, etc.) , 3D 
+objects are commonly represented internally as data objects 
+in a Dependency Graph (DG) structure [8, 14, 16]. In a DG, 
+nodes represent graphic objects, and arrows represent 
+attribute-dependency relations (or dependency relations for 
+short) among connected objects: when the attribute of one 
+object is changed, the changed attribute value will 
+propagate from this object to all dependent objects in the 
+DG. The dependency relations among nodes are also useful 
+for representing constraints among 3D objects. For 
+example, the 3D model in Figure 1a has, among others, 
+three nodes : node A represents the radius of the candle, 
+node B represents the size of the candle holder, and node C 
+represents the width and depth of the box . The dependency 
+relations of these nodes , and hence the constraint relations 
+among the candle, holder, and box,  are shown in Figure 1b. 
+                                                           
+1 https://docs.google.com 
+2 http://www.novell.com/products/vibe 
+3  http://www.codoxware.com 
+4  http://opencoweb.org 
+ 
+Permission to make digital or hard copies of all or part of this work for 
+personal or classroom use is granted without fee provided that copies are 
+not made or distributed for profit or commercial advantage and that copies 
+bear this notice and the full citation on the first page. To copy otherwise, 
+or republish, to post on servers or to redistribute to lists, requires prior 
+specific permission and/or a fee. 
+CSCW ’13, February 23–27, 2013, San Antonio, Texas, USA. 
+Copyright 2013 ACM  978-1-4503-1331-5/13/02...$15.00. 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+715
+
+=== PDF PAGE 2 ===
+ 
+These dependency relations mean that the ch ange of the 
+radius of the candle  will also change the size of the holder 
+and subsequently, the width and depth of the box.  
+Real-time collaborative editing of DG -based documents 
+may cause a special kind of dependency-conflict: 
+inconsistency may occur when concurrent operations are 
+targeting objects with dependency relation s [2]. To 
+illustrate, consider a scenario of two users concurrently  
+modifying the candle model in Figure 1: the first user 
+intends to make  the candle fatter while the second user 
+intends to remove the dependency relations of the three 
+nodes so that s/he can change the box design for containing 
+multiple candles . This scenario is illustrated in Figure 2. 
+The two sites share a common initial DG state , denoted as 
+A(1) B(1) C(1), where N(x) represents a node  N with 
+an attribute value x and the arrow  " " denotes a 
+dependency relation between two nodes in the DG. To 
+achieve their purposes, the first user (at site-1) generates O1 
+= UP(A, 2) to update node A with attribute value "2" so that 
+the candle will be  twice fatter ; the second user (at site-2) 
+generates O2 = DC(B, C) to remove the dependency relation 
+between node B and C and O3 = DC(A, B) to remove the 
+dependency relation between node A and B. In this 
+scenario, O1 is concurrent with both O2 and O3 because O1 
+is generated before the execution of O2 and O3 at site-1 [4], 
+and O1 has dependency-conflict relations with both O2 and 
+O3 because their executions in different orders will result  in 
+inconsistent DG states [2]: 
+1. At site-1 (Figure 2b-d), O1 is executed before O 2 and 
+O3, and the resulting DG state is A(2) B(2) C(2), with 
+the candle and its holder still fit into the box.  
+2. At site-2 (Figure 2f-h), O1 is executed after O2 and O3, 
+and the resulting DG state is A(2) B(1) C(1) , with the 
+candle is fatter than, and thus no longer fit s into, its 
+holder and box.  
+Clearly, the  two 3D models and  their final DG states are 
+different as  the attribute value s of nodes B and C are 
+different; i.e. B(2) ≠ B(1) and C(2) ≠ C(1). The main reason 
+for this inconsistency is that A (the target of O1) ha s 
+dependency relations with  both B and C (targets of O2 and 
+O3) in the initial DG state  (Figure 2a and 2e); the effect of 
+O1 (i.e. updating the attribute value of A to "2") is 
+propagated to B and C when O1 is executed before  O2 and 
+O3 at site-1, but not propagated when O1 is executed after  
+O2 and O3 at site-2.  
+Dependency-Conflict Detection Issue 
+The problem of dependency -conflict in real-time 
+collaborative 3D design systems was first identified and 
+studied in [2]. A complete solution to this problem must 
+contain two key components: one is conflict detection; the 
+other is conflict resolution. In [2], an OT-based solution has 
+been proposed to resolve dependency -conflict under the 
+assumption that the dependency -conflict relations among 
+concurrent operations can be detected. For the example in  
+Figure 2, if it can be detected that O1 has a dependency -
+conflict relation with O2 and O3, then the OT solution in [2] 
+will transform O1 into a new form (a sequence of  mini-
+operations) that will apply attribute updates on A, B, and C, 
+respectively. In this way, the  final DG states at both sites 
+will be A(2) B(2) C(2), which are not only consistent, but 
+also preserve the effects of all operations : the candle , 
+holder, and box  are twice fatter and no longer dependency 
+related [2]. In this paper, we focus on dependency-conflict 
+detection – the other key component of a complete 
+dependency-conflict solution.  
+Correct and efficient detection of dependency -conflicts i n 
+real-time collaborative 3D design systems is complex and 
+challenging because dependency relations among targets of 
+concurrent operations are dynamic in nature and require the 
+knowledge of prior DG states from which those concurrent 
+operations were generated/defined, but such prior DG states 
+are often unavailable at the time  of conflict detection . To 
+illustrate, consider again the scenario in Figure 2. If the 
+initial DG state ( Figure 2a and 2e), from which O1 and O2 
+were generated , is u sed to determine the dependency -
+conflict between O1 and O2, then their dependency-conflict 
+relation can be correctly detected by the fact that A (the 
+target of O1) is connected to B (the target of O2) in the 
+initial DG state . However, when O1 arrives at site-2, the 
+initial DG state is no longer available as it has been 
+changed (by O2 and O3) into A(1) B(1) C(1) (Figure 2g), in 
+which A and B are no longer connected (their connection 
+has been removed by O3). If the current DG state  (Figure 
+2g) were used to determine the dependency relation of A 
+and B, O1 and O2 would be falsely declared as being 
+compatible as their target objects A and B are not connected 
+Figure 2. A dependency-conflict scenario. 
+site-1 site-2 
+B(1) C(1) A(1) B(1) C(1) 
+O1=UP(A,2) O2=DC(B,C) 
+O3=DC(A,B) 
+B(2) C(2) A(1) B(1) C(1) 
+B(2) C(2) A(1) B(1) C(1) 
+B(2) C(2) A(2) B(1) C(1) 
+(e) 
+(f) 
+(g) 
+(h) 
+A(1) 
+A(2) 
+A(2) 
+A(2) 
+(a) 
+(b) 
+(c) 
+(d) 
+(a) 3D SCENE (b) DEPENDENCY GRAPH 
+A (The radius of the candle) 
+B (The size of the candle holder) 
+C (The width and depth of the box) 
+Figure 1. Dependency relations of an aroma candle 
+(Adopted from [2]). 
+ 
+ 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+716
+
+=== PDF PAGE 3 ===
+ 
+in the current DG state!  Without correct dependency-
+conflict detection, applying the dependency-conflict 
+resolution in [ 2] would not achieve document consistency: 
+at site-1, the candle, holder, and box are all twice fatter and 
+the candle still fits into the holder and box, but at site-2, 
+only the candle is twice fatter thus no longer fits into the 
+holder and box  (Figure 2). The final result at site-2 also 
+violates the original constraint defined by the users to 
+always have the candle fits into the holder and box.  
+The scenario in Figure 2 is rather simplistic for the purpose 
+of illustrating the basic issues involved  in dependency -
+conflict detection , but real DG states and dependency -
+conflict relations among operations can be arbitrarily 
+complex in real -time collaborative 3D design systems. In 
+general, DG states from which operations are generated, 
+called original DG states, are different from the DG states 
+on which those operations are to be executed, called 
+execution D G states , due to the execution of concurrent 
+operations in different orders . However, dependency -
+conflict relation s among operations are defined on the ir 
+original DG states , rather than the current execution DG 
+states. Therefore, i t is necessary to know  the original DG 
+states of operations to correctly determine the dependency-
+conflict relations among those operations.  
+No prior OT work has ever encountered, let alone 
+addressed, conflict detection that requires prior document 
+state. Most prior OT algorith ms were designed for 
+document states that can be modeled as a sequence of 
+objects (e.g. a string of char acters) [4, 21, 22, 26] or a 
+hierarchy of object sequences [9, 17, 25]. With those special 
+data models, parameters of the operations being 
+transformed are adequate t o assess their relative positions 
+in the document state and to detect their overlapping-
+conflict [24] or positional-shifting-conflict [22], without 
+having to refer to the actual document. In  string-based data 
+and operation model , for example, the positional-shifting-
+conflict can be determined b y simply comparing operation 
+types ( Insert, Delete, or Update) and position parameters, 
+thanks to the well -defined positional shifting effects of 
+those basic operations in the well -defined string -based 
+operation model. In DG -based data and operation models , 
+however, it is no longer possible to derive  the dependency-
+conflict relation between two operations by using their 
+parameters alone. For example in Figure 2, it is impossible 
+to determine whether there is a dependency -conflict 
+between O1 and O2 by examining solely their parameters 
+because their target objects A, B, and C are all different! 
+The goal of this work is to devise novel techniques that can 
+correctly derive an unknown prior DG state from the 
+current DG state and detect dependency -conflict relations 
+among concurrent operations by means of the derived DG 
+states. The rest of this paper is organized as follows. First, 
+we introduce the causal and context theories of OT, the DG 
+data and operation model,  and the dependency-conflict 
+problem. Then, we discuss the requirement for correct  
+dependency-conflict detection  and describe the basic idea 
+of our innovative solution of dependency relation detection  
+using a DG difference . Afterwards, we discuss the issues 
+and solutions for creating a DG difference of two DG states 
+without knowing one of the m, and the issue and OT -based 
+solution of recursive dependency-conflict in creating the 
+DG difference . Next,  we present the solution to detecting 
+dependency relations in the prior-matching DG state  
+derived from the created DG difference and the current DG 
+state. Finally, we discuss the implementation of this work 
+in the CoMaya real-time collaborative 3D design system, 
+conclude the paper and discuss directions for future work. 
+BACKGROUND 
+Causality and Context Theories of OT 
+One underlying theory of all OT algorithms is the causality 
+theory [4, 21]. Following Lamport [12], the causal  and 
+concurrent relations among operations are defined in term 
+of their generation and execution orders as follow [21]: 
+Definition 1. Causal Relation “→”. Given two operations 
+Oa and O b, generated at site i and j , respectively, Oa is 
+causally before Ob, denoted by O a → Ob, if and only if :  
+(1) i = j and the generation of O a happened before the 
+generation of Ob; (2) i ≠ j and the execution of O a at site 
+j happened before  the generation of O b; or (3) there 
+exists an operation Ox such that Oa → Ox and Ox → Ob. 
+Definition 2. Concurrent Relation “ ‖”. Given two 
+operations O a and O b, Oa and O b are concurrent, 
+denoted by O a ‖ Ob, if and onl y if neither O a → Ob  
+nor Ob → Oa. 
+For example in  Figure 2, we have O1 ‖ O2, O1 ‖ O3, and O2 
+→ O3. Based on the causality theory, OT systems enforce 
+causally related operations to be executed in their causal 
+order, but concurrent operations may be generated and 
+executed in different orders at different collaborating sites  
+[4, 21]. 
+Another core theory of OT is the theory of operation 
+context. In OT systems, every operation O is associated 
+with a  context, denote d as C(O), which represents the 
+document state on which O is defined [23]. The context of 
+O can be represented as a set of original operations that 
+have been executed to create the document state on which 
+O is defined [23]. 
+Definition 3. Document State.  A document state, denoted 
+as DS, is represented as follows: (1) the initial document 
+state is represented as DS = { }; (2) after the execution of 
+an operation O on DS, the new document state is 
+represented as  DS′ = DS ∪ {org(O)}, where org(O) 
+denotes the original form of O.  
+For example in Figure 2, the DS for the initial DG can be 
+represented as DS0 = { } since no operation has been 
+executed yet. After executing O2, O3, and O1 in sequence at 
+site-2, the corresponding DS at each step are: DS1 = {O2}, 
+DS2 = {O2, O3}, and DS3 = {O2, O3, O1}.  
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+717
+
+=== PDF PAGE 4 ===
+ 
+Definition 4. Operation Context.  The context of an 
+operation O, denoted as C(O), is represented as follows:  
+1. For an original operation O (generated by the user), 
+C(O) = DS, where DS is the document state from 
+which O is generated;  
+2. For a transformed operation O′ (obtained by 
+transformation), C(O′) = C(O) ∪ {org(Ox)}, where O′ 
+= T(O, Ox) and T is a function that transforms O into 
+O' by adjusting O's parameters according to the 
+execution impact of Ox. 
+When an operation is generated, it is associated with an 
+original context , which is the document state from which 
+the operation is generated (Case 1 in  Definition 4 ). For 
+example in  Figure 2, O1 and O2 were generated from the 
+same initial DG with an empty DS0, so their original 
+contexts are: C(O1) = C(O2) = DS0 = { }. O3 was generated 
+from the DG with DS1 = {O2} (after executing O2), so the 
+original context of O3 is: C(O3) = DS1 = {O2}. After its 
+generation, the context of an operation may be changed by 
+transformation (Case 2 in Definition 4). For example, when 
+O1 arrives at site-2, O1 will be transformed against O2 and 
+O3 in sequence (for conflict resolution) [2]  into: O1′ = T(O1, 
+O2), O1′′ = T(O1′, O3); and the contexts of the transformed O1 
+will be: C(O1′) = {O2}, C(O1′′) = {O2, O3}, respectively.  
+The significance of operation context is that it provides a 
+basis for interpreting the effect of an operation and 
+reasoning about the relations among operations, which are 
+essential for ensuring correct operation execution and 
+transformation. Among others, two essential context-based 
+conditions are: 
+1. Context-equivalence condition for execution: an 
+operation O can be correctly executed only if its 
+definition context C(O) (the document state on which O 
+is defined) equals to its execution context  DS (the 
+document state on which O is to be executed),  
+i.e. C(O) = DS. 
+2. Context-equivalence condition for transformation: two 
+operations O1 and O2 can be correctly transformed by 
+invoking T(O1, O2) only if they have the same definition 
+context, i.e. C(O1) = C(O2).  
+DG Data and Operation Models  
+In design documents, data objects are organized into a  DG, 
+which is composed of a collection of nodes and arrows, 
+where a node represents a graphic object with a n attribute  
+and an arrow represents an attribute-dependency relation  
+between two objects, as defined below [2]. 
+Definition 5. Dependency Graph. A dependency graph DG 
+is represented as DG = ( ,  ), where:  
+1.   = {n1, n2, …, nr} is a set of nodes, and each node ni,  
+1 ≤ i ≤ r, represents a graphic object with an attribute 
+value represented by ni.v;  
+2.   = {(s1, d1),  (s2, d2), …, (sk, dk)} is a set of arrows , 
+and each arrow  (si, di) represents a dependency 
+relation from the source node s i to the destination 
+node d i, where s i, di ∈   and di ≠ dj for i ≠ j and  
+1 ≤ i, j ≤ k. 
+For examples, the DG states in Figure 2b-d are represented 
+as DGb = ({A, B, C}, {(A, B), (B, C)}),  DGc = ({A, B, C}, {(A, 
+B)}), and DGd = ({A, B, C}, { }), respectively. 
+Definition 6. Dependency Relation.  Given two nodes, n1 
+and n2, in a DG = ( ,  ), i.e. n1, n2 ∈  , n1 and n2 have a 
+dependency relation, denoted as DR(n1, n2), if and only 
+if: (1) n1 = n2; (2) there is an arrow from n 1 to n 2, i.e. 
+ (n1, n2) ∈  ; or (3) there is a node n i ∈  , such that 
+DR(n1, ni) and DR(ni, n2). 
+The notation DR(n1, n2)d, where d ≥ 0, is used to indicate the 
+distance d (i.e. the number of arrows) between two 
+dependent nodes n1 and n2. If d = 0, n1 and n2 are regarded 
+as self -dependent; such a relation is also known as an 
+overlapping relation [20]. Among others, three dependency 
+relations among objects in Figure 2a are DR(A, A)0, DR(A, 
+B)1, and DR(A, C)2. 
+For simplicity and clarity, we have assumed: (1) each node 
+has only one attribute ; hence a node may have only one 
+input arrow , i.e. di ≠ dj in Defini tion 5, but may have 
+multiple output arrows; and (2) a node always stores the 
+input attribute value as-is, without making any change to it ; 
+hence all dependency related nodes in a DG share the same 
+value, i.e . ∀ n1, n2 ∈   (DR(n1, n2)d → n2.v = n1.v). In real 
+systems, each node may have multiple attributes (and thus 
+multiple input arrows), and may apply an internal function 
+to transform the input value (received from an upstream 
+node) into a new value (to be stored by the node and to be 
+propagated to downstream nodes). Adaptations, such as  
+[25], are necessary to apply the solutions presented in this 
+paper for detecting dependency -conflict in real systems 
+with multiple attributes per node and functional 
+transformation at each node : the multiple attributes can be 
+adapted into multiple nodes in our DG model  [1], thus 
+multiple input connections can be supported;  and the input 
+value transformation can be seen as the generalization of 
+the identity transformation function used in our DG model. 
+In DG-based systems, there are five basic operations:  
+1. X := CR(g): Create a new object g and return the 
+identifier X. 
+2. DL(X): Delete an existing object X. 
+3. UP(X, v): Update the attribute of object X with value v 
+and propagate the change to downstream dependent 
+objects.  
+4. CN(S, D): Connect a source object S to a destination 
+object D and propagate the attribute value of S to D and 
+downstream dependent objects.  
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+718
+
+=== PDF PAGE 5 ===
+ 
+5. DC(S, D): Disconnect a source object S from a 
+destination object D. 
+In addition to th ose basic DG operations, DG -based 
+systems may have a wide -range of rich and complex 
+operations such as a revolve operation to revolve 2D curves 
+into 3D objects, a deform operation to deform the shapes of 
+3D objects, etc.  To use the solution presented in this paper 
+on such systems, each of those  complex operations can be 
+mapped into a compound of the above five basic DG 
+operations [1]. For example, a revolve operation can be 
+mapped into two Create operations for creating a revolve 
+object and a surface object, and two Connect operations to 
+establish the dependency relation between  the input curve 
+object and the revolve object and the dependency relation 
+between the revolve object and the surface object. 
+For a  DG operation to be successfully generated and 
+executed, certain preconditions must be satisfied [2]: (1) all 
+operations, except CR, must not target ob jects/connections 
+that do not exist; (2) a DL must not target an object that has 
+an existing input or output connection; (3) an UP must not 
+target an object that has an existing input connection; and 
+(4) a CN must not target a destination object that has  an 
+existing input connection.  
+Dependency-Conflict  
+Operations in real -time collaborative editing systems may 
+have conflict/compatible relations, as defined below. 
+Definition 7. Conflict Relation “⨂”. Given two operations, 
+O1 and O 2, they have a conflict relation, denoted as  
+O1 ⨂ O2, iff: (1) O1 and O 2 are concurrent ; and (2) 
+different execution orders of O 1 and O 2 result in 
+different document states. 
+Definition 8. Compatible Relation “ ⨀”. Given two 
+operations, O1 and O2, they have a compatible relation, 
+denoted as O1 ⨀ O2, iff they do not have a conflict 
+relation, i.e. ¬(O1 ⨂ O2). 
+Conflicts may take different forms and may require 
+different conditions to occur in real-time collaborative 
+editing systems with different data and operati on models. 
+Under the data model in which data objects are independent 
+(e.g. in most word processors), concurrent operations are 
+conflicting only if they are targeting the same object  [20, 
+24]. But, i n complex graphic editing systems where data 
+objects are organized into a DG, concurrent operations are 
+conflicting if  their targets have a dependency relation, as 
+stated in Theorem 1.  
+Theorem 1. Given two concurrent DG operations , O1 with 
+a target X1 and O2 with a target X2, defined on the same 
+state DG, O1 and O2 are dependency-conflicting only if 
+X1 and X2 have a dependency relation , i.e. O1 ⨂ O2 → 
+DR(X1, X2)d  ∨ DR(X2, X1)d where d ≥ 0. 
+Proof: We show that if X1 and X2 have no dependency 
+relation, then O1 and O2 must be compatible. From 
+Definition 5  (on DG) and the semantics definitions of 
+all DG operations, the effect of any DG operation must 
+be confined to its direct target objects and downstream 
+objects (if any). From the assumption t hat X1 and X2 
+have no dependency relation, we can derive that there 
+must exist two disjoint sub-graphs DG1 and DG2 in DG, 
+i.e. (DG1 ⊂ DG) ∧ (DG2 ⊂ DG) ∧ (DG1 ∩ DG2 = ∅), with 
+X1 and X2 as their root s, respectively (by Definition 5  
+and Definition 6). From the fact that DG1 and DG2 are 
+disjoint, the execution effect of O1 will be confined in 
+DG1; and the execution effect of O2 will be confined  in 
+DG2. Therefore, the execution of O1 and O2 in different 
+orders will result in the same DG state, which means O1 
+and O2 are compatible (by Definition 7  and Definition 
+8). Conversely, for O1 and O2 to be dependency -
+conflicting, X1 and X2 must have a dependency relation 
+and the theorem follows.   
+Since a dependency relation is a necessary condition for 
+two concurrent operations to conflict in collaborative DG-
+based systems, such a conflict relation is called 
+dependency-conflict [2]. The precise dependency relation 
+conditions for assessing whether two concurrent operations 
+have a dependency-conflict relation can be found in [2].  
+THE CONTEXT-MATCHING DG STATES REQUIREMENT 
+Under the OT -based dependency-conflict resolution in [2], 
+when a new operation O arrives at a remote site, O is 
+checked for dependency-conflict wit h any  concurrent 
+operations previously executed at this site. If no conflict is 
+detected, O will be executed as -is; otherwise O will be 
+transformed into a proper new form O' so that the execution 
+of O' after those conflicting operations will achieve 
+consistent and desirable results.  In this conflict detection 
+and resolution (i.e. operation transformation) process, a 
+suitable OT control algorithm (e.g. COT [23]) must be used 
+to ensure t he context -equivalency of  the two concurrent 
+operations for transformation . However, ensuring the 
+context-equivalence condition for transformation is only 
+part of the requirements  for OT correctness; another 
+essential correctness requirement is the context-matching 
+DG state condition for conflict detection , i.e. the DG state  
+used to detect the dependency-conflict relation between 
+two context-equivalent operations must match the common 
+context of these two operations. As illustrated in  Figure 2, 
+if an incorrect DG state (e.g. the current execution DG 
+state) is used in detecting dependency relations between 
+target objects of operations (e.g. O1 and O2) in concern, the 
+system will falsely declare conflicting operations as being 
+compatible (or compatible operations as being conflicting) 
+and fail to achieve consistency.  
+The identification of context-matching DG states as a 
+requirement for dependency -conflict detection is an 
+important step towards a correct solution for dependency -
+conflict detection, and a contribution to the OT technology. 
+In prior OT work  [4, 20, 22, 24, 26], conflict relations of 
+context-equivalent operations can be derived from the 
+parameters of the operations without having to refer to the 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+719
+
+=== PDF PAGE 6 ===
+ 
+actual document. But, i n DG-based data and operation 
+models, it is no longer possible to de rive the dependency-
+conflict relation between two context -equivalent operations 
+by using their parameters alone ; it is necessary to know the 
+corresponding context-matching DG state , which is not 
+encoded in or derivable from the parameters of DG 
+operations. What makes dependency -conflict detection 
+more challenging is the unavailability of the context-
+matching DG state at the time of detecting and resolving 
+dependency-conflict as OT systems keep only the current 
+DG state at each collaborating site. In the rest of this paper, 
+we will discuss our novel approach in overcoming this 
+challenge in dependency-conflict detection. 
+THE DG DIFFERENCE APPROACH  
+The challenge in correctly detect ing the dependency 
+relations among concurrent operations is how to efficiently 
+obtain an unknown  prior context -matching DG state from 
+the current known DG state. One possible, but inefficient 
+and undesirable,  way is to undo all operations that have 
+been executed to bring the prior context-matching DG state 
+to the current DG state. Those operations to be undone are 
+available in the history buffer  of an OT system, which  
+keeps all executed operations for future transformation s 
+[22, 23]. After the undo, the DG state is restored to the prior 
+DG state (readers are referred to [19] for discussion on how 
+to achieve correct undo-effect in the face of concurrent 
+operations) that matches the context of the operation s in 
+concern, and can then be directly used in checking 
+dependency relations among target objects. After the 
+dependency relation detection, th ose undone operations 
+must be redone to bring the prior DG state back to the 
+current DG state. T his undo-redo-based approach works 
+correctly, but it is inefficient and may cause undesirable 
+user in terface effects (the undo and redo  effects may be 
+visible on the user interface and cause confusion to users ). 
+The redo of undone operations can be avoided by making a 
+separate copy of the current DG state and applying the 
+undo on th e copied DG state instead. However, this 
+approach is still costly as the size of the DG state for a real 
+3D document is often large, but usually only a small subset 
+of the DG is relevant for dependency relation detections. 
+Instead of using the above naïve approach of undoing 
+operations on the actual or cop y of the current DG state to 
+recover a context-matching DG state , we propose a novel 
+approach to derive the context-matching DG state by means 
+of the DG difference: the collection of different nodes and 
+arrows between the context -matching DG state and the 
+current DG state . This DG difference approach is based on 
+two key insights: (1) the DG difference between a prior DG 
+state and the current DG state can be reliably derived 
+without knowing the prior DG state (to be discussed in 
+detail in the next s ection); and (2) an unknown context -
+matching DG state can be correctly derived from  the 
+known current DG state  and the DG difference (discussed 
+in the rest of this section) . This DG difference approach 
+avoids the overhead of undoing and redoing operations and 
+the associated user interface disturbance , and has limited 
+space and time overhead constrained by the number of 
+concurrent operations, which is small in real -time 
+collaborative editing systems [23].  
+Simplified DG Data and Operation Models 
+In search of an effective and efficient way of representing 
+DG differences, w e observed that  for the purpose of 
+detecting the dependency relation between two graphic 
+objects, only the structure of a DG (i.e. the nodes and 
+arrows) is relevant because attribute values in the DG play 
+no role in determining whether two objects are connect ed 
+or dependent (by Definition 6). This observation has led us 
+to the notion of Simplified Dependency Graph  (SDG), 
+defined below.  
+Definition 9. Simplified Dependency Graph. Given a DG, 
+a Simplified Dependency Graph, denoted as SDG, has 
+the same structure and represented with the tuple ( , ) 
+as the DG, but the nodes in the SDG have no value.  
+In a SDG-based system, an UP operation is no longer 
+relevant as an UP does not change the structure of a DG , so 
+there are only four basic operations: CR, DL, CN, and DC. 
+Furthermore, the semantics of a CN operation in a SDG has 
+also been simplified: it only creates a connection between 
+two objects, without the effect of pro pagating the attribute 
+value from the source object to the destination object and 
+its downstream objects because there is  no attribute value 
+in a SDG.  
+In detecting dependency relation s among objects, the SDG, 
+instead of DG, data and operation model will be used.  
+SDG Difference 
+In this section, we introduce the concept of SDG difference 
+between two SDGs and discuss the relationship of the SDG 
+difference and the two SDGs. 
+Definition 10. Partial SDG Difference. Given two SDG 
+states, SDG1 = ( 1,  1) and SDG2 = ( 2,  2), a Partial 
+SDG Difference from SDG1 to SDG2 is represented a s 
+SDG1 \ SDG2 = ( 1\2,  1\2), where: 
+1.  1\2 = {n | (n ∈  1) ∧ (n ∉  2)} represents a set of 
+nodes that are in  1 but not in   2, i.e.  1\2 = 
+ 1\  2. 
+2.  1\2 = {(n1, n2) | ((n1, n2) ∈  1) ∧ ((n1, n2) ∉  2)} 
+represents a set of arrows that are in  1 but not in 
+ 2, i.e.  1\2 =  1 \  2.  
+Definition 11. SDG Difference.  Given two SDG states,  
+SDG1 = ( 1,  1) and SDG2 = ( 2,  2), the SDG 
+difference between SDG1 and SDG2, denoted as  
+SDG1 ∆ SDG2, is represented as a pair of partial SDG 
+differences: SDG1 ∆ SDG2 = (SDG1 \ SDG2, SDG2 \ SDG1). 
+For example, given a SDG state corresponding to Figure 2f: 
+SDG1 = ({A, B, C}, {(A, B)}), and another SDG state 
+corresponding to Figure 2a: SDG2 = ({A, B, C}, {(A, B),   
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+720
+
+=== PDF PAGE 7 ===
+ 
+(B, C)}), their SDG difference is SDG1 ∆ SDG2 = (({ },  { }),  
+({ }, {(B, C)}).  
+It is worth highlighting that the two SDG partial differences 
+SDG1 \ SDG2 and SDG2 \ SDG1 are mutually exclusive , i.e. 
+the node sets  1\2 and  2\1 are disjoint:  1\2 ∩  2\1 = ∅, and 
+the arrow sets  1\2 and  2\1 are disjoint, i.e.  1\2 ∩  2\1 = ∅. 
+This is becau se  1\2 and  1\2 cover those objects and 
+arrows that are in SDG1 but not in SDG2, representing the 
+reduction from SDG1 to SDG2; but  2\1 and  2\1 contain 
+those objects and arrows that are in SDG2 but not in SDG1, 
+representing the expansion from SDG1 to SDG2.  
+If we know both SDG1 and SDG2, we can derive SDG1 ∆ 
+SDG2 according to Definition 10  and Definition 11 . 
+Conversely, i f we know only SDG2 (or SDG1), but also 
+know SDG1 ∆ SDG2, then we should be able to derive the 
+unknown SDG1 (or SDG2) from the known SDG1 ∆ SDG2 
+and SDG2 (or SDG1). This reverse relationship among 
+SDG1 ∆ SDG2, SDG2, and SDG1 is formally established in  
+Theorem 2 . To help  the proof of this theorem, we first 
+introduce the following five equalities from the algebra set 
+theory [18]: (1) A \ A = ∅; (2)  A \ ∅ = A; (3) A ∪ ∅ = A;  
+(4) A ∪ B = B ∪ A; and (5) A ∪ (B \ C) = (B ∪ A) \ (C \ A), where 
+A, B, and C are sets. 
+Theorem 2. Given SDG1 ∆ SDG2 = (SDG1 \ SDG2, SDG2 \ 
+SDG1), and SDG2 = ( 2,  2), we have SDG1 = ( 1,  1), 
+where  1 = ( 2 ∪  1\2) \  2\1, and  1 = ( 2 ∪  1\2) \  2\1. 
+Proof: First, we show  1=( 2∪ 1\2)\ 2\1:  
+ ( 2 ∪  1\2)  \  2\1   
+ = ( 2 ∪ ( 1 \  2)) \ ( 2 \  1 )  -- by Definition 10 
+ = ( 1 ∪  2) \ ( 2 \  2)  \ ( 2 \  1 ) -- by (5)  
+ = ( 2 ∪  1) \ ( 2 \  1)               -- by (1),(2),(4) 
+ =  1 ∪ ( 2 \  2)                                    -- by (5) 
+ =  1                                        -- by (1) & (3) 
+Second, following the same reasoning, we can prove that 
+ 1 = ( 2 ∪   1\2) \  2\1. Therefore, the theorem holds.  
+The reverse relationship captured in Theorem 2 may look 
+trivial, but it is fundamental for solving an important 
+problem in dependency -conflict detection: how to obtain a 
+(unknown) prior context -matching SDG state (represented 
+as SDG1) from the (known) current SDG state  (represented 
+as SDG2). The basic idea of our solution is the following: if 
+we are able to create SDG1 ∆ SDG2, without knowing SDG1, 
+then we will be able to derive SDG1 from the created SDG1 
+∆ SDG2 and the known SDG2 by the reverse relationship 
+captured in Theorem 2. The challenge is of course how to 
+create the SDG1 ∆ SDG2 without knowing SDG1, which is 
+discussed next.  
+CREATING SDG DIFFERENCE FROM CONTEXT 
+DIFFERENCE  
+Bridging Context Difference and SDG Difference  
+From prior OT work [23], we know that when a new remote 
+operation O arrives at a collaborating site, it will be checked 
+to see whether the following context-inclusion condition is 
+satisfied: C(O) ⊆ DS, where C(O) denotes the Context of O, 
+consisting of the set of operations performed on the DG 
+state from which O was originally generated (Definition 4), 
+and DS stands for Document State and is represented by the 
+set of operations already performed on the current DG state  
+(Definition 3 ). O will be held until this condition is met. 
+Then, O will be examined and transformed against a set of 
+operations in the following Context-Difference (CD): CD = 
+DS \ C(O), which contains all  operations that have been 
+executed in the current DG state (corresponding to DS) but 
+not in the DG state from which O was generated  
+(corresponding to C(O)).  
+From the correspondences between DS and the current DG 
+state, and between C(O) and the prior context-matching DG 
+state, we can infer the correspondence between CD and the 
+SDG difference of the two DGs. It is those operations in the 
+CD that provide the key to solving the problem of creating 
+the SDG difference without knowing the prior context -
+matching DG state. For example in Figure 2, when O1, with 
+C(O1) = { }, arrives at site-2, the current DG state (Figure 
+2g) corre sponds to DS = {O2, O3} due to execution of O2 
+and O3. Since the context-inclusion condition C(O1) ⊆ DS is 
+satisfied, O1 will be transformed against operations in CD = 
+DS \ C(O1) = {O2, O3}. By examining operations O2 and O3 
+in CD, we can see that they are responsible for creating the 
+SDG difference between the initial SDG state (matching 
+the context of O1) and the current SDG state: O2 removes 
+the connection between B and C, and O3 removes the 
+connection between A and B. In general, it can be shown 
+that all structure changes between a prior SDG state and the 
+current SDG state must be created by operations in the CD; 
+and all structural changes created by operations in the CD 
+must be captured by the corresponding SDG differe nce 
+(Definition 11 ). In the following section, we present a 
+novel OT technique invented to create the SDG difference 
+by means of the operations in the CD.  
+Creating SDG Difference  
+Given a  context difference CD corresponding to the SDG 
+difference between SDG1 and SDG2, we can derive  the 
+SDG difference  SDG1 ∆ SDG2 by analyzing the effect of 
+each operation in CD. CR and CN operations expand the 
+structure from SDG1 to SDG2 by adding nodes and arrows 
+into SDG1; thus, their targets should be included in SDG2 \ 
+SDG1. DL and DC operations reduce the structure from 
+SDG1 to SDG2 by removing nodes and arrows from SDG1; 
+thus, their targets should be included in SDG1 \ SDG2. 
+However, DL, CN, and DC may not change SDG1 but 
+instead cancel the effects of other CR, DC, and CN that are 
+also in CD, thus, the effects of those operations will 
+compensate each other and their targets should be neither in 
+SDG1 \ SDG2 nor in SDG2 \ SDG1. Since CD is derived from 
+a document state and an operation context which all 
+correspond to full DGs, it may include UP operations that 
+are irrelevant for creating the SDG difference; also, CN 
+operations in CD have the additional functionality of 
+propagating the attribute value of the source object to the 
+destination and its dependent downstream objects, which is 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+721
+
+=== PDF PAGE 8 ===
+ 
+also irrelevant for creating the SDG difference. Therefore, 
+in converting operations in CD into the SDG difference, we 
+should ignore all UP operations and the value propagation 
+capability of CN operations in CD.  
+In the following, we first present the ConvertO2GD 
+algorithm to convert a single operation Ox in CD into GD – 
+a SDG Difference, then we will  discuss the issues and  
+present the algorithm to convert a whole CD into GD. The 
+algorithm ConvertO2GD takes two input parameters: the 
+operation Ox and the reference to  GD = SDG1 ∆ SDG2; and 
+updates the input GD to include the effect of Ox. The 
+precondition for the algorithm is that C(Ox) corresponds to 
+the combination of the SDG state derivable from SDG1 and 
+the input GD. The routine Type(Ox) returns the type of Ox 
+(i.e. CR, DL, UP, CN, or DC). The dot notation  is used to 
+refer to a parameter of a SDG operation, e.g. Ox.X refers to 
+the target X of operation Ox. The variables  1\2,  1\2,  2\1, 
+and  2\1 refer to those sets in GD. 
+Algorithm 1. ConvertO2GD(Ox,GD)    
+1: //  1\2,  1\2,  2\1, and  2\1 refer to those sets in GD 
+2: switch(Type(Ox)){ 
+3:     case CR:  2\1:=  2\1 ∪ {Ox.X}; 
+4:     case DL: 
+5:          if Ox.X ∈  2\1 then  2\1 :=  2\1 \ {Ox.X}; 
+6:          else  1\2 :=  1\2 ∪ {Ox.X};  
+7:     case CN: 
+8:          if (Ox.S, Ox.D) ∈  1\2 then 
+9:               1\2 :=  1\2 \ {(Ox.S, Ox.D)}; 
+10:        else  2\1 :=  2\1 ∪ {(Ox.S, Ox.D)}; 
+11:   case DC:   
+12:        if (Ox.S, Ox.D) ∈  2\1 then  
+13:               2\1 :=  2\1 \ {(Ox.S, Ox.D)}; 
+14:        else  1\2:=  1\2 ∪ {(Ox.S, Ox.D)};  
+15:   default: return; }  // includes the UP case   
+ConvertO2GD works as follows . In case that  Ox is a CR 
+operation, the target object X is added into  2\1. In case 
+that Ox is a DL operation: if the target X is already in  2\1 
+due to a prior CR operation, then X is removed from  2\1; 
+otherwise X is added into   1\2. I n case that Ox is a CN 
+operation: if the arrow (Ox.S, Ox.D) is already in  1\2 due to 
+a prior DC operation, then ( Ox.S, Ox.D) is removed from 
+ 1\2; otherwise ( Ox.S, Ox.D) is added into  2\1 (note: in 
+converting a CN, its value propagation effect is ignored). In 
+case that O is a DC operation: if the arrow ( Ox.S, Ox.D) is 
+already in  2\1 due to a prior CN operation, then 
+(Ox.S,Ox.D) is removed from  2\1; otherwise (Ox.S, Ox.D) is 
+added into  1\2. In default case, including that O is an UP, 
+O is ignored.  
+To convert the set of operations in a CD into a GD, we 
+need to deal with the issue of the ordering of operations in 
+CD are selected for conversion. This order  must be the 
+same as the order used for selecting those operations for 
+execution by a context-based OT system [15, 23]. This is 
+because GD is incrementally created by converting 
+operations in the CD one by one; the original execution 
+order ensures that operations can be correctly converted by 
+examining t he effects of prior converted operations 
+accumulated in GD. Based on  the context theory of  OT 
+[23], an operation Ox in CD will be selected for 
+execution/conversion if the context -inclusion condition is 
+met: C(Ox) ⊆ C(O), where O is the new remote operation in 
+concern. After the effect of  an Ox is recorded in GD by 
+invoking ConvertO2GD, C(O) should be updated to include 
+Ox, i.e. C(O) = C(O) ∪ {Ox}, to reflect the effect of Ox has 
+been included in GD and to ensure the correct ordering in 
+selecting the next operation from CD. For example i n 
+Figure 2, CD = {O2, O3} is for creating the GD between 
+C(O1) = { } and the DS = {O2, O3} corresponding to the 
+current SDG when O1 arrives at site-2. As C(O2) = C(O1), 
+O2 is selected first and C(O1) is updated to C(O1)' = {O2}. 
+Afterwards, as C(O3) = C(O1)', O3 is selected next. 
+In the following, we present an algorithm to sequentially 
+convert each operation in a CD into GD. The 
+ConvertCD2GD algorithm takes two input parameters: the 
+operation O in concern and CD; and returns GD – the SDG 
+difference converted from CD. This algorithm first 
+generates the context of O and assigns it to a local variable: 
+CO = C(O), and initialize GD to an empty SDG difference. 
+Then it repeats the following steps until CD becomes 
+empty: (1) select and remove an operation Ox from CD 
+where C(Ox) ⊆ CO; (2) invoke the CovertO2GD(Ox, GD) to 
+convert the effect of Ox; and ( 3) update CO to include Ox, 
+i.e. CO := CO ∪ {org(Ox)}. 
+Algorithm 2. ConvertCD2GD(O, CD) 
+1: CO := C(O);  
+2: GD :=  (({ }, { }), ({ }, { })); 
+3: repeat until CD = { }: 
+4:       Select and remove Ox from CD, where C(Ox) ⊆ CO; 
+5:       ConvertO2GD(Ox, GD); 
+6:       CO :=  CO  ∪ {org(Ox)}; 
+7: return GD; 
+RECURSIVE DEPENDENCY-CONFLICT RESOLUTION  
+We have so far deliberately postponed one tacit but 
+important issue in converting operations in CD into SDG 
+difference: operations in CD may have dependency-conflict 
+relations! Without cons idering and dealing with those 
+conflicts, the created SDG difference may be incorrect. For 
+example, consider a more complex concurrency sc enario 
+with three collaborating sites in  Figure 3. The three sites 
+share a common initial DG state: A(1) B(2) C(2) (Figure 
+3a, g, and m). Five operations O1, O2, O3, O4, and O5 are 
+concurrently generated with the causal relation O1 ‖ O5 ‖ (O2 
+→ O3 → O4), where O1 = UP(A, 3) generated at site-1; O2 = 
+CN(A, B), O3 = DC(B, C) and O4 = DC(A, B) generated at 
+site-2; and O5 = CN(A, B) generated at site-3. When O1, with 
+C(O1) = { },  arrives at site-2, the current DG state is A(1) 
+B(1) C(1) ( Figure 3k) and  DS = {O2, O3, O4, O5} (after the 
+execution of O2, O3, O4, O5; O5 has been transformed by the 
+dependency-conflict resolution  in [2] into a null operation 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+722
+
+=== PDF PAGE 9 ===
+ 
+as O5 is assumed to have  a lower priority than  the 
+conflicting O2; the execution of the transformed O5 does 
+not change the DG state ). As the context -inclusion 
+condition C(O1) ⊆ DS is met, O1 will be transformed 
+against operation s in CD = DS \ C(O1) = {O2, O3, O4, O5} 
+before being executed.  
+In this example, we focus on the dependency -conflict 
+detection in the transformation of O1, which has original 
+context C(O1) = { }, against O3, which has original context 
+C(O3) = {O2}. O1 will be first transformed against O2 and 
+then O3 according to the context-theory. The transformation 
+of O1 against O2 does not change O1, i.e. O1' = O1, as an UP 
+and CN are always compatible [2] but the context of O1 is 
+upgraded to C(O1') = {O2}, which meet s the context -
+equivalency condition for O1' to be transformed against O3, 
+i.e. C(O1') = C(O3). For detecting the dependency-conflict of 
+O1' and O3, the context matching SDG state SDG1 
+corresponds to C(O3) is the simplified  graph of the DG in 
+Figure 3h, the current SDG state SDG2 is the simplified 
+graph of the DG in Figure 3k, and CD = DS \ C(O3) = {O3, 
+O4, O5} is for creating the SDG difference. ConvertCD2GD 
+algorithm will convert CD into GD = SDG1 ∆ SDG2 = (( 1\2, 
+ 1\2),  ( 2\1,  2\1)), where  1\2 = { },  1\2 = {(B, C)} from 
+the conversion of O3,  2\1 = { }, and  2\1 = { } from the 
+conversion of O4 and O5. This GD is incorrect as   1 =  
+( 2 ∪  1\2) \  2\1  ={(B, C)} (by Theorem 2) does not reflect 
+the arrow sets in SDG1; the arrow (A, B) should also be  in 
+SDG1 (see Figure 3h)! Due to this incorrect  GD, O1' and 
+O3, which are dependency-conflicting, will be detected as 
+compatible because A (the target of O1') and B (the target of 
+O3) will be detected as not dependency related! 
+Dependency-Conflict among SDG Operations  
+At first glance, we seem to be in a conflict-detection-cycle: 
+to detect dependency -conflicts among concurrent 
+operations, we devised a solution which requires a 
+dependency-conflict detection (and resolution ) solution of 
+its own! Fortunately, our investigation found that 
+concurrent SDG operations may have dependency-conflict 
+relations only if their direct target objects are overlapping, 
+thanks to the fact that nodes in a SDG do not have value s. 
+The following theorem formally establish es this necessary 
+condition for SGD operations to conflict.   
+Theorem 3. Given two context-equivalent SDG operations, 
+O1 with a target  X1 and O2 with a target  X2, O1 and O2 
+are conflicting only if X1 and X2 are overlapping ,  
+i.e. O1 ⨂ O2 → X1 = X2. 
+Proof: We show that if X1 and X2 are not overlapping, then 
+O1 and O2 must be compatible. From Definition 9  (on 
+SDG) and the semantics definitions of all four SDG 
+operations, the effect of any SDG operation must be 
+confined to its direct target object s only. From the 
+assumption that X1 and X2 are not overlapping, 
+executions of O1 and O2 in different orders must result 
+in the same overall SDG state, which means O1 and O2 
+are compatible (by Definition 8 ). Conversely, for O1 
+and O2 to be conflicting, X1 and X2 must be overlapping 
+and the theorem follows.  
+Detecting overlapping objects can be achieved by simply 
+comparing the object identifiers, without having to refer to 
+any SDG state : if the object identifiers are equal, then the 
+target objects are overlapping. T hus, the conflict-detection-
+cycle is broken! However, we must know under what exact 
+conditions SDG operations are compatible or conflict , and 
+resolve those dependency -conflicts once they are detected. 
+We have conducted comprehensi ve analysis of 
+dependency-conflict relations for every pair of the four 
+SDG operations , and summarized the results in Table 1. 
+Unlike in DG data model on which five pairs of DG 
+operation conflicts, o nly two pairs of SDG operations: DL-
+CN and CN-CN, may be conflicting if and only if their 
+Table 1.  SDG Conflict relations and detection conditions 
+ CR(g2) DL(X2) CN(S2, D2) DC(S2, D2) 
+CR(g1) ⨀ ⨀ ⨀ ⨀ 
+DL(X1)  ⨀ 
+⨂ ↔ (X1 = S2) ∨ 
+(X1 = D2) ⨀ 
+CN(S1, D1)   ⨂ ↔ D1 = D2 ⨀ 
+DC(S1, D1)    ⨀ 
+ 
+Figure 3. An example of a recursive dependency-conflict in a dependency relation detection.  
+(m) 
+(o) 
+(p) 
+(q) 
+(r) 
+(n) 
+site-1 site-2 site-3 
+A(1) B(2) C(2) 
+O1 = UP(A, 3) 
+(a) 
+(b) 
+(c) 
+(d) 
+(e) 
+A(1) B(2) C(2) 
+A(3) B(2) C(2) 
+O5 = CN(A, B) 
+A(1) B(1) C(1) 
+O2 = CN(A, B) 
+(g) 
+(h) 
+(i) 
+(j) 
+(k) 
+A(1) B(2) C(2) 
+A(1) B(1) C(1) 
+O3 = DC(B, C) 
+A(1) B(1) C(1) 
+O4 = DC(A, B) 
+A(1) B(1) C(1) 
+A(3) B(3) C(1) 
+A(3) B(3) C(1) 
+A(3) B(3) C(3) 
+A(3) B(3) C(3) 
+A(3) B(3) C(3) 
+A(3) B(3) C(3) (f) (l) 
+A(1) B(1) C(1) 
+A(3) B(3) C(3) 
+A(3) B(3) C(3) 
+A(3) B(3) C(3) 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+723
+
+=== PDF PAGE 10 ===
+ 
+targets overlap as their executions in different orders result 
+in different SDG states. Other pairs are always compatible 
+(CR-CR, CR-DL, CR-CN, CR-DC, DL-DL, DL-DC, CN-
+DC, and DC-DC) as their executions in any order would 
+always result in the same SDG state.  
+We have also conducted theoretical verification on the 
+conflict/compatible relations and conditions for every pair 
+of SDG operations. In Theorem 4 , we  provide one 
+theoretical verification of CN-CN conflict to show basic 
+ideas of our verification method.  
+Theorem 4. A CN(S1, D1) conflicts with another  CN(S2, D2) 
+defined on the same state  SDG = ( ,  ) iff D1 and D2 
+are overlapping, i.e. CN(S1, D1) ⨂ CN(S2, D2) ⟷ D1 = D2. 
+Proof: To prove the theorem holds for CN(S1, D1) ⨂ CN(S2, 
+D2) ⟶ D1 = D2, we show that if the targets’ overlapping 
+relation is not D1 = D2, then CN(S1, D1) ⨀ CN(S2, D2). For 
+those cases in which the targets of the two CN 
+operations have no overlapping relation, they must be 
+compatible by Theorem 3  and Definition 8 . From the 
+assumption that the overlapping relation is not D1 = D2, 
+the possible overlapping relation is one of the following 
+two: S1 = S2 or D1 = S2 (symmetrically, D 2 = S1). Under 
+the relation S1 = S2 or D1 = S2, executing the two CNs in 
+different orders would always result in the same SDG 
+state. In case CN(S1, D1) is executed before CN(S2, D2): 
+(1) CN(S1, D1) will add an arrow ( S1, D1) to  , resulting 
+in SDG1 = ( ,  1), where  1 =   ∪ {(S1, D1)}; (2) the 
+precondition of CN(S2, D2) must be met because CN(S1, 
+D1) adds an incoming arrow to D1 but not D2 as D1 ≠ D2, 
+so CN(S2, D2) will add an arrow ( S2, D2) to  1, and 
+result in SDG1′ = ( ,  1′) where  1′ =   ∪ {(S1, D1),  (S2, 
+D2)}. In case CN(S2, D2) is executed before CN(S1, D1): 
+following the same reasoning, the resulting SDG state 
+will be SDG2′ = ( ,  2′) where  2′ =   ∪ {(S1, D1),  (S2, 
+D2)}. From SDG1′ = SDG2′, we conclude CN(S1, D1) and 
+CN(S2, D2) are compatible under the condition S1 = S2 or 
+D1 = S2 by Definition 8. Hence, we derive CN(S1, D1) and 
+CN(S2, D2) are compatible if the targets’ overlapping 
+relation is not D1 = D2. Conversely, CN(S1, D1) and 
+CN(S2, D2) are conflicting if D1 = D2. 
+Then, we show the theorem holds for D1 = D2 ⟶ CN(S1, 
+D1) ⨂ CN(S2, D2). In case CN(S1, D1) is executed before 
+CN(S2, D2): (1) CN(S1, D1) will add an arrow ( S1, D1) 
+into  , and result in SDG3 = ( ,  3), where  3 =   ∪ 
+{(S1, D1)}; and (2) CN(S2, D2) will fail and have no 
+impact on SDG3 due to the its precondition-violation: 
+D2 will have an input connection due to the prior 
+execution of CN(S1, D1) and D1 = D2. In case CN(S2, D2) 
+is executed before CN(S1, D1): following similar 
+reasoning, the resulting SDG state will be SDG4 = 
+ ( ,  4), where  4 =   ∪ {(S2, D2)}. By comparing 
+SDG3 and SDG4, we have SDG3 ≠ SDG4 and conclude 
+CN(S1, D1) and CN(S2, D2) conflicts under the condition 
+D1 = D2 by Definition 7. Hence, the theorem holds under 
+all circumstances.  
+OT-Based SDG Conflict Resolution 
+To create a correct SDG difference,  each operation Ox in 
+CD must be transformed against operations in the context -
+difference CDx = C(O) \ C(Ox), where O is the new remote 
+operation in concern, so that the potential dependency -
+conflict of Ox can be detected and resolved. This OT-based 
+conflict resolution can be encapsulated in a routine 
+Transform(Ox, CDx), which is adopted from the COT 
+algorithm in [23] and specified in Algorithm 3  below for 
+easy of reference.  
+Algorithm 3. Transform(Ox, CDx) 
+1: repeat until CDx = { }: 
+2:       Select and remove Oy from CDx, where C(Oy)⊆C(Ox); 
+3:       Transform(Oy, C(Ox) \ C(Oy)); 
+4:       Ox := T(Ox, Oy); C(Ox) := C(Ox) ∪ {org(Oy)}; 
+The Transform routine should be  incorporated into an 
+extended ConvertCD2GD algorithm, named as 
+COT_ConvertCD2GD, at the place before invoking 
+ConvertO2GD, as shown below:  
+Algorithm 4. COT_ConvertCD2GD(O, CD) 
+1: CO := C(O); GD :=  (({ },{ }),({ },{ })); 
+2: repeat until CD = { }: 
+3:       Select and remove Ox from CD, where C(Ox) ⊆ CO; 
+4:       Transform(Ox, CO \ C(Ox)); 
+5:       ConvertO2GD(Ox, GD); 
+6:       CO:= CO ∪ {org(Ox)}; 
+7: return GD; 
+Inside the recursive Transform(Ox, CDx) routine, the 
+function T(Ox, Oy) performs the real transformation of Ox 
+against Oy from CDx to resolve their SDG conflict. One 
+important correctness requirement is the combined effects 
+among concurrent SDG operations must be the same as the 
+combined structural effects achieved by the OT -based 
+dependency-conflict resolution in [2]. This requirement 
+ensures the SDG difference created from SDG oper ations 
+in a CD correctly reflects the same structural changes made 
+by DG operations, even in the face of dependency -
+conflicts. As the conflict/compatible relations, conflict 
+conditions, and combined effects are different in SDG 
+operation model than in DG operation model, the OT-based 
+dependency-conflict resolution in [ 2] cannot be used for 
+resolving the conflict among SDG operations , thus new 
+OT-based conflict resolution technique must be devised. 
+The basic transformation strategy of T(Ox, Oy) is as follows: 
+assume Oy has been  executed, assess the impact of Oy on 
+the SDG state and derive what should be executed to 
+achieve the ir combined effect. Th e following example  
+illustrates this idea . Consider the conflict between CN(S1, 
+D1) and CN(S2, D2). Their combined effect should be only 
+one of the connection  is established , depending on the 
+priority of the two CNs [2]. Let us assume CN(S2, D2) has a 
+higher priority than  CN(S1, D1), so only the connection ( S2, 
+D2) should be established  after the execution of both  CNs. 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+724
+
+=== PDF PAGE 11 ===
+ 
+If CN(S1, D1) is executed before CN(S2, D2), the execution 
+of CN(S2, D2) will fail because of the precondition violation 
+due to the prior execution of CN(S1, D1). To successfully 
+execute CN(S2, D2) and achieve the combined effect  of 
+preserving the connection ( S2, D2), an additional DC(S1, D1) 
+should be performed first to disconnect the connection  (S1, 
+D1) established by the execution of CN(S1, D1). From the 
+OT point of view, CN(S2, D2) should be transformed 
+(against CN(S1, D1)) into a list of two operations: one is the 
+new DC(S1, D1) operation and the other is the original 
+CN(S2, D2). The execution of the transformed CN(S2, D2) 
+will achieve the combined effect for a pair of CNs. On the 
+other hand, if CN(S2, D2) is executed before CN(S1, D1), the 
+combined effect has been achieved by the execution of 
+CN(S2, D2), so CN(S1, D1) should be transformed (against  
+CN(S2, D2)) into a null operation. The execution of the 
+transformed CN(S1, D1) will not change the document state 
+and the combined effect will be achieved as well. 
+As shown in the example above, the SDG conflict 
+resolution may transform an operation into a list of 
+operations (LO). To facilitate transformations at LO level, 
+an interface function like the LOT algorithm in [2] is 
+needed to bridge Transform and COT_ConvertCD2GD  
+algorithms to deal with LOs; e.g.  Transform algorithm 
+should invoke  LOT, instead of T algorithm; 
+COT_ConvertCD2GD algorithm should invoke  
+ConvertO2GD for each operation in the transformed LO, 
+etc. Details of LOT algorithm can be found in [2].  
+The T(Ox, Oy) below transforms Ox against Oy in such a way 
+that the conflict  between the two SDG operations  is 
+resolved and a consistent combined effect is achieved.  
+Algorithm 5. T(Ox, Oy) 
+1: if Type(Ox) = DL and Type(Oy) = CN then  
+2:       return Tsdlcn(Ox, Oy); 
+3: else if Type(Ox) = CN and Type(Oy) = DL then  
+4:       return Tscndl(Ox, Oy); 
+5: else if Type(Oy) = UP then return TsOI(Ox, Oy); 
+6: else if Type(Ox) = UP then return TsIO(Ox, Oy); 
+7: else if … // other cases are omitted for conciseness 
+Based on the types of Ox and Oy, the T function invokes a 
+type specific transformation function Tspq(Ox, Oy), where p 
+and q are the operation types of Ox and Oy, respectively . 
+For the conflicting pairs, three transformation functions are 
+defined: two for handling the two different orders of 
+execution of DL-CN pair and one for handling the CNs 
+pair. For the compatible pairs, there are two cases that 
+involve precondition violations (i.e. DL-DL and DC-DC 
+pairs) that require the operations to be nullified for not 
+affecting subsequent transformations. In addition, we 
+define two transformation functions for handli ng the two 
+different execution orders of an operation O in any type and 
+an Identity operation I (i.e. an operation that is not in the 
+SDG operation model). The transformation functions for 
+the Identity operation are necessary for handling the 
+transformation involving an UP operation (regarded as an 
+Identity operation), which may be included in the SDG 
+operation context that corresponds to a full DG. These 
+transformation functions  are sketched in Algorithm 6  
+below. These transformation functions have been 
+theoretical verified for their convergence property.  
+Algorithm 6. SDG Transformation functions 
+Tsdlcn(DL(X), CN(S, D)): 
+1: if DL(X) ⨂ DC(S,D) then return [DC(S, D), DL(X)]; 
+2: else return [DL(X)]; //for DL(X) ⨀ DC(S, D) 
+Tscndl(CN(S, D), DL(X)): 
+1: if CN(S, D) ⨂ DL(X) then return [ ]; 
+2: else return [CN(S, D)]; //for CN(S, D) ⨀ DL(X)  
+Tscncn(CN(S1, D1), CN(S2, D2)): 
+1: if CN(S1, D1) ⨂ CN(S2, D2) then { 
+2:     if HigherPriority(CN(S1, D1), CN(S2, D2)) then  
+3:         return [DC(S2, D2), CN(S1, D1)]; 
+4:     else return [ ]; 
+5: else return [CN(S1, D1)]; //for CN(S1, D1) ⨀ CN(S2, D2) 
+Tsdldl(DL(X1), DL(X2)): 
+1: if X1 = X2 then return [ ];  
+2: else return [DL(X1)]; 
+Tsdcdc(DC(S1, D1), DC(S2, D2)): 
+1: if(S1 = S2 and D1 = D2) then return [ ];                                             
+2: else return [DC(S1, D1)]; 
+TsOI(O, I): 
+     return [O]; 
+TsIO(I, O): 
+     return [ ]; 
+//Details for transformation functions Tscrcr, Tscrdl, 
+//Tsdlcr, Tscrcn, Tscncr, Tscrdc, Tsdccr, Tsdldc, and 
+//Tsdcdl are omitted for conciseness because they always 
+//return the original operation. 
+In the following, we describe the transformation function 
+for a pair of CNs (description of other transformation 
+functions follows similarly , so details are omitted ). The 
+combined effect for a pair of concurrent CN(S1, D1) and 
+CN(S2, D2) in both execution orders  should be only the 
+higher priority connection is established  as explained 
+above. Only one Tscncn is needed for transforming CN(S1, 
+D1) against CN(S2, D2). In case of conflict, if CN(S1, D1) has 
+a higher priority than CN(S2, D2), it returns a list of two 
+operations: DC(S2, D2) to remove the connection from S2 to 
+D2 for satisfying the  precondition of  CN(S1, D1), followed 
+by CN(S1, D1); else it returns [  ]. In case of compatible, it 
+returns [CN(S1, D1)].  
+In the example in Figure 3, CD = {O3, O4, O5} is for creating 
+the SDG difference  GD = (( 1\2,  1\2),  ( 2\1,  2\1)) 
+between CO = C(O1′) = {O2} and DS = {O2, O3, O4, O5}. The 
+conversion for each operation in CD by 
+COT_ConvertCD2GD algorithm is as follows. As C(O3) = 
+CO, O3 will be selected first: O3 is transformed but  
+unchanged because CD3 = CO \ C(O3) = { }, the conversion 
+of O3 into GD will add ( B, C) into  1\2 and CO is updated 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+725
+
+=== PDF PAGE 12 ===
+ 
+to CO′ = {O2, O3}. Afterwards, as C(O4) = CO′, O4 will be 
+selected next: O4 is transformed but unchanged because 
+CD4 = CO′ \ C(O4) = { }, the conversion of  O4 into GD will 
+add (A, B) into  1\2 and CO′ is updated to CO″ = {O2, O3, 
+O4}. Finally, as C(O5) = CO″, O5 will be selected: O5 is 
+transformed against CD5 = CO″ \ C(O5) = {O2, O3, O4} which 
+results in O5′ = [ ] by Tscncn as O5 conflicts with and has a 
+lower priority than O2, the conversion of O5′ will not 
+change GD, and CO″ is updated to CO‴ = {O2, O3, O4, O5}. 
+The final SDG difference is GD = (({ },  {(A, B),  (B, C)}),   
+({ },  { })), which correctly reflects the changes from the 
+context-matching SDG state in Figure 3h and the current 
+SDG state in Figure 3k.  
+DEPENDENCY DETECTION USING SDG DIFFERENCES 
+Given two operations , O1 with a target X1 and O2 with a 
+target X2, we can detect whether O1 and O2 are dependency-
+conflicting by detecting the necessary and sufficient 
+dependency relation condition of X1 and X2. In this paper so 
+far, we have discussed a technique (COT_ConvertCD2GD) 
+to correctly derive the SDG difference  SDG1 ∆ SDG2 
+between the context -matching SDG state  SDG1 
+(corresponding to C(O1) = C(O2)) and the current SDG state 
+SDG2 (corresponding to the current document state  DS). 
+SDG1 ∆ SDG2 can then be used to derive SDG1 on which the 
+dependency relation between X1 and X2 can be correctly 
+detected. In this section, we present the high level 
+algorithm for dependency relation detection and the 
+technique to search for the depen dency relation of X1 and 
+X2 in SDG1 based on SDG2 and the information in  SDG1 ∆ 
+SDG2, without actually creating SDG1. 
+The DR_Detection(X1, X2, O, DS, DG) algorithm below 
+detects whether the dependency relation condition:  
+DR(X1, X2)d, is met in  SDG1 (to be derived from input 
+parameters O and DS). It takes five input parameters: the 
+upstream object X1, the downstream object X2, the 
+operation O in concern , the current document state in the 
+set representation DS, and the reference to the current DG 
+state DG (its simplified graph is SDG2). First, it invokes 
+COT_ConvertCD2GD(O, CD) to create  GD = SDG1 ∆ SDG2 
+from CD, where  CD = DS \ C(O). Afterwards, it invokes 
+Search(X1, X2, GD, DG) to detect the dependency relation 
+DR(X1, X2)d in SDG1. This DR_Detection algorithm can be 
+integrated with any dependency -conflict detection and 
+resolution system such as [2].  
+Algorithm 7. DR_Detection(X1, X2, O, DS, DG) 
+1: GD := COT_ConvertCD2GD(O, DS \ C(O)); 
+2: return Search(X1, X2, GD, DG); 
+To search whether X1 has a downstream path to X2 (i.e. 
+whether DR(X1, X2)d) in SDG1, a brute-force graph traversal 
+algorithm, such as Depth -first Search (DFS) or Breadth -
+first Search (BFS) algorithm, starting from X1, can be used. 
+But such algorithms are inefficient because of the large 
+searching space in a realistic 3D document, yet many of the 
+searches are unnecessary; e.g. in case of DFS, many 
+incorrect branches may have to be searched first before the 
+correct branch can be searched. From our observation, each 
+node in our SDG model has only one upstream path but 
+multiple downstream paths . Hence,  searching backward 
+from X2, as adopted in this paper, is  more efficient than the 
+typical forward traversal  from X1. This is  because there is 
+only one path to traverse in each dependency relation 
+detection: if X1 is visited in the traversal, X1 and X2 are 
+concluded as dependency related (i.e. DR(X1, X2)d where  
+d ≥ 0); otherwise X1 and X2 are concluded as not 
+dependency related (i.e. ¬DR(X1, X2)d).  
+Before we can present our backward search algorithm, 
+there is one issue to address:  given SDG2 and SDG1 ∆ SDG2 
+= (( 1\2,  1\2),  ( 2\1,  2\1)), how to efficiently obtain 
+SDG1, which is necessary for the SDG search ? Based on 
+Theorem 2, SDG1 can be obtained by first making a copy of 
+SDG2, then adding the nodes in  1\2 and arrow s in  1\2 
+into the copied SDG2, and removing the nodes in  2\1 and 
+arrows in  2\1 from the copied SDG2. However, deriving a 
+real SDG1 is space and time inefficient as SDG1 may be 
+large (due to a large SDG2). Moreover, we found a real 
+SDG1 is not necessary for checking the dependency relation 
+of two objects . Instead, we can deduce whether an arrow  
+(Y1, Y2) is in SDG1 from SDG1 ∆ SDG2 and SDG2 on the fly: 
+an arrow is in SDG1 if it is in  1\2 or in SDG2 but not in 
+ 2\1 by Theorem 2.  
+Based on this idea, isConnectedBy_InCM algorithm to 
+query which object Y1 is connected to object Y2 in the 
+context-matching SDG state  is sketched in  Algorithm 8 . 
+The algorithm takes three input parameters: the 
+downstream object Y2, the SDG difference GD, and the 
+current DG state DG (its simplified graph is SDG2); and 
+one output parameter: Y1. When an  object is found to be 
+connected to Y2 (i.e. the connection is  in  1\2 or in DG but 
+not in  2\1), the algorithm returns true and sets Y1 to the 
+found object; otherwise, it returns false. One reminder: DG 
+is a real graph while GD is the set representation of the 
+SDG difference. The querying whether an object is 
+connected to Y2 in a real DG can be done by  invoking the 
+isConnectedBy(Y2, Y1) routine that is commonly available in 
+DG-based 3D design systems: if Y2 is connected by another 
+object, the routine sets Y1 to the identifier of this object and 
+returns true; otherwise, the routine returns false. 
+Algorithm 8. isConnectedBy_InCM(Y2, GD, DG, Y1) 
+1: // 1\2 and  2\1 are the sets in GD 
+2: if DG.isConnectedBy(Y2, Y1) and (Y1, Y2) ∉  2\1 then 
+3:      return true; 
+4: else if (Y1, Y2) ∈  1\2 then  
+5:     return true;  
+6: else return false; 
+The Search algorithm in Algorithm 9  performs the 
+backward search . It takes four input parameters: the 
+upstream object X1, the downstream object X2, the SDG 
+difference GD, and the reference to current DG state  DG. 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+726
+
+=== PDF PAGE 13 ===
+ 
+The algorithm starts with checking whether X1 and X2 are 
+overlapping, i.e. X1 = X2: if they are overlapping then they 
+are also dependency related (by Definition 6 ), so the 
+algorithm returns true. Otherwise, the algorithm traverses 
+the context-matching SDG state deduced from  the inputs 
+GD and DG. First, the algorithm sets the variable Y2 to X2. 
+Then, the following repeats for each arrow (Y1, Y2) in SDG1, 
+which is in the upstream of X2, by invoking 
+isConnectedBy_InCM(Y2, GD, DG, Y1): if the upstream 
+object X1 is visited (i.e. X1 = Y1), the algorithm returns true 
+and terminates as X1 has been found in th e upstream of X2; 
+otherwise, Y2 is set to Y1 so that the next iteration will 
+continue to check the object connected to the new Y2. 
+Lastly, if there is no more arrow (Y1, Y2) on the upstream of 
+X2 in SDG1, the algorithm returns false as X1 is not in the 
+upstream of X2. 
+Algorithm 9. Search(X1, X2, GD, DG) 
+1: if X1 = X2 then return true; //X1 and X2 overlaps 
+2: else { 
+3:     Y2 := X2; 
+4:     while (isConnectedBy_InCM (Y2, GD, DG, Y1)){ 
+5:           if X1 = Y1 then  
+6:                 return true; // X1 is in the upstream of X2 
+7:           Y2 := Y1; } 
+8:     return false;} //X1 is not in the upstream of X2 
+The complexity of the Search algorithm, in term of the 
+number of object traversed , is min(u, d), where: (1) u is the 
+number of upstream objects of X2, i.e. u = |U|, where U = { Y | 
+(Y ∈  ) ∧ DR(Y, X2)}; (2) d is the distance between X1 and 
+X2 if they are connected, else ∞; and  (3) min(u, d) is the 
+minimum of two values u and d. 
+IMPLEMENTATION IN COMAYA 
+Issues in dependency conflict detection and resolution are 
+identified and solved during our exploratory construction of 
+a real -time collaborative 3D design system , named 
+CoMaya. CoMaya is transparently adapted (TA) from a 
+commercial single-user 3D design system, Autodesk Maya, 
+without changing the source code of the original system [ 1, 
+25]. CoMaya has been used as a r esearch vehicle for 
+studying a range of technical and user interface issues in 
+3D collaborative systems, including these issues addressed 
+in this paper.   
+The CoMaya system is composed of three  layers [1]. On 
+the top layer is the single-user Maya, which provides multi-
+level user interface s for manipulating 3D objects and their 
+internal DG-based graphic objects. The bottom layer is the 
+OT-based Generic Collaboration Engine (GCE) layer , 
+which provides generic collaboration mechanisms for 
+consistency maintenance, undo, workspace awareness  
+support, etc.  The middle layer is the Maya -specific 
+Collaboration Adaptor (Maya-CA), which bridges the gap 
+between Maya API and GCE.  
+As GCE was originally developed for supporting 
+collaborative applications with a (hierarchical) linear data 
+model and an operation model with three basic operations 
+Insert, Delete, and Update [25], it is unable to provide full 
+support for detecting and resolving dependency -conflict in 
+collaborative DG-based 3D systems. To keep GCE generic, 
+we have chosen to implement the  main solutions of 
+dependency-conflict detection (reported in this paper ) and 
+resolution (reported in [ 2]) in the middle -layer Maya -CA. 
+As these solutions are generally applicable to DG -based 
+real-time collaborative systems, they can be separated from 
+Maya-CA and implemented as a sub -layer between Maya -
+CA and GCE, and this sub -layer can be shared by a range 
+of DG-based collaborative systems for supporting 
+dependency-conflict detection and resolution. 
+CONCLUSION AND FUTURE WORK 
+We have contributed a novel depe ndency-conflict detection 
+solution, which is significant for dependency-conflict 
+resolution in real -time collaborative 3D design systems.  
+Dependency-conflict detection is a complex and 
+challenging problem due to the dynamic nature of 
+dependency relations among targets of concurrent 
+operations and the need of the context -matching SDG  
+(Simplified Dependency Graph)  state that are often 
+unavailable at the time of dependency -conflict detection . 
+This work is the first to identify and solve the dependency-
+conflict detection problem  in real-time collaborative 3D 
+design environments. No such conflict detection issue has 
+ever been encountered  and addressed in prior Operational 
+Transformation ( OT) work. All algorithms and techniques 
+presented in this paper have been implemented in the 
+CoMaya real-time collaborative 3D design system.  
+Main elements of contributions include : (1) identification 
+of the context-matching SDG state as one requirement for 
+correct dependency relation detection; (2) identification and 
+specification of SDG data and operation model for 
+dependency relation detection ; (3) a novel SDG difference 
+technique to derive an unknown context -matching SDG 
+state from the current SDG state, without undoing and 
+redoing executed operations; ( 4) a novel OT-based solution 
+to the problem of creating the SDG difference from 
+context-difference operations ; (5) identification of 
+overlapping relations, instead of dependency relations, as 
+the necessary condition for conflict among SDG operations, 
+thus breaking the conflict-detection-cycle involved in 
+creating the SDG difference; (6) an OT -based solution to 
+SDG conflict; and ( 7) a  novel SDG traversal algorithm 
+based on the SDG difference and the current D G state, 
+without deriving a real context-matching SDG state. 
+One main future work is to support group undo in the face 
+of dependency -conflicts in real -time collaborative 3D 
+design systems. Undo is essential to support the explorative 
+nature of 3D design ; hence, must be supported in real-time 
+collaborative 3D design systems . Supporting group undo in 
+real-time collaborative 3D design systems is expected to be 
+as challenging as supporting the concurrent do due to the 
+dependency-conflict problem. 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+727
+
+=== PDF PAGE 14 ===
+ 
+ACKNOWLEDGEMENT 
+This research  is partially supported by an Academic 
+Research Fund Tier 1 Grant from Ministry of Education  
+Singapore, and by Singapore National Research Foundation 
+under its International Research Centre @ Singapore 
+Funding Initiative and administered by the I nteractive 
+Digital Media Programme Office . The authors wish to 
+thank anonymous reviewers for their insightful and 
+constructive comments and suggestions. 
+REFERENCES 
+1. Agustina, F. Liu, S. Xia, H.F. Shen, and C. Sun. 
+CoMaya: incorporating advance collaboration 
+capabilities into 3D digital media design tools. In Proc. 
+ACM CSCW 2008, 5-8. 
+2. Agustina, C. Sun, and D. Xu. Operational 
+transformation for dependency conflict resolution in 
+real-time collaborative 3D design systems. In Proc. 
+ACM CSCW 2012, 1401-1410. 
+3. P. Dourish. Consistency guarantees: exploiting 
+application semantics for consistency management in a 
+collaboration toolkit. In Proc. ACM CSCW 1996, 268-
+277. 
+4. C.A. Ellis and S.J. Gibbs. Concurrency control in 
+groupware systems. In ACM SIGMOD 1989, 399-407. 
+5. R. Galli and Y. Luo. Mu3D: a causal consistency 
+protocol for a collaborative VRML editor. In Proc. 
+ACM Web3D-VRML 2000, 53-62. 
+6. S. Greenberg. Sharing views and interactions with 
+single-user applications. In ACM SIGOIS and IEEE CS 
+TC-OA 1990, 227−237. 
+7. S. Greenberg and D. Marwood. Real time groupware 
+as a distributed system: concurrency control and its 
+effect on the interface. In Proc. ACM CSCW 1994, 
+207-217. 
+8. G. Hesina, D. Schmalstieg, A. Fuhrmann, and W. 
+Purgathofer. Distributed Open Inventor: a practical 
+approach to distributed 3D graphics. In Proc. ACM 
+VRST 1999, 74-81. 
+9. C. Ignat and M. Norrie. Tree-based model algorithm 
+for maintaining consistency in real-time collaborative 
+editing systems. Fourth International Workshop on 
+Collaborative Editing, CSCW 2002, IEEE Distributed 
+Systems online, 2002. 
+10. C. Ignat and M. Norrie. Draw-Together: graphical 
+editor for collaborative drawing. In Proc. ACM CSCW 
+2006, 269-278. 
+11. R. Kanawati. Licra: a replicated-data management 
+algorithm for distributed synchronous groupware 
+application. Parallel Computing, 22, 1997, 1733-1746. 
+12. L. Lamport. Time, clocks, and the ordering of events in 
+a distributed systems. Communication of ACM, 21(7), 
+1978, 558-565. 
+13. J. Munson and P. Dewan. A concurrency control 
+framework for collaborative systems. In Proc. ACM 
+CSCW 1996, 278-287. 
+14. M. Naef, E. Lamboray, O. Staadt, and M. Gross. The 
+blue-c distributed scene graph. ACM IPT/EGCE 
+Workshop 2003, 125-133. 
+15. D.A. Nicholas, P. Curtis, M. Dixon, and J. Lamping. 
+High-latency, low-bandwidth windowing in the Jupiter 
+collaboration system. In Proc. ACM UIST 1995, 111-
+120. 
+16. K.P. Picott, B. McPherson, W.D. Angus, and I.V. 
+Nagendra. System and method for using dependency 
+graphs for the control of a graphics creation process. 
+U.S. Patent No. 5,808,625, 1998. 
+17. H. Shen and C. Sun. Achieving data consistency by 
+contextualization in web-based collaborative 
+applications. ACM TOIT, 10(4), 2011. 
+18. R. Stoll. Set Theory and Logic. New York: Dover 
+Publications, 1979. 
+19. C. Sun. Undo as concurrent inverse in group editors. 
+ACM TOCHI, 9(4), 2002, 309-361. 
+20. C. Sun, D. Chen. A multi-version approach to conflict 
+resolution in distributed groupware systems. In Proc. 
+IEEE ICDCS 2000, 316-325. 
+21. C. Sun and C.A. Ellis. Operational tranformation in 
+real-time group editors: issues, algorithms, and 
+achievements. In Proc. ACM CSCW 1998, 59-68. 
+22. C. Sun, X. Jia, Y. Zhang, Y. Yang, and D. Chen. 
+Achieving convergence, causality preservation, and 
+intention preservations in real-time cooperative editing 
+systems. ACM TOCHI, 5(1), 1998, 63-108. 
+23. D. Sun and C. Sun. Context-based operational 
+transformation in distributed collaborative editing 
+systems. IEEE TPDS, 20(10), 2009, 1454-1470. 
+24. D. Sun, S. Xia, C. Sun, and D. Chen. Operational 
+transformation for collaborative word processing. In 
+Proc. ACM CSCW 2004, 437-446. 
+25. C. Sun, S. Xia, D. Sun, D. Chen, H.F. Shen, and W. 
+Cai. Transparent adaptation of single-user applications 
+for multi-user real-time collaboration. ACM TOCHI, 
+13(4), 2006, 531-582. 
+26. C. Sun, H. Wen and H. Fan. Operational 
+transformation for orthogonal conflict resolution in 
+real-time collaborative 2D editing systems. In Proc. 
+ACM CSCW 2012, 1391-1400.  
+27. H. Tramberend. Avocado: a distributed virtual reality 
+framework. In Proc. IEEE VR 1999, 14-21.  
+ 
+Working Together
+February 23–27, 2013, San Antonio, TX, USA
+728
