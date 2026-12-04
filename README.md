@@ -19,7 +19,7 @@
 | 5 | [实验索引](docs/EXPERIMENTS.md) | 39 个隔离实验目录与结果摘要入口 |
 | 6 | [仓库范围说明](docs/REPO_MAP.md) | 哪些原始数据没有入库、为什么 |
 
-**给只能通过网页读取仓库的 AI**：先按上表读 1–4，再按需打开 `experiments/<阶段>/` 与对应 `study/research-progress-*.md`。不要在没有读交接文档的情况下重跑历史实验、改写 `.research/STATE.md` 或把旧结论当作当前结论。
+**给只能通过网页读取仓库的 AI**：先读 [一页速览](docs/CONTEXT_CARD.md)，再按上表读 1–4，最后按需打开 `experiments/<阶段>/` 与对应 `study/research-progress-*.md`。不要在没有读交接文档的情况下重跑历史实验、改写 `.research/STATE.md` 或把旧结论当作当前结论。
 
 ## 当前状态（revision 62）
 
