@@ -11,6 +11,7 @@
 | CF1 | CF1：新增事件的分量证据复用实验 | component-reuse-v1 [README](../experiments/component-reuse-v1/README.md) | [component-reuse-v1/2026-11-27](../results/component-reuse-v1/2026-11-27/validated/summary.json) |
 | FG1 | FG1: OS4 remaining cases and observed-call coverage | fallback-gap-v1 [PROTOCOL](../experiments/fallback-gap-v1/PROTOCOL.md) | [fallback-gap-v1/2026-12-01](../results/fallback-gap-v1/2026-12-01/summary.json) |
 | FP1 | FP1 / E2：有理数与原生驱动数值边界 | float-boundary-v1 [PROTOCOL](../experiments/float-boundary-v1/PROTOCOL.md) | [float-boundary-v1/2026-12-04](../results/float-boundary-v1/2026-12-04/verified-final/summary.json) |
+| FP2 | FP2：有理数值/映射守卫与 TA1 预算边界接入双版本三端宿主协议 | float-protocol-v1 [README](../experiments/float-protocol-v1/README.md) | [float-protocol-v1/2026-12-05](../results/float-protocol-v1/2026-12-05/native/summary.json) |
 | HS1 | HS1：独立 SMT 与执行顺序对照 | hc2-smt-v1 [README](../experiments/hc2-smt-v1/README.md) | [hc2-smt-v1/2026-11-30](../results/hc2-smt-v1/2026-11-30/measured/summary.json) |
 | HC1 | HC1：历史上下文接纳原型 | history-v1 [README](../experiments/history-v1/README.md) | [history-v1/2026-11-25](../results/history-v1/2026-11-25/initial/summary.json) |
 | PC1 | PC1 的跨轮 Blender 验证 | host-prefix-v1 [README](../experiments/host-prefix-v1/README.md) | [host-prefix-v1/2026-11-26](../results/host-prefix-v1/2026-11-26/native/summary.json) |
@@ -27,6 +28,7 @@
 | OS3 | OS3：可变来源的绑定入口排除 | order-search-v3 [README](../experiments/order-search-v3/README.md) | [order-search-v3/2026-12-01](../results/order-search-v3/2026-12-01/measured/summary.json) |
 | OS4 | OS4：历史末状态与绑定原子更新 | order-search-v4 [README](../experiments/order-search-v4/README.md) | [order-search-v4/2026-12-01](../results/order-search-v4/2026-12-01/measured/summary.json) |
 | — | PCOMP1：平行插件的隔离运行与语义对照 | peer-compare-v1 [PROTOCOL](../experiments/peer-compare-v1/PROTOCOL.md) | [peer-compare-v1/2026-11-30](../results/peer-compare-v1/2026-11-30/binding/summary.json) |
+| AB1 | AB1：CoDesign 0.2 四档策略保留建模工作负载端到端公平 A/B 评测 | plugin-ab-v1 [README](../experiments/plugin-ab-v1/README.md) | [plugin-ab-v1/2026-12-05](../results/plugin-ab-v1/2026-12-05/layer_a_summary.json) |
 | IS1 | IS1 / E1：生成视图前缀检查点实验 | prefix-checkpoint-v1 [PROTOCOL](../experiments/prefix-checkpoint-v1/PROTOCOL.md) | [prefix-checkpoint-v1/2026-12-04](../results/prefix-checkpoint-v1/2026-12-04/validated-final/summary.json) |
 | PC1 | PC1：确认推进证书研究原型 | prefix-reuse-v1 [README](../experiments/prefix-reuse-v1/README.md) | [prefix-reuse-v1/2026-11-26](../results/prefix-reuse-v1/2026-11-26/corrected/summary.json) |
 | A1 | A1：2026-12-01 整体证据核查 | project-audit-v1 [README](../experiments/project-audit-v1/README.md) | [project-audit-v1/2026-12-01](../results/project-audit-v1/2026-12-01/semantic-rerun/summary.json) |
@@ -43,6 +45,8 @@
 | SV2 | SV2 外部多事件对照 | servois2-multievent-v1 [README](../experiments/servois2-multievent-v1/README.md) | [servois2-multievent-v1/2026-12-03](../results/servois2-multievent-v1/2026-12-03/validated/summary.json) |
 | SS1 | SS1：Servois2 参数化谓词合成（synth）与静态 O1–O4 义务分析对照 | servois2-synth-v1 [README](../experiments/servois2-synth-v1/README.md) | [servois2-synth-v1/2026-12-03](../results/servois2-synth-v1/2026-12-03/synthesized-final/summary.json) |
 | TS1 | TS1 / E3：只读证据总账 | thesis-evidence-v1 [PROTOCOL](../experiments/thesis-evidence-v1/PROTOCOL.md) | [thesis-evidence-v1/2026-12-04](../results/thesis-evidence-v1/2026-12-04/summary.json) |
+| TS2 | TS2：SR1–FP2 全 36 阶段增补证据总账与论文六章蓝图 | thesis-evidence-v2 [README](../experiments/thesis-evidence-v2/README.md) | [thesis-evidence-v2/2026-12-05](../results/thesis-evidence-v2/2026-12-05/summary.json) |
+| CD2 | CD2：第二代可安装插件 CoDesign 0.2 交付与跨版本三端验证 | ../plugin-v0.2 [README](../plugin-v0.2/README.md) | [codesign-v0.2/2026-12-05](../results/codesign-v0.2/2026-12-05/summary.json) |
 
 > 「结果摘要（首个匹配）」按 validated → validated-final → verified-final → synthesized-final → primary → native 的目录名精确匹配；一个阶段可能有多组结果（如 measured、diagnosed、failure），完整列表见 results/ 下的阶段目录。
 

@@ -12,10 +12,11 @@
 |---|---|---|---|
 | `experiments/` | 8.9 MB | **全部源码与文档入库** | 算法与协议是研究主体 |
 | `study/` | 29.7 MB | Markdown 与 PDF 入库；PPTX/DOCX/PNG 不入库 | 报告可读；二进制演示文稿对网页模型无增量信息 |
-| `plugin/` | 0.26 MB | 入库（排除 `__pycache__`） | 冻结基线，需可审阅 |
-| `dist/` | 0.01 MB | 入库 | 14 KB 安装包，便于核对冻结版本 |
+| `plugin/` | 0.26 MB | 入库（排除 `__pycache__`） | CoDesign 0.1 冻结基线，需可审阅 |
+| `plugin-v0.2/` | 0.25 MB | 入库（排除 `__pycache__`） | CoDesign 0.2 第二代可安装插件源码、测试与演示脚本 |
+| `dist/` | 0.05 MB | 入库 | `CoDesign-0.1.0.zip` 与 `CoDesign-0.2.0.zip` 安装包及 SHA-256 清单 |
 | `code/` | 0.05 MB | 入库 | M0 环境一致性复现 |
-| `results/` | 1,221 MB | **只入库** `summary.json`、`delivery-verification.json`、`failure(s).json`、`RUN_NOTES.md`、`README.md`、`plan.lock.json`、`catalog.json`、`corrections.json`、`reconciliation.json` | 保留结论与审计链；原始 `records.jsonl`、`inputs.json`、`.blend`、结果快照体积过大 |
+| `results/` | 1,350+ MB | **只入库** `summary.json`、`delivery-verification.json`、`failure(s).json`、`RUN_NOTES.md`、`README.md`、`plan.lock.json`、`catalog.json`、`corrections.json`、`reconciliation.json`、`recomputations.json`、`core-tests.json`、`layer_a_summary.json` | 保留结论与审计链；原始 `records.jsonl`、`inputs.json`、`.blend`、结果快照体积过大 |
 | `.research/` | 98 MB | `STATE.md`、`verification/`、`scripts/`、`notes/`、`backups/` 入库；`*-build*/`、`extracted/`、图片/PDF/PPTX 不入库 | 总账与核验记录是权威状态；构建中间物无价值 |
 | `logs/` | 新增约 0.4 MB | 入库 | 对话记录是本仓库要解决的核心缺口 |
 | `scripts/` | 新增 | 入库 | 日志导出脚本可复现 |

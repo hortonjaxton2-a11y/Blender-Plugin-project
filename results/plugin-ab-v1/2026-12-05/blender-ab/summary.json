@@ -1,0 +1,318 @@
+{
+  "stage": "AB1_LayerB_BlenderHost",
+  "ok": true,
+  "modes_tested": 4,
+  "total_client_processes": 12,
+  "total_blend_files": 12,
+  "total_readonly_reopens": 24,
+  "sessions": [
+    {
+      "mode": "object_lock",
+      "policy": "object_lock",
+      "solver_backend": "poly_summary_stdlib",
+      "final_revision": 10,
+      "rounds": [
+        {
+          "round": "R1_F1_OrthogonalBoundEdit",
+          "outcome": "REJECTED",
+          "category": "SEMANTIC_CONFLICT"
+        },
+        {
+          "round": "R2_F2_DiamondCancellation",
+          "outcome": "REJECTED",
+          "category": "SEMANTIC_CONFLICT"
+        },
+        {
+          "round": "R3_F3_SelectBranchFlipHazard",
+          "outcome": "GUARDED_AND_REMEDIATED",
+          "category": "NUMERIC_GUARD"
+        },
+        {
+          "round": "R4_F4_StagedParentCoordination",
+          "outcome": "REJECTED",
+          "category": "SEMANTIC_CONFLICT"
+        },
+        {
+          "round": "R5_F5_CoupledCounterbalance",
+          "outcome": "REJECTED",
+          "category": "SEMANTIC_CONFLICT"
+        },
+        {
+          "round": "R6_F6_RestrictedReactiveUndo",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        }
+      ],
+      "reopens": [
+        {
+          "owner": "Alice",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "1/100663296"
+        },
+        {
+          "owner": "Alice",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "1/100663296"
+        },
+        {
+          "owner": "Bob",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "1/100663296"
+        },
+        {
+          "owner": "Bob",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "1/100663296"
+        },
+        {
+          "owner": "Charlie",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "1/100663296"
+        },
+        {
+          "owner": "Charlie",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "1/100663296"
+        }
+      ]
+    },
+    {
+      "mode": "rw_v01",
+      "policy": "rw_v01",
+      "solver_backend": "poly_summary_stdlib",
+      "final_revision": 13,
+      "rounds": [
+        {
+          "round": "R1_F1_OrthogonalBoundEdit",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        },
+        {
+          "round": "R2_F2_DiamondCancellation",
+          "outcome": "REJECTED",
+          "category": "SEMANTIC_CONFLICT"
+        },
+        {
+          "round": "R3_F3_SelectBranchFlipHazard",
+          "outcome": "UNSAFE_COMMITTED",
+          "category": "ACCEPTED_WITHOUT_GUARD",
+          "alice_45_branches_match": false,
+          "bob_52_branches_match": false,
+          "alice_45_max_error": "5",
+          "bob_52_max_error": "5"
+        },
+        {
+          "round": "R4_F4_StagedParentCoordination",
+          "outcome": "REJECTED",
+          "category": "SEMANTIC_CONFLICT"
+        },
+        {
+          "round": "R5_F5_CoupledCounterbalance",
+          "outcome": "REJECTED",
+          "category": "SEMANTIC_CONFLICT"
+        },
+        {
+          "round": "R6_F6_RestrictedReactiveUndo",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        }
+      ],
+      "reopens": [
+        {
+          "owner": "Alice",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "1/50331648"
+        },
+        {
+          "owner": "Alice",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "1/50331648"
+        },
+        {
+          "owner": "Bob",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "1/50331648"
+        },
+        {
+          "owner": "Bob",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "1/50331648"
+        },
+        {
+          "owner": "Charlie",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "1/50331648"
+        },
+        {
+          "owner": "Charlie",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "1/50331648"
+        }
+      ]
+    },
+    {
+      "mode": "hc2_v02_stdlib",
+      "policy": "hc2_v02",
+      "solver_backend": "poly_summary_stdlib",
+      "final_revision": 17,
+      "rounds": [
+        {
+          "round": "R1_F1_OrthogonalBoundEdit",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        },
+        {
+          "round": "R2_F2_DiamondCancellation",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        },
+        {
+          "round": "R3_F3_SelectBranchFlipHazard",
+          "outcome": "GUARDED_AND_REMEDIATED",
+          "category": "NUMERIC_GUARD"
+        },
+        {
+          "round": "R4_F4_StagedParentCoordination",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        },
+        {
+          "round": "R5_F5_CoupledCounterbalance",
+          "outcome": "REJECTED",
+          "category": "BUDGET_UNKNOWN"
+        },
+        {
+          "round": "R6_F6_RestrictedReactiveUndo",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        }
+      ],
+      "reopens": [
+        {
+          "owner": "Alice",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Alice",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Bob",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Bob",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Charlie",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Charlie",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "0"
+        }
+      ]
+    },
+    {
+      "mode": "hc2_v02_z3",
+      "policy": "hc2_v02",
+      "solver_backend": "exact_summary_z3",
+      "final_revision": 19,
+      "rounds": [
+        {
+          "round": "R1_F1_OrthogonalBoundEdit",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        },
+        {
+          "round": "R2_F2_DiamondCancellation",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        },
+        {
+          "round": "R3_F3_SelectBranchFlipHazard",
+          "outcome": "GUARDED_AND_REMEDIATED",
+          "category": "NUMERIC_GUARD"
+        },
+        {
+          "round": "R4_F4_StagedParentCoordination",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        },
+        {
+          "round": "R5_F5_CoupledCounterbalance",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        },
+        {
+          "round": "R6_F6_RestrictedReactiveUndo",
+          "outcome": "COMMITTED",
+          "category": "ACCEPTED"
+        }
+      ],
+      "reopens": [
+        {
+          "owner": "Alice",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Alice",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Bob",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Bob",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Charlie",
+          "tag": "reopen_45",
+          "ok": true,
+          "max_error": "0"
+        },
+        {
+          "owner": "Charlie",
+          "tag": "reopen_52",
+          "ok": true,
+          "max_error": "0"
+        }
+      ]
+    }
+  ]
+}

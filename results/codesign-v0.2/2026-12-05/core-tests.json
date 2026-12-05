@@ -1,0 +1,26 @@
+{
+  "all_passed": true,
+  "runs": [
+    {
+      "optional_z3_detected": false,
+      "python": "D:\\Blender\\blender-4.5.15-windows-x64\\4.5\\python\\bin\\python.exe",
+      "runtime": "python311_blender45_stdlib",
+      "successful": true,
+      "tests_run": 8
+    },
+    {
+      "optional_z3_detected": false,
+      "python": "D:\\Blender\\blender-5.2.3-windows-x64\\5.2\\python\\bin\\python.exe",
+      "runtime": "python313_blender52_stdlib",
+      "successful": true,
+      "tests_run": 8
+    },
+    {
+      "optional_z3_detected": true,
+      "python": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "runtime": "python312_project_with_z3",
+      "successful": true,
+      "tests_run": 8
+    }
+  ]
+}

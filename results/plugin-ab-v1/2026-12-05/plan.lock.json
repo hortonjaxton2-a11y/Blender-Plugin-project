@@ -1,0 +1,18 @@
+{
+  "codesign_v02_zip_sha256": "180097fb327f92c6487abef77478f1604ae4ca82fb8ec0d80eea1eab6566965c",
+  "locked_at": "2026-12-05T04:26:09+08:00",
+  "prior_receipt": "results/codesign-v0.2/2026-12-05/delivery-verification.json",
+  "prior_receipt_sha256": "17aaab9b15ff122839a46965c34c130d5f3e3346bb40802fb924f2b9255aad43",
+  "repeats": 5,
+  "seed": 2026120501,
+  "sources": {
+    "experiments/plugin-ab-v1/PROTOCOL.md": "0494a5c456f5400e448e700cad570605f8a44d1da5a5e98b56f053c8f9de9280",
+    "experiments/plugin-ab-v1/README.md": "eca175a76ed25af2aa5bb2efe770ae5ef2739cbd50b02d40acfed2ee344a5112",
+    "experiments/plugin-ab-v1/ab1_audit.py": "7a3e5662e379d2b154e89931a18766cafa0e869196c9528202cbc49275e2a1e2",
+    "experiments/plugin-ab-v1/ab1_blender_ab.py": "a7c4da005736c9215b9a7e4d61f7adcc80d841093e544023516d9ff6b4c411b8",
+    "experiments/plugin-ab-v1/ab1_eval.py": "2e78aa442ef83eb37612c9d557598f9442acfd1a47020dbc5ecacc6a61924312",
+    "experiments/plugin-ab-v1/ab1_oracle.py": "6014b9a0e1718a384e5ab333f57553c755568376899c5500d4fab6c46f90b18b",
+    "experiments/plugin-ab-v1/ab1_workloads.py": "c1c9542a786c5643ad42b277ee3e6d17ee3b9a755085b78c9a3a68007bb6be1b"
+  },
+  "stage": "AB1"
+}

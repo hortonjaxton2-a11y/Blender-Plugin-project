@@ -1,0 +1,98 @@
+{
+  "completed_at": "2026-12-05T04:02:42+08:00",
+  "contract": "CoDesign-0.2-HC2-M1-FP2-Undo-v1",
+  "core_oracle_runs": [
+    {
+      "optional_z3_detected": false,
+      "python": "D:\\Blender\\blender-4.5.15-windows-x64\\4.5\\python\\bin\\python.exe",
+      "runtime": "python311_blender45_stdlib",
+      "successful": true,
+      "tests_run": 8
+    },
+    {
+      "optional_z3_detected": false,
+      "python": "D:\\Blender\\blender-5.2.3-windows-x64\\5.2\\python\\bin\\python.exe",
+      "runtime": "python313_blender52_stdlib",
+      "successful": true,
+      "tests_run": 8
+    },
+    {
+      "optional_z3_detected": true,
+      "python": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "runtime": "python312_project_with_z3",
+      "successful": true,
+      "tests_run": 8
+    }
+  ],
+  "integration": {
+    "archive": "dist/CoDesign-0.2.0.zip",
+    "contract": "CoDesign-0.2-HC2-M1-FP2-Undo-v1",
+    "ok": true,
+    "stdlib_suite": {
+      "chains_count": 2,
+      "checks": [
+        "three_heterogeneous_hosts_connected_stdlib",
+        "publish_and_preserve_unshared_objects",
+        "concurrent_independent_axes_and_mesh_sync",
+        "two_input_rational_affine_native_driver",
+        "select_native_driver_cross_version_eval",
+        "diamond_cancellation_concurrent_takeover",
+        "cegar_staged_batch_with_local_parent_chain",
+        "numeric_guard_rejection_and_lineage_resubmit",
+        "default_fcurve_rejection_45_generator_and_52_bezier",
+        "budget_unknown_honest_rejection_without_z3",
+        "restricted_undo_blocked_on_broken_takeover_premise",
+        "restricted_undo_accepted_and_lineage_verified",
+        "disconnect_and_rejoin_with_blend_backup",
+        "clean_three_host_shutdown",
+        "cross_version_readonly_blend_reopen_6_of_6"
+      ],
+      "final_revision": 34,
+      "hosts": [
+        {
+          "pid": 29088,
+          "user": "Alice",
+          "version": "4.5.15 LTS"
+        },
+        {
+          "pid": 26988,
+          "user": "Bob",
+          "version": "5.2.3 LTS"
+        },
+        {
+          "pid": 35728,
+          "user": "Charlie",
+          "version": "5.2.3 LTS"
+        }
+      ],
+      "max_reopen_error": "1/11010048",
+      "mode": "stdlib_three_client",
+      "ok": true,
+      "reopen_count": 6,
+      "undo_records_count": 2
+    },
+    "z3_suite": {
+      "final_revision": 4,
+      "mode": "z3_three_client",
+      "ok": true,
+      "solver_backend": "exact_summary_z3"
+    }
+  },
+  "package": {
+    "archive": "CoDesign-0.2.0.zip",
+    "contract": "CoDesign-0.2-HC2-M1-FP2-Undo-v1",
+    "files": {
+      "__init__.py": "943182f5b72f2928ace4362401f696cf25d8479b90c4c219a2929d1805464296",
+      "codec.py": "adb6a0714a628cd18e2816da485e94ae8a991c59cffeba1a135228482e179f06",
+      "core.py": "edef9c93383fa66a7b1781f353fe9365ee7b954d71c72677c46540086f80a955",
+      "guard.py": "e64a785120cb349fe04b986d671bcf5fac8b3a52dce952bc7d210aad0dc2c080",
+      "hc2_engine.py": "b743f1dabd067ec473baca8fba4b88f1a346ad4dba3b59a8a166956d3187b178",
+      "lineage.py": "fd54e18eedce6d018c267a5421c0e9d6e6e41849cabb88ac2d56393b2ab5f51e",
+      "session.py": "1112ad608a6a4d641c3a73a9bbb17131de1b0738dbd4025ccf505dbd40897c3e",
+      "transport.py": "23494c911b82784fa695cd75e7b5af9616aa66052b297b0d804eaafe7d163501"
+    },
+    "sha256": "180097fb327f92c6487abef77478f1604ae4ca82fb8ec0d80eea1eab6566965c",
+    "version": "0.2.0"
+  },
+  "stage": "CD2"
+}

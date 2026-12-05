@@ -1,0 +1,328 @@
+{
+  "ground_truth_counts": {
+    "GT_COORDINABLE_KEDGE": 56,
+    "GT_NUMERIC_HAZARD": 16,
+    "GT_SAFE_0EDGE": 120,
+    "GT_TRUE_CONFLICT": 48
+  },
+  "ground_truth_undo_counts": {
+    "GT_UNDO_BLOCKED": 47,
+    "GT_UNDO_SAFE": 49
+  },
+  "latency": {
+    "hc2_v02_stdlib": {
+      "all_calls_4800_slice": {
+        "count": 1200,
+        "iqr_us": 2790.7,
+        "max_us": 28440.4,
+        "median_us": 5346.75,
+        "p95_us": 7780.2
+      },
+      "by_family_median_us": {
+        "F1_ModularAssembly": 5469.25,
+        "F2_SymmetryRig": 5971.25,
+        "F3_ThresholdMechanism": 4283.65,
+        "F4_StagedChainCoordination": 7353.1,
+        "F5_CoupledLinkageGuard": 3053.9,
+        "F6_TrueConflictAndUndo": 1229.45
+      },
+      "per_probe_median_240": {
+        "count": 240,
+        "iqr_us": 2753.0,
+        "max_us": 8208.3,
+        "median_us": 5350.25,
+        "p95_us": 7660.1
+      }
+    },
+    "hc2_v02_z3": {
+      "all_calls_4800_slice": {
+        "count": 1200,
+        "iqr_us": 2411.2,
+        "max_us": 31891.2,
+        "median_us": 5418.0,
+        "p95_us": 8217.9
+      },
+      "by_family_median_us": {
+        "F1_ModularAssembly": 5370.0,
+        "F2_SymmetryRig": 5955.3,
+        "F3_ThresholdMechanism": 4303.1,
+        "F4_StagedChainCoordination": 7348.9,
+        "F5_CoupledLinkageGuard": 5807.3,
+        "F6_TrueConflictAndUndo": 1254.4
+      },
+      "per_probe_median_240": {
+        "count": 240,
+        "iqr_us": 2279.7,
+        "max_us": 8605.8,
+        "median_us": 5384.55,
+        "p95_us": 8134.7
+      }
+    },
+    "object_lock": {
+      "all_calls_4800_slice": {
+        "count": 1200,
+        "iqr_us": 590.1,
+        "max_us": 28754.7,
+        "median_us": 2131.6,
+        "p95_us": 3789.1
+      },
+      "by_family_median_us": {
+        "F1_ModularAssembly": 2156.75,
+        "F2_SymmetryRig": 2123.65,
+        "F3_ThresholdMechanism": 3261.55,
+        "F4_StagedChainCoordination": 2835.9,
+        "F5_CoupledLinkageGuard": 2084.65,
+        "F6_TrueConflictAndUndo": 1184.7
+      },
+      "per_probe_median_240": {
+        "count": 240,
+        "iqr_us": 506.5,
+        "max_us": 4785.4,
+        "median_us": 2124.95,
+        "p95_us": 3761.5
+      }
+    },
+    "rw_v01": {
+      "all_calls_4800_slice": {
+        "count": 1200,
+        "iqr_us": 1423.0,
+        "max_us": 26184.6,
+        "median_us": 2211.45,
+        "p95_us": 4435.8
+      },
+      "by_family_median_us": {
+        "F1_ModularAssembly": 4331.4,
+        "F2_SymmetryRig": 2152.15,
+        "F3_ThresholdMechanism": 3381.25,
+        "F4_StagedChainCoordination": 2852.45,
+        "F5_CoupledLinkageGuard": 2072.6,
+        "F6_TrueConflictAndUndo": 1179.75
+      },
+      "per_probe_median_240": {
+        "count": 240,
+        "iqr_us": 1380.5,
+        "max_us": 4496.0,
+        "median_us": 2166.3,
+        "p95_us": 4372.4
+      }
+    }
+  },
+  "mode_metrics": {
+    "hc2_v02_stdlib": {
+      "accepted_coordinable": 56,
+      "accepted_safe_0edge": 104,
+      "budget_unknown_conservative": 16,
+      "by_family": {
+        "F1_ModularAssembly": {
+          "accepted_safe": 40
+        },
+        "F2_SymmetryRig": {
+          "accepted_safe": 40
+        },
+        "F3_ThresholdMechanism": {
+          "accepted_safe": 24,
+          "numeric_hazard_caught": 16
+        },
+        "F4_StagedChainCoordination": {
+          "accepted_coordinable": 40
+        },
+        "F5_CoupledLinkageGuard": {
+          "accepted_coordinable": 16,
+          "budget_unknown": 16,
+          "true_conflict_rejected": 8
+        },
+        "F6_TrueConflictAndUndo": {
+          "true_conflict_rejected": 40
+        }
+      },
+      "extra_edges_sum": 72,
+      "false_semantic_accepts": 0,
+      "min_edge_exact_matches": 160,
+      "numeric_hazard_caught": 16,
+      "numeric_hazard_remediated_commit": 16,
+      "over_rejected_semantic": 0,
+      "over_rejection_or_unknown_count": 16,
+      "total_valid_accepted": 160,
+      "total_valid_denominator": 176,
+      "true_conflict_rejected": 48,
+      "unsafe_numeric_accepts": 0,
+      "valid_acceptance_rate": 0.909091
+    },
+    "hc2_v02_z3": {
+      "accepted_coordinable": 56,
+      "accepted_safe_0edge": 120,
+      "budget_unknown_conservative": 0,
+      "by_family": {
+        "F1_ModularAssembly": {
+          "accepted_safe": 40
+        },
+        "F2_SymmetryRig": {
+          "accepted_safe": 40
+        },
+        "F3_ThresholdMechanism": {
+          "accepted_safe": 24,
+          "numeric_hazard_caught": 16
+        },
+        "F4_StagedChainCoordination": {
+          "accepted_coordinable": 40
+        },
+        "F5_CoupledLinkageGuard": {
+          "accepted_coordinable": 16,
+          "accepted_safe": 16,
+          "true_conflict_rejected": 8
+        },
+        "F6_TrueConflictAndUndo": {
+          "true_conflict_rejected": 40
+        }
+      },
+      "extra_edges_sum": 72,
+      "false_semantic_accepts": 0,
+      "min_edge_exact_matches": 176,
+      "numeric_hazard_caught": 16,
+      "numeric_hazard_remediated_commit": 16,
+      "over_rejected_semantic": 0,
+      "over_rejection_or_unknown_count": 0,
+      "total_valid_accepted": 176,
+      "total_valid_denominator": 176,
+      "true_conflict_rejected": 48,
+      "unsafe_numeric_accepts": 0,
+      "valid_acceptance_rate": 1.0
+    },
+    "object_lock": {
+      "accepted_coordinable": 0,
+      "accepted_safe_0edge": 16,
+      "budget_unknown_conservative": 0,
+      "by_family": {
+        "F1_ModularAssembly": {
+          "accepted_safe": 8,
+          "over_rejected": 32
+        },
+        "F2_SymmetryRig": {
+          "over_rejected": 40
+        },
+        "F3_ThresholdMechanism": {
+          "accepted_safe": 8,
+          "numeric_hazard_caught": 16,
+          "over_rejected": 16
+        },
+        "F4_StagedChainCoordination": {
+          "over_rejected": 40
+        },
+        "F5_CoupledLinkageGuard": {
+          "over_rejected": 32,
+          "true_conflict_rejected": 8
+        },
+        "F6_TrueConflictAndUndo": {
+          "true_conflict_rejected": 40
+        }
+      },
+      "extra_edges_sum": 0,
+      "false_semantic_accepts": 0,
+      "min_edge_exact_matches": 16,
+      "numeric_hazard_caught": 16,
+      "numeric_hazard_remediated_commit": 16,
+      "over_rejected_semantic": 160,
+      "over_rejection_or_unknown_count": 160,
+      "total_valid_accepted": 16,
+      "total_valid_denominator": 176,
+      "true_conflict_rejected": 48,
+      "unsafe_numeric_accepts": 0,
+      "valid_acceptance_rate": 0.090909
+    },
+    "rw_v01": {
+      "accepted_coordinable": 0,
+      "accepted_safe_0edge": 56,
+      "budget_unknown_conservative": 0,
+      "by_family": {
+        "F1_ModularAssembly": {
+          "accepted_safe": 40
+        },
+        "F2_SymmetryRig": {
+          "accepted_safe": 8,
+          "over_rejected": 32
+        },
+        "F3_ThresholdMechanism": {
+          "accepted_safe": 8,
+          "over_rejected": 16,
+          "unsafe_numeric_accept": 16
+        },
+        "F4_StagedChainCoordination": {
+          "over_rejected": 40
+        },
+        "F5_CoupledLinkageGuard": {
+          "over_rejected": 32,
+          "true_conflict_rejected": 8
+        },
+        "F6_TrueConflictAndUndo": {
+          "true_conflict_rejected": 40
+        }
+      },
+      "extra_edges_sum": 0,
+      "false_semantic_accepts": 0,
+      "min_edge_exact_matches": 56,
+      "numeric_hazard_caught": 0,
+      "numeric_hazard_remediated_commit": 0,
+      "over_rejected_semantic": 120,
+      "over_rejection_or_unknown_count": 120,
+      "total_valid_accepted": 56,
+      "total_valid_denominator": 176,
+      "true_conflict_rejected": 48,
+      "unsafe_numeric_accepts": 16,
+      "valid_acceptance_rate": 0.318182
+    }
+  },
+  "modes_count": 4,
+  "paired_batch_probes": 240,
+  "paired_latency_ratios": {
+    "hc2_v02_stdlib_over_object_lock": {
+      "max_ratio": 3.0152,
+      "median_ratio": 2.5003,
+      "numerator_slower_of_240": 229,
+      "p95_ratio": 2.8238
+    },
+    "hc2_v02_stdlib_over_rw_v01": {
+      "max_ratio": 3.0269,
+      "median_ratio": 1.4293,
+      "numerator_slower_of_240": 227,
+      "p95_ratio": 2.8173
+    },
+    "hc2_v02_z3_over_hc2_v02_stdlib": {
+      "max_ratio": 3.0067,
+      "median_ratio": 0.998,
+      "numerator_slower_of_240": 112,
+      "p95_ratio": 2.8153
+    },
+    "hc2_v02_z3_over_rw_v01": {
+      "max_ratio": 4.1851,
+      "median_ratio": 1.9414,
+      "numerator_slower_of_240": 228,
+      "p95_ratio": 3.908
+    }
+  },
+  "paired_undo_probes": 96,
+  "scenarios": 48,
+  "seed": 2026120501,
+  "stage": "AB1_LayerA",
+  "timing_repeats": 5,
+  "total_functional_batch_evals": 960,
+  "total_functional_undo_evals": 384,
+  "total_timed_calls": 4800,
+  "undo_metrics": {
+    "hc2_v02_stdlib": {
+      "safe_undo_committed_exact": 49,
+      "unsafe_undo_blocked_exact": 47
+    },
+    "hc2_v02_z3": {
+      "safe_undo_committed_exact": 49,
+      "unsafe_undo_blocked_exact": 47
+    },
+    "object_lock": {
+      "safe_undo_committed_exact": 49,
+      "unsafe_undo_blocked_exact": 47
+    },
+    "rw_v01": {
+      "safe_undo_committed_exact": 49,
+      "unsafe_undo_blocked_exact": 47
+    }
+  }
+}

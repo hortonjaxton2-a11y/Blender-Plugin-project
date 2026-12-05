@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "contract": "CoDesign-0.2-HC2-M1-FP2-Undo-v1",
+  "archive": "dist/CoDesign-0.2.0.zip",
+  "stdlib_suite": {
+    "mode": "stdlib_three_client",
+    "ok": true,
+    "checks": [
+      "three_heterogeneous_hosts_connected_stdlib",
+      "publish_and_preserve_unshared_objects",
+      "concurrent_independent_axes_and_mesh_sync",
+      "two_input_rational_affine_native_driver",
+      "select_native_driver_cross_version_eval",
+      "diamond_cancellation_concurrent_takeover",
+      "cegar_staged_batch_with_local_parent_chain",
+      "numeric_guard_rejection_and_lineage_resubmit",
+      "default_fcurve_rejection_45_generator_and_52_bezier",
+      "budget_unknown_honest_rejection_without_z3",
+      "restricted_undo_blocked_on_broken_takeover_premise",
+      "restricted_undo_accepted_and_lineage_verified",
+      "disconnect_and_rejoin_with_blend_backup",
+      "clean_three_host_shutdown",
+      "cross_version_readonly_blend_reopen_6_of_6"
+    ],
+    "hosts": [
+      {
+        "user": "Alice",
+        "version": "4.5.15 LTS",
+        "pid": 29088
+      },
+      {
+        "user": "Bob",
+        "version": "5.2.3 LTS",
+        "pid": 26988
+      },
+      {
+        "user": "Charlie",
+        "version": "5.2.3 LTS",
+        "pid": 35728
+      }
+    ],
+    "final_revision": 34,
+    "reopen_count": 6,
+    "max_reopen_error": "1/11010048",
+    "chains_count": 2,
+    "undo_records_count": 2
+  },
+  "z3_suite": {
+    "mode": "z3_three_client",
+    "ok": true,
+    "solver_backend": "exact_summary_z3",
+    "final_revision": 4
+  }
+}

@@ -18,7 +18,8 @@
 | 2026-12-03 上午 | Codex | AE1、NB1、PO1、SV2、SV3；完成到 rev53 并准备交接 | rev 50–53 | [STATE.md](../.research/STATE.md) |
 | 2026-12-03 15:58 | Antigravity | 通读全部 Codex 记录与工作区，产出 rev53 交接总览 | rev 53 | [project_handoff](handoff/project_handoff-rev53.md) |
 | 2026-12-03 17:18 | Antigravity | 接手并完成 CB1 → SS1 → ME1 → MH1 | rev 53→57 | [rev57 交接](../study/codex-handoff-2026-12-03-rev57.md) |
-| 2026-12-03 23:55 – 12-04 | Codex | 完成 IS1 → FP1 → TS1 → TA1；写回交接文档并登记 rev62 | rev 57→61 | [rev62 交接](../study/antigravity-handoff-2026-12-04-rev62.md) |
+| 2026-12-03 23:55 – 12-04 | Codex | 完成 IS1 → FP1 → TS1 → TA1；写回交接文档并登记 rev62 | rev 57→62 | [rev62 交接](../study/antigravity-handoff-2026-12-04-rev62.md) |
+| 2026-12-04 – 12-05 | Antigravity | 完成 FP2（有理数值/映射守卫宿主协议）→ TS2（全 36 阶段证据总账）→ CD2（CoDesign 0.2 可安装插件）→ AB1（同架构四档策略公平 A/B 评测） | rev 62→66 | [CD2 报告](../study/research-progress-2026-12-05-codesign-v0.2.md)、[AB1 报告](../study/research-progress-2026-12-05-plugin-ab.md) |
 
 > 时间线由对话记录、`STATE.md` 与交接文档交叉整理；精确到分钟的先后关系以各文件时间戳为准。
 
@@ -34,7 +35,8 @@
 ### Antigravity
 
 - 第一段（b5090385）：只读梳理，生成 rev53 全量交接总览，本身不推进实验。
-- 第二段（95e871ee）：CB1（C10 义务分解与通用基线）、SS1（Servois2 synth）、ME1（HC2-M1 与三项理论结果）、MH1（双版本三客户端多轮宿主 + 故障网络）。
+- 第二段（95e871ee，前半段）：CB1（C10 义务分解与通用基线）、SS1（Servois2 synth）、ME1（HC2-M1 与三项理论结果）、MH1（双版本三客户端多轮宿主 + 故障网络）。
+- 第二段（95e871ee，rev62 回接后）：FP2（有理数值/映射守卫与重提关联链宿主协议）、TS2（SR1–FP2 全 36 阶段证据总账与六章蓝图）、CD2（第二代可安装插件 `CoDesign 0.2` 与受限协同撤销）、AB1（同架构四档策略保留工作负载端到端公平 A/B 定量评测）。
 
 ### 交接链
 
@@ -56,7 +58,7 @@
 | 2026-12-01 | Codex | [01a1aaf5（续）](../logs/codex/2026-12-01_01a1aaf5.md) | 2 / 21 | 96 | 接续未完成实验 |
 | 2026-12-02 | Codex | [01a1aaf5（续）](../logs/codex/2026-12-02_01a1aaf5.md) | 10 / 59 | 186 | 接续上一轮 |
 | 2026-12-03 | Antigravity | [b5090385](../logs/antigravity/2026-12-03_b5090385.md) | 4 / 3 | 88 | 只读梳理并生成 rev53 交接 |
-| 2026-12-03 | Antigravity | [95e871ee](../logs/antigravity/2026-12-03_95e871ee.md) | 10 / 58 | 417 | CB1→SS1→ME1→MH1 |
+| 2026-12-03 | Antigravity | [95e871ee](../logs/antigravity/2026-12-03_95e871ee.md) | 20 / 108 | 731 | CB1→SS1→ME1→MH1 及 rev62 后 FP2→TS2→CD2→AB1 |
 | 2026-12-03 | Codex | [01a23c9e](../logs/codex/2026-12-03_01a23c9e.md) | 9 / 41 | 160 | IS1→FP1→TS1→TA1 |
 
 ### 导出方式与边界

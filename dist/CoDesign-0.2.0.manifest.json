@@ -1,0 +1,16 @@
+{
+  "archive": "CoDesign-0.2.0.zip",
+  "contract": "CoDesign-0.2-HC2-M1-FP2-Undo-v1",
+  "files": {
+    "__init__.py": "943182f5b72f2928ace4362401f696cf25d8479b90c4c219a2929d1805464296",
+    "codec.py": "adb6a0714a628cd18e2816da485e94ae8a991c59cffeba1a135228482e179f06",
+    "core.py": "edef9c93383fa66a7b1781f353fe9365ee7b954d71c72677c46540086f80a955",
+    "guard.py": "e64a785120cb349fe04b986d671bcf5fac8b3a52dce952bc7d210aad0dc2c080",
+    "hc2_engine.py": "b743f1dabd067ec473baca8fba4b88f1a346ad4dba3b59a8a166956d3187b178",
+    "lineage.py": "fd54e18eedce6d018c267a5421c0e9d6e6e41849cabb88ac2d56393b2ab5f51e",
+    "session.py": "1112ad608a6a4d641c3a73a9bbb17131de1b0738dbd4025ccf505dbd40897c3e",
+    "transport.py": "23494c911b82784fa695cd75e7b5af9616aa66052b297b0d804eaafe7d163501"
+  },
+  "sha256": "180097fb327f92c6487abef77478f1604ae4ca82fb8ec0d80eea1eab6566965c",
+  "version": "0.2.0"
+}

@@ -10,10 +10,10 @@
 
 - 项目根目录：C:/Users/control/Desktop/Blender-Plugin-project
 
-- 更新时间（含时区）：2026-12-04T14:11:46+08:00（Asia/Shanghai）
-- revision：62
-- 当前阶段：TA1限定交付完成并交接Antigravity；下一实验为FP1守卫接入隔离宿主协议
-- 当前状态：TA1完成ME1三项性质限定细审：2056新检测输入与独立前缀参照一致；12规划输入穷举49152直接边集、1618执行闭包，最少边数一致；40归约/600整数子集核对、2求解点与59规划调用位置UNKNOWN注入通过，90继承规划输入两模式180对正常输出一致。确认旧staged基线会将UNKNOWN误记为无解，新增隔离预算守卫；补跨偏序成功前缀唯一性论证，收窄相位区间、位复杂度及子句充分性表述。 报告study/research-progress-2026-12-04-me1-theory-audit.md。 交接入口study/antigravity-handoff-2026-12-04-rev62.md。
+- 更新时间（含时区）：2026-12-05T04:31:00+08:00（Asia/Shanghai）
+- revision：66
+- 当前阶段：AB1完成冻结版CoDesign 0.2（dist/CoDesign-0.2.0.zip）同架构四档策略（object_lock/rw_v01/hc2_v02_stdlib/hc2_v02_z3）保留多用户参数化建模工作负载双层端到端公平A/B定量评测与24/24跨版本只读重开；算法证据链与插件工程产出已闭环，下一步待用户审阅确认是否开展论文正文写作或汇报同步，P4b–P9总体保持未勾选
+- 当前状态：2026-12-05 AB1完成：零字节保留CoDesign 0.1与CoDesign 0.2安装包及CD2回执27642项不可变产物，新建experiments/plugin-ab-v1/预冻结种子2026120501的6大建模家族48组场景（240个同上下文配对批次探针+96个受限撤销探针）。第一层对照独立全拓扑序理想/暴力反事实预言机：四档在48例真冲突上均零语义误放行；176例合法协同批次接纳率由object_lock的9.09%（16/176，误拒160）、rw_v01的31.82%（56/176，误拒120且漏放16/16浮点危险边界）提升至hc2_v02_stdlib的90.91%（160/176，0语义误拒、16耦合保守BUDGET_UNKNOWN、合成72条最优协调边、16/16拦截并关联链恢复浮点危险）与hc2_v02_z3的100.0%（176/176）；96次受限撤销四档均96/96匹配预言机。4800次配对计时中位耗时object_lock 2.12ms、rw_v01 2.17ms、hc2_v02_stdlib 5.35ms（P95 7.66ms）、hc2_v02_z3 5.38ms（z3/stdlib全集中位比值0.9980，耦合家族5.81ms vs 3.05ms）。第二层4.5.15 LTS+5.2.3 LTS异构三客户端四档TCP实机回放6轮任务（最终版本阶梯10→13→17→19，实测捕获rw_v01在Ctrl=1/3-10^-9处引发双版本原生select分支翻转偏差5.0单位而hc2_v02精准拦截），12份.blend完成24/24次双向跨版本只读重开。继承披露8条旧版本引用缺口，P4b–P9总体开放。报告study/research-progress-2026-12-05-plugin-ab.md。
 
 
 - 比较支线状态：PCOMP1隔离运行与定向语义比较完成，报告 study/peer-comparison-2026-11-30/runtime-comparison.md；未改双方插件，下一步为既有处置流程的关联记录或受限协同撤销。
@@ -37,6 +37,14 @@
 
 
 ## 当前进度
+
+- 2026-12-05（AB1）：AB1完成冻结版CoDesign 0.2同架构四档策略（object_lock/rw_v01/hc2_v02_stdlib/hc2_v02_z3）保留工作负载端到端公平A/B定量评测：新建experiments/plugin-ab-v1/预冻结种子2026120501的48组场景（240配对批次探针+96受限撤销探针）。对照独立全序理想与反事实预言机：四档真冲突零误放行；合法176例接纳率object_lock 9.09%（16/176）、rw_v01 31.82%（56/176，另漏放16/16浮点危险）、hc2_v02_stdlib 90.91%（160/176，0语义误拒、16耦合BUDGET_UNKNOWN、合成72条最优边、16/16拦截恢复浮点危险）、hc2_v02_z3 100.0%（176/176）；96次受限撤销四档均96/96精确一致。4800次配对计时240探针中位耗时2.12ms/2.17ms/5.35ms（P95 7.66ms）/5.38ms（z3/stdlib中位比值0.9980）。双版本4.5.15+5.2.3异构三客户端四档TCP实机回放最终版本阶梯10→13→17→19（实测捕获rw_v01放行1/3-10^-9引发双版分支翻转误差5.0单位），12份.blend完成24/24次跨版本只读重开。P4b–P9总体开放。报告study/research-progress-2026-12-05-plugin-ab.md。
+
+- 2026-12-05（CD2）：CD2完成第二代可安装插件CoDesign 0.2交付与双版本异构三客户端ZIP集成验证：不改动CoDesign 0.1与历史封存文件，新建plugin-v0.2/并生成dist/CoDesign-0.2.0.zip与清单。落实零外部依赖标准库poly_summary开箱即用+可选Z3 exact_summary自动增强、1–2源有理affine与select原生identity无映射驱动、批次parent链与cegar_plan_guarded偏序协调、逐步FP1误差包络/阈值保护带、四类拒收与重提关联链、反事实后缀重放等价受限协同撤销及hc2_v02/rw_v01/object_lock三策略开关。Python 3.11/3.13/3.12+Z3三套解释器各8/8核心与80随机反事实预言机全通；4.5.15 LTS+5.2.3 LTS同房间异构三客户端标准库15/15项（rev=34）、6/6跨版本只读.blend重开（最大误差1/11010048≤1e-5）及Z3服务端耦合守卫升级验证全通，全部Blender与服务端进程干净退出。P4b–P9总体开放。报告study/research-progress-2026-12-05-codesign-v0.2.md。
+
+- 2026-12-05（TS2）：TS2完成SR1–FP2全36研究阶段（39封存回执、299710哈希引用）增补证据总账与论文六章蓝图收束（推进P9）：不改已封存TS1原表，新建experiments/thesis-evidence-v2/与study/thesis-evidence-2026-12-05/，纳入TA1、rev62交接与FP2，逐字节通过FP2链26943项不可变产物、CoDesign 0.1冻结包及10项WSL运行时哈希；299702条引用定位匹配，仅存既有披露的8条TS1前历史版本引用缺口（零新增缺口）。独立复算ME1、TA1、FP2关键统计并交付更新版实验口径表、反例消融索引、贡献边界与P4b/P5–P9验收对照及论文第1–6章证据映射蓝图。未改日常插件与历史封存文件，P4b–P9总体开放。入口study/thesis-evidence-2026-12-05/README.md。
+
+- 2026-12-05（FP2）：FP2完成FP1数值/映射守卫与TA1保守预算边界接入双版本Blender三客户端隔离宿主协议：新建experiments/float-protocol-v1/与子契约HC2-M1-FP2-rational-guarded-host-v1（与前序统计严格分列，零容差偷换精确有理数相等），对接TA1 guarded.plan预算包装器、三处无映射强制检查点（防旧证明重放）与含全部中间提交态的FP1误差包络/select保护带核验，精确分流SEMANTIC_CONFLICT、NUMERIC_GUARD、UNSUPPORTED_FCURVE、BUDGET_UNKNOWN四类原因并实现Sidecar「原ID→重提新ID→最终提交revision」关联日志。预检每模式27轮（去重23根规划/29非注入检测，44组逐步包络）匹配独立参照与清洁室核验；Blender 4.5.15 LTS与5.2.3 LTS共28会话、108轮（68提交/40中止：NUMERIC_GUARD 16、SEMANTIC_CONFLICT 12、UNSUPPORTED_FCURVE 8［实测捕获4.5.15 GENERATOR与5.2.3 BEZIER］、BUDGET_UNKNOWN 4）、每模式6条重提链、516步原生求值（已提交态实测最大绝对误差1/12582912≤1e-5，仅为本集观测值）、5036条TCP事件（去重116、重复READY 68、分片消息300/吸收重复提交48、断线重连8、过期READY 4、过期映射证明拒收4、迟到延期4）及324/324份.blend独立进程只读重开通过，8进程退出0、端口全关。未改日常插件与历史封存文件，继承披露8条旧版本引用缺口，P4b–P9总体开放。报告study/research-progress-2026-12-05-float-protocol.md。
 
 - 2026-12-04（交接登记）：按用户要求交接回Antigravity，新增study/antigravity-handoff-2026-12-04-rev62.md，汇总rev57→61的IS1/FP1/TS1/TA1及原交接修正、复核入口和下一步隔离数值协议清单。本次仅交接登记，无新实验，研究成果仍截止rev61。
 
@@ -700,3 +708,35 @@ TA1完成ME1三项性质限定细审：2056新检测输入与独立前缀参照�
 交接前在新进程运行TA1只读审计通过；随后两份rev61总账保存原字节备份，本交接另有.research/verification/2026-12-04-antigravity-handoff-rev62.json及配套只读核验。旧实验和回执保持原字节，历史8条版本引用缺口继续披露。
 
 下一步仍是先冻结新隔离协议，再验证非整数数值守卫、映射域外拒绝、预算未知、原ID→重提ID→最终处置及双版保存重开。已核对的集成障碍：旧peer整数捕获、旧inspect精确数值比较、TA1 UNKNOWN返回字段不兼容MH1直接读取counts/base_label。不要只换函数名后宣称接入完成，不改原封存文件。P4b/P5–P9保持开放；没有新宿主或网络作业待接管。
+
+## 最近一次交接（2026-12-05 FP2 / revision 63）
+
+FP2完成FP1无映射数值守卫与TA1保守预算边界接入双版本Blender三客户端隔离宿主协议：新建experiments/float-protocol-v1/与子契约HC2-M1-FP2-rational-guarded-host-v1（不以epsilon近似替代HC2精确有理相等，统计与前序分列）。解决了旧peer整数限制、旧inspect精确float比较、TA1 UNKNOWN返回结构归一及笼统ABORTED四项障碍；实现三处无映射强制检查点（防过期证明重放）、含全部中间提交态的FP1误差包络/select保护带核验，以及Sidecar「原ID→重提新ID→最终提交revision」关联日志。
+
+预检每模式27轮（52规划/64检测，去重23/29，44组逐步包络）全部通过独立参照与清洁室核验；Blender 4.5.15 LTS与5.2.3 LTS共28会话、108轮（68提交/40中止：NUMERIC_GUARD 16、SEMANTIC_CONFLICT 12、UNSUPPORTED_FCURVE 8、BUDGET_UNKNOWN 4）、每模式6条重提链、516步原生求值（已提交态实测最大绝对误差1/12582912≤1e-5，仅为有限语料观测值）、5036条TCP事件与324/324份.blend独立进程只读重开通过，8进程退出0、端口全关。保存rev62两份总账原字节备份，继承rev62回执26535项不可变哈希并继续披露8条旧版本引用缺口；未改日常插件、ZIP或任何旧实验文件，暂未同步git远端。
+
+交付入口：study/research-progress-2026-12-05-float-protocol.md；协议与源码：experiments/float-protocol-v1/；原始结果与回执：results/float-protocol-v1/2026-12-05/。下一步：开展TA1+FP2增补证据总账收束与论文/开题正文口径同步（不覆盖原封存TS1表），继续合规跟进P12/P18全文（P4b）；P4b–P9总体与最终原创性仍开放。
+
+## 最近一次交接（2026-12-05 TS2 / revision 64）
+
+TS2完成SR1–FP2全36个研究阶段、39份封存回执、299710条SHA-256引用的增补只读证据总账与学位论文六章蓝图（不修改已封存TS1原表）：最新FP2链26943项不可变产物、CoDesign 0.1冻结包与10项WSL Ubuntu运行时哈希全部逐字节通过；299702条引用定位匹配（当前路径299642、封存同字节历史副本50、WSL运行时10），仅存既有披露的8条TS1前历史版本引用缺口（TS1→TA1→rev62→FP2零新增缺口）。
+
+本轮闭合了TS1结尾指出的两项待补实验（TA1理论细审与预算边界、FP2数值/映射守卫与拒绝→重提关联接入双版本隔离网络协议）在总账中的定稿索引，交付更新版实验口径总表、反例与边界缺陷索引、贡献边界与P4b/P5–P9逐项验收达成度及论文第1–6章证据映射蓝图。保存rev63两份总账原字节备份；未改日常插件与历史封存文件，暂未同步git远端。
+
+交付入口：study/thesis-evidence-2026-12-05/README.md；核验脚本：experiments/thesis-evidence-v2/ts2_audit.py；结果与回执：results/thesis-evidence-v2/2026-12-05/。下一步：由用户审阅确认论文六章结构与最终贡献表述，按需撰写正式学位论文各章正文或同步更新汇报材料；P4b（P12/P18全文缺口）、可选E4重设父级支线及总体P5–P9勾选状态仍保持开放。
+
+## 最近一次交接（2026-12-05 CD2 / revision 65）
+
+按用户“先有明确证据链与插件产出再着手论文”要求完成第二代可安装插件CoDesign 0.2（plugin-v0.2/与dist/CoDesign-0.2.0.zip，契约CoDesign-0.2-HC2-M1-FP2-Undo-v1）：原封不动保留CoDesign 0.1（plugin/与dist/CoDesign-0.1.0.zip）及TS2回执26966项不可变产物，集成1–2输入有理affine/select原生无映射驱动、IS1前缀检查点+poly_summary开箱即用/可选Z3 exact_summary自动兜底+cegar_plan_guarded批次偏序协调、逐步FP1数值/阈值保护带、重提关联链、反事实后缀重放等价受限协同撤销及hc2_v02/rw_v01/object_lock三策略开关。
+
+三套Python运行时（3.11标准库、3.13标准库、3.12+Z3）各8/8核心与80随机反事实预言机全通；Blender 4.5.15 LTS+5.2.3 LTS同房间异构三客户端标准库15/15项（rev=34）、6/6跨版本独立进程只读.blend重开（最大绝对误差1/11010048≤1e-5）及Z3服务端耦合守卫升级验证全通。保存rev64两份总账原字节备份，继承披露8条旧版本引用缺口，暂未同步git远端。
+
+交付入口：study/research-progress-2026-12-05-codesign-v0.2.md；插件目录与安装包：plugin-v0.2/、dist/CoDesign-0.2.0.zip；结果与封存回执：results/codesign-v0.2/2026-12-05/。下一步：开展保留多用户参数化协同建模工作负载下object_lock vs. rw_v01 vs. hc2_v02同环境公平A/B定量评测（AB1）；P4b–P9总体与最终原创性保持开放。
+
+## 最近一次交接（2026-12-05 AB1 / revision 66）
+
+完成冻结版CoDesign 0.2（dist/CoDesign-0.2.0.zip零改动）同架构四档策略（object_lock、rw_v01、hc2_v02_stdlib、hc2_v02_z3）保留工作负载双层端到端公平A/B评测：预冻结种子2026120501共6大建模家族48组场景（240个同前缀配对批次探针+96个受限撤销探针）。第一层对照独立全序理想/反事实预言机：四档在48例真冲突上零误放行；176例合法协同批次接纳率由object_lock 9.09%（16/176）、rw_v01 31.82%（56/176，另漏放16/16浮点危险边界）提升至hc2_v02_stdlib 90.91%（160/176，0语义误拒、16耦合保守BUDGET_UNKNOWN、合成72条最优协调边、16/16拦截并关联链恢复浮点危险）与hc2_v02_z3 100.0%（176/176）；96次受限撤销四档均96/96匹配预言机。4800次配对计时中位耗时分别为2.12ms、2.17ms、5.35ms（P95 7.66ms）、5.38ms（z3/stdlib全集中位比值0.9980）。
+
+第二层启动Blender 4.5.15 LTS+5.2.3 LTS异构三客户端分别连接四档TCP服务端回放同一6轮协同建模脚本，最终版本阶梯为10→13→17→19（实机捕获rw_v01放行Ctrl=1/3-10^-9导致双版本原生select驱动翻转、实测偏差5.0单位，而hc2_v02入口拦截恢复），全部12份保存.blend通过24/24次独立进程双向跨版本只读重开。保存rev65两份总账原字节备份，继承CD2回执27642项不可变哈希并继续披露8条旧版本引用缺口，暂未同步git远端。
+
+交付入口：study/research-progress-2026-12-05-plugin-ab.md；实验源码：experiments/plugin-ab-v1/；原始结果与封存回执：results/plugin-ab-v1/2026-12-05/。下一步：算法证据链与CoDesign 0.2插件系统评估已完整齐备，待用户审阅后决定是否启动学位论文各章正文撰写、更新答辩汇报材料或同步git远端；P4b–P9总体保持开放。

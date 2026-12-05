@@ -61,6 +61,9 @@ results/**
 !results/**/catalog.json
 !results/**/corrections.json
 !results/**/reconciliation.json
+!results/**/recomputations.json
+!results/**/core-tests.json
+!results/**/layer_a_summary.json
 
 # 系统垃圾
 Thumbs.db
